@@ -14,7 +14,7 @@ export const DOWNLOAD_CONFIG = {
   // каждым релизом без правки lib/site.ts.
   released: '2026-11-21',
   versions: {
-    windows: '1.2.1',
+    windows: '1.2.2',
     macos: MACOS_VERSION,
   },
   files: {
