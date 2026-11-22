@@ -18,10 +18,18 @@ function isMobileDevice(userAgent: string): boolean {
   return /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|mobile|tablet/i.test(userAgent);
 }
 
+// Краулеры с мобильным UA (Googlebot Smartphone, YandexMobileBot, Lighthouse)
+// остаются на «other»: иначе /download через 500 мс уводит их на
+// beta.mute.ac/welcome с noindex, и поисковик исключает саму страницу.
+// Защита стояла с 14.09.2026 и пропала 9.10 (a6d8b7e); к 22.11 Search Console
+// показывал /download в «Исключено тегом noindex» и 0 показов за неделю.
+export const BOT_UA = /bot|crawl|spider|lighthouse|headless|pagespeed|slurp|bingpreview/i;
+
 const subscribe = () => () => {};
 const serverOS = (): OS => "other";
 function clientOS(): OS {
   const userAgent = navigator.userAgent.toLowerCase();
+  if (BOT_UA.test(userAgent)) return "other";
   if (isMobileDevice(userAgent) || (userAgent.includes("mac") && navigator.maxTouchPoints > 1)) return "mobile";
   if (userAgent.includes("mac")) return "macos";
   if (userAgent.includes("win")) return "windows";

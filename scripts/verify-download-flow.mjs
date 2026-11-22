@@ -14,6 +14,10 @@ const cases = [
   ['iPad desktop UA', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'open_web', '/welcome', true],
   ['Linux', 'Mozilla/5.0 (X11; Linux x86_64)', null, null],
   ['Unknown', 'Unknown platform', null, null],
+  // Краулеры не должны уходить на beta.mute.ac (noindex): 9.10–22.11.2026 Googlebot
+  // Smartphone получал редирект, и /download выпала из индекса.
+  ['Googlebot Smartphone', 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', null, null],
+  ['YandexMobileBot', 'Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4 (compatible; YandexMobileBot/3.0; +http://yandex.com/bots)', null, null],
 ];
 try {
   for (const [name, userAgent, goal, target, touch] of cases) {
