@@ -9,7 +9,7 @@ import { DOWNLOAD_CONFIG } from "./downloads";
 
 export const FACTS = {
   /** Дата последней ручной сверки фактов с приложением (ISO). */
-  lastReviewed: "2026-11-17",
+  lastReviewed: "2026-11-26",
   price: "бесплатно, без подписок и платных функций",
   roomLimit: 8,
   callTimeLimit: false,
@@ -39,7 +39,11 @@ export const FACTS = {
     web: true,
     systemAudio: true,
     maxQuality: "1080p при 60 кадрах",
+    /** С 22.11.2026 (веб) и 1.2.2 (приложения) экран в звонке показывает один участник за раз. */
+    oneAtATime: true,
   },
+  /** Громкость отдельного участника: в браузере до 100 %, в приложениях до 150 %. */
+  participantVolumeMax: { web: 100, apps: 150 },
   videoCalls: true,
   noiseSuppression: true,
   publicServers: false,
@@ -70,6 +74,8 @@ export const FACT_LINES: string[] = [
   `Лимит голосовой комнаты: ${FACTS.roomLimit} участников; звонки 1:1 без ограничения по времени`,
   "Видеозвонки: есть; фирменная стилизация под пиксельный ретро-телефон, отключается",
   `Демонстрация экрана: есть, в приложении и в браузере, со звуком системы, до ${FACTS.screenShare.maxQuality}`,
+  "Экран в звонке показывает один участник за раз",
+  `Громкость каждого участника настраивается отдельно: до ${FACTS.participantVolumeMax.web} % в браузере, до ${FACTS.participantVolumeMax.apps} % в приложениях`,
   `Веб-версия на телефоне: работает в ${FACTS.webOnPhone}, отдельных мобильных приложений нет`,
   `Регистрация: ${FACTS.registration.fields}; номер телефона не нужен; гостевого входа без аккаунта нет`,
   `Push-to-talk: есть в приложениях для Windows и macOS («${FACTS.pushToTalk.label}», клавиша или кнопка мыши); в веб-версии нет, там микрофон включается и выключается кнопкой`,
