@@ -12,9 +12,9 @@ export const DOWNLOAD_CONFIG = {
   // Дата последнего релиза на странице: dateModified /download берёт её,
   // если она новее ручной DOWNLOAD_UPDATED, чтобы страница «свежела» с
   // каждым релизом без правки lib/site.ts.
-  released: '2026-11-27',
+  released: '2026-11-28',
   versions: {
-    windows: '1.2.4',
+    windows: '1.2.6',
     macos: MACOS_VERSION,
   },
   files: {
