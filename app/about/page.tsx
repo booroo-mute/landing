@@ -165,10 +165,6 @@ export default function AboutPage() {
             . Написать нам можно на{" "}
             <a href="mailto:hello@mute.ac" className={link}>
               hello@mute.ac
-            </a>{" "}
-            или в{" "}
-            <a href="https://t.me/mute_calls_bot" className={link} target="_blank" rel="noopener noreferrer">
-              бот поддержки
             </a>
             .
           </p>

@@ -74,11 +74,7 @@ export default function HelpIndexPage() {
             ))}
           </div>
           <p className="body-text text-text-secondary mt-8 md:mt-10">
-            Не нашли ответ? Напишите в{" "}
-            <a href="https://t.me/mute_calls_bot" className={link} target="_blank" rel="noopener noreferrer">
-              бот поддержки
-            </a>{" "}
-            или на{" "}
+            Не нашли ответ? Напишите на{" "}
             <a href="mailto:hello@mute.ac" className={link}>
               hello@mute.ac
             </a>

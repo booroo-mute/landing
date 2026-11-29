@@ -111,7 +111,7 @@ JS-цели, которые шлёт сайт (`components/MetrikaGoals.tsx`, `l
 | `open_web` | клик по любой ссылке на веб-версию (`beta.mute.ac/welcome`); авторедирект с /download на телефоне | все страницы |
 | `download_click` | клик по ссылке на `/download` | все страницы |
 | `download_win` / `download_mac` | клик по прямой ссылке на `.exe`/`.dmg` и авторедирект на /download (`auto: true`) | все страницы, /download |
-| `telegram_click` | клик по ссылке на `t.me/…` (канал или бот поддержки) | все страницы |
+| `telegram_click` | клик по ссылке на `t.me/…` (Telegram-канал) | все страницы |
 | `guide_cta` | клик внутри CTA-блока статьи, гайда, релиза, инструкции или посадочной (`data-goal="guide_cta"`) | /blog/*, /games/*, /releases/*, /install/*, /voice-chat/* |
 
 Параметры целей: `href`; `placement` (место на странице, это `utm_term`

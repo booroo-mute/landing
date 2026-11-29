@@ -70,7 +70,6 @@ ${MISSING_LINES.map((l) => `- ${l}`).join("\n")}
 
 - Сайт: ${SITE_URL}
 - Telegram-канал: https://t.me/mutecalls
-- Поддержка: https://t.me/mute_calls_bot
 - E-mail: hello@mute.ac
 - RSS блога и гайдов: ${SITE_URL}/blog/feed.xml
 

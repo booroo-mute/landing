@@ -37,7 +37,6 @@ const groups: Array<{ title: string; links: FooterLink[] }> = [
     links: [
       { href: "/about", label: "О Mute" },
       { href: "https://t.me/mutecalls", label: "Мы в Telegram", external: true },
-      { href: "https://t.me/mute_calls_bot", label: "Бот поддержки", external: true },
       { href: "mailto:hello@mute.ac", label: "Связаться с нами", external: true },
     ],
   },

@@ -10,7 +10,7 @@ import { tmrReachGoal } from "@/lib/topMailRu";
 //   open_web       — любая ссылка на веб-версию («Открыть в браузере», «Начать общаться»)
 //   download_click — переход на /download
 //   download_win / download_mac — явный клик на установщик
-//   telegram_click — канал или бот поддержки в Telegram
+//   telegram_click — Telegram-канал
 //   guide_cta      — клик внутри CTA-блока статьи/гайда (data-goal="guide_cta")
 // Автоцель Метрики «Скачивание файла» не ловит редирект через location.href,
 // поэтому скачивания считаем явно.

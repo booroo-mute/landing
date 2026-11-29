@@ -34,7 +34,6 @@ export const ORGANIZATION_SCHEMA = {
   foundingDate: "2026",
   sameAs: [
     "https://t.me/mutecalls",
-    "https://t.me/mute_calls_bot",
     "https://github.com/ylwsubmarine/mute-releases",
   ],
   contactPoint: {

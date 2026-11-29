@@ -95,15 +95,11 @@ export default async function HelpArticlePage({ params }: Props) {
           </div>
 
           {/* Читатель статьи помощи обычно уже в Mute, поэтому вместо баннера
-              с регистрацией даём живой канал поддержки. */}
+              с регистрацией даём контакт поддержки. */}
           <aside className="mt-10 md:mt-12 border border-[#1F1F1F] p-5 md:p-6">
             <h2 className="title-medium-semibold">Не помогло?</h2>
             <p className="body-text text-text-secondary mt-3">
-              Напишите в{" "}
-              <a href="https://t.me/mute_calls_bot" className={link} target="_blank" rel="noopener noreferrer">
-                бот поддержки
-              </a>{" "}
-              или на{" "}
+              Напишите на{" "}
               <a href="mailto:hello@mute.ac" className={link}>
                 hello@mute.ac
               </a>
