@@ -53,7 +53,14 @@ const siteFaq: FaqItem = {
   answer:
     "Да, Mute работает как сайт: откройте beta.mute.ac в браузере на компьютере, зарегистрируйтесь и отправьте другу ссылку-приглашение. Устанавливать ничего не нужно. Приложение для Windows и macOS есть для тех, кому удобнее отдельное окно.",
 };
-const faqSubset = [...FAQ_ITEMS.filter((item) => faqQuestions.includes(item.question)), siteFaq];
+// Вордстат 25.10–23.11.2026, точные формы: «войс чат» 2 642, «гс чат» 631,
+// «аудио чат» 315, «аудиочат» 221. Раздел на странице есть, вопроса не было.
+const voiceFaq: FaqItem = {
+  question: "Войс чат, гс чат и аудиочат это одно и то же?",
+  answer:
+    "Да, это разные названия голосового чата. В Mute он устроен так: звонок другу один на один или комната до 8 человек, куда заходят по приглашению. Работает в браузере и в приложении для Windows и macOS.",
+};
+const faqSubset = [...FAQ_ITEMS.filter((item) => faqQuestions.includes(item.question)), siteFaq, voiceFaq];
 
 const h2 = "title-medium-semibold mt-10 md:mt-12";
 const p = "body-text text-text-secondary mt-4";
