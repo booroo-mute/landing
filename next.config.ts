@@ -80,6 +80,9 @@ const nextConfig: NextConfig = {
       // переехала на посадочную.
       { source: "/blog/kak-pokazat-igru-drugu", destination: "/voice-chat/screen-share", permanent: true },
       { source: "/blog/discord-na-ps5-i-xbox-v-rossii", destination: "/voice-chat/console", permanent: true },
+      // 2 декабря 2026: пост про GTA 6 на ПК собрал 5 визитов за 16 дней и не вошёл
+      // в индекс Google. Вопрос про ПК закрыт в FAQ консольной страницы.
+      { source: "/blog/kogda-gta-6-na-pk", destination: "/voice-chat/console", permanent: true },
       // В логах встречаются /games/roblox~~~Голосовой и /games/robloxГолосовой —
       // хвост заголовка прилипает к ссылке при копировании из мессенджеров.
       // Точка исключена из «хвоста»: иначе под правило попадают картинки
