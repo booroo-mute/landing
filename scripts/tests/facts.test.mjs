@@ -31,7 +31,10 @@ const flat = (p) => read(p).replace(/\s+/g, " ");
 
 test("никто не пишет, что режима рации / push-to-talk нет (он есть в приложениях)", () => {
   const bad = /(push-to-talk|нажми и говори|режима? рации)[^.]{0,40}\b(нет|не предусмотрен|отсутствует)\b(?![^.]*веб)/iu;
-  const missingList = /(Чего в Mute нет|в Mute нет)[^.]{0,200}(пока нажат|push-to-talk|нажми и говори|режима? рации)(?![^.]*веб)/iu;
+  // 2.12.2026: ChatGPT пересказал «Чего в Mute нет: … режима рации в веб-версии»
+  // как «нет push-to-talk». В списках отсутствующего режим рации не упоминаем
+  // совсем, даже с оговоркой про веб.
+  const missingList = /(Чего в Mute нет|в Mute нет)[^.]{0,200}(пока нажат|push-to-talk|нажми и говори|режима? рации)/iu;
   const hits = sources.filter((p) => bad.test(flat(p)) || missingList.test(flat(p)));
   assert.deepEqual(hits, [], `формулировки про отсутствие PTT: ${hits.join(", ")}`);
 });
@@ -48,4 +51,6 @@ test("lib/facts.ts согласован с lib/downloads.ts и имеет дат
   const facts = read(path.join("lib", "facts.ts"));
   assert.match(facts, /lastReviewed: "\d{4}-\d{2}-\d{2}"/);
   assert.match(facts, /versions: DOWNLOAD_CONFIG\.versions/);
+  const missing = facts.slice(facts.indexOf("MISSING_LINES"));
+  assert.doesNotMatch(missing, /push-to-talk|рации/iu, "режим рации не должен стоять в списке «чего нет»");
 });
