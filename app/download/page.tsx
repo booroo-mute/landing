@@ -118,8 +118,10 @@ export default function DownloadPage() {
 
           <h2 className={h2}>Что нужно для работы</h2>
           <p className={p}>
-            Приложение ставится на Windows 10 и 11, 64-битные (файл .exe, права
-            администратора не нужны), и на macOS 14+ с Apple Silicon (файл .dmg). Для звонка нужен
+            Приложение ставится на Windows 10 и 11, 64-битные (файл .exe
+            около {DOWNLOAD_CONFIG.sizesMb.windows} МБ, права администратора
+            не нужны), и на macOS 14+ с Apple Silicon (файл .dmg около{" "}
+            {DOWNLOAD_CONFIG.sizesMb.macos} МБ). Для звонка нужен
             интернет и любой микрофон, лучше гарнитура. Веб-версии
             хватает браузера с поддержкой WebRTC: Chrome, Яндекс Браузер, Safari
             или Firefox. Mute работает в России без VPN, дополнительных настроек

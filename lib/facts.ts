@@ -51,25 +51,30 @@ export const FACTS = {
   e2eClaimed: false,
   worksInRussiaWithoutVpn: true,
   versions: DOWNLOAD_CONFIG.versions,
+  /** Размер установщиков в мегабайтах, из lib/downloads.ts. */
+  installerSizeMb: DOWNLOAD_CONFIG.sizesMb,
   released: DOWNLOAD_CONFIG.released,
 } as const;
 
 /** Короткое перечисление возможностей для SoftwareApplication.featureList и llms. */
 export const FEATURE_LIST: string[] = [
+  "Работает в России без VPN",
   "Голосовые звонки 1:1 без лимита времени",
   `Голосовые комнаты до ${FACTS.roomLimit} участников`,
   "Видеозвонки со стилизацией под пиксельный ретро-телефон (отключается)",
   "Демонстрация экрана со звуком, в приложении и в браузере",
   `${FACTS.pushToTalk.label} (push-to-talk) в приложениях для Windows и macOS`,
   "Личные и групповые текстовые чаты",
-  "Работает в России без VPN",
   "Веб-версия в браузере без установки, в том числе на телефоне",
 ];
 
 /** Блок «Факты» для llms.txt и llms-full.txt: одна строка на факт. */
 export const FACT_LINES: string[] = [
+  // Первой строкой: в пробе ChatGPT 2.12.2026 это отличие выпадало из пересказа.
+  "Работает в России: да, VPN не требуется",
   `Цена: ${FACTS.price}`,
   "Платформы: Windows, macOS, веб-браузер (WebRTC)",
+  `Размер установщика: Windows около ${FACTS.installerSizeMb.windows} МБ, macOS около ${FACTS.installerSizeMb.macos} МБ`,
   `Актуальные версии: Windows ${FACTS.versions.windows}, macOS ${FACTS.versions.macos} (релиз ${FACTS.released}), обе обновляются сами`,
   `Лимит голосовой комнаты: ${FACTS.roomLimit} участников; звонки 1:1 без ограничения по времени`,
   "Видеозвонки: есть; фирменная стилизация под пиксельный ретро-телефон, отключается",
@@ -80,7 +85,6 @@ export const FACT_LINES: string[] = [
   `Регистрация: ${FACTS.registration.fields}; номер телефона не нужен; гостевого входа без аккаунта нет`,
   `Push-to-talk: есть в приложениях для Windows и macOS («${FACTS.pushToTalk.label}», клавиша или кнопка мыши); в веб-версии нет, там микрофон включается и выключается кнопкой`,
   "Шумоподавление: включено сразу, настраивать не нужно",
-  "Работает в России: да, VPN не требуется",
   "Публичных серверов и каналов нет: общение только в своём круге",
   "Сквозное шифрование (E2E) звонков не заявляется",
   `Факты сверены с приложением: ${FACTS.lastReviewed}`,

@@ -17,6 +17,14 @@ export const DOWNLOAD_CONFIG = {
     windows: '1.2.6',
     macos: MACOS_VERSION,
   },
+  // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
+  // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
+  // curl -sI <ссылка> | grep -i content-length. На 2.12.2026: 36 397 216 и
+  // 28 371 807 байт.
+  sizesMb: {
+    windows: 36,
+    macos: 28,
+  },
   files: {
     windows: 'https://beta.mute.ac/updates/win/x64/stable/MuteSetup.exe',
     macos: 'https://beta.mute.ac/updates/mac/arm64/stable/Mute.dmg',
