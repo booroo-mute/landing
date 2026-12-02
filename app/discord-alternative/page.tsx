@@ -50,12 +50,40 @@ const comparisonRows: Array<{ label: string; mute: string; discord: string }> = 
 // В поиске это слово чаще пишут кириллицей («аналог дискорда»), поэтому один
 // вопрос страницы задан именно так: на сайте иначе не было ни одной формы,
 // которую люди набирают.
+const optionRows: Array<{ name: string; who: string; start: string; share: string; price: string }> = [
+  { name: "Mute", who: "Своя компания до 8 человек", start: "Регистрация и ссылка-приглашение, в браузере или в приложении", share: "Есть, со звуком", price: "Бесплатно" },
+  { name: "TeamSpeak", who: "Клан или сообщество с каналами и правами", start: "Свой сервер и администратор", share: "Есть в шестой версии", price: "Клиент бесплатный, аренда сервера платная" },
+  { name: "Mumble", who: "Те, кто уже держит свой сервер", start: "Свой сервер и настройка вручную", share: "Нет, только голос", price: "Бесплатно, сервер за свой счёт" },
+  { name: "Войс самой игры", who: "Случайные тиммейты и короткие сессии", start: "Ничего, он уже в игре", share: "Нет", price: "Бесплатно" },
+  { name: "Видеоконференции", who: "Рабочие созвоны и учёба", start: "Новая встреча каждый раз", share: "Есть", price: "Бесплатно с лимитами" },
+];
+
+// Вордстат 25.10–23.11.2026: «аналог дискорда» 7 615, «замена дискорду» 1 571,
+// «альтернатива дискорду» 1 128, «вместо дискорда» 1 104; частые хвосты:
+// «для пк», «в россии», «что использовать вместо», «без впн», «2026».
+const pageFaqTop: FaqItem[] = [
+  {
+    question: "Чем заменить Дискорд в России в 2026 году?",
+    answer:
+      "Смотря для чего. Своей компании до 8 человек подойдёт Mute: бесплатный голосовой чат для игр, работает в России без VPN, в браузере и в приложении для Windows и macOS. Клану с каналами и правами нужен TeamSpeak со своим сервером. Для рабочих созвонов хватит видеоконференций.",
+  },
+  {
+    question: "Какой аналог Дискорда работает без VPN?",
+    answer:
+      "Mute работает в России без VPN: и веб-версия, и приложения. Регистрация по нику, почте и паролю, номер телефона не нужен.",
+  },
+  {
+    question: "Есть ли бесплатная замена Дискорда для ПК?",
+    answer:
+      "Да. Mute бесплатный целиком, подписок и платных функций в нём нет. Приложение есть для Windows 10 и 11 и для macOS, а без установки всё то же работает во вкладке браузера.",
+  },
+];
 const pageFaq: FaqItem = {
   question: "Чем Mute отличается от других замен Дискорда?",
   answer:
     "Mute сделан для своей компании, а не для сообществ: в нём нет серверов, ролей и ботов, зато созвон начинается через минуту после регистрации, а экран показывается со звуком прямо из браузера. Если нужны каналы на сотни человек, ищите сервис с серверами.",
 };
-const faqSubset = [...FAQ_ITEMS.slice(0, 5), pageFaq];
+const faqSubset = [...pageFaqTop, ...FAQ_ITEMS.slice(0, 5), pageFaq];
 
 const h2 = "title-medium-semibold mt-10 md:mt-12";
 const h3 = "title-medium-semibold mt-6 md:mt-8";
@@ -86,6 +114,14 @@ export default function DiscordAlternativePage() {
           </h1>
 
           <div className="mt-6 md:mt-8 flex flex-col gap-5 md:gap-6">
+            <p className="body-text text-text-secondary">
+              Коротко: чем заменить Discord, зависит от того, сколько вас.
+              Своей компании до 8 человек хватит Mute: это бесплатный
+              голосовой чат для игр, он работает в России без VPN, в браузере
+              и в приложении для ПК, со звонками, комнатами и демонстрацией
+              экрана. Клану с каналами и правами нужен свой сервер TeamSpeak.
+              Ниже сравнение по пунктам и остальные варианты.
+            </p>
             <p className="body-text text-text-secondary">
               Осенью 2024 года доступ к Discord в России ограничили, и 8
               октября 2026-го этому исполнилось два года. Миллионам геймеров
@@ -172,6 +208,13 @@ export default function DiscordAlternativePage() {
             нужен: ник, почта и пароль.
           </p>
 
+          <h3 className={h3}>Аналог Discord без VPN</h3>
+          <p className={p}>
+            Mute открывается в России без VPN, и в браузере, и в приложении.
+            Ничего дополнительно ставить и настраивать перед созвоном не
+            нужно: зарегистрировались, позвали друга по ссылке и говорите.
+          </p>
+
           <h3 className={h3}>Аналог Discord для ПК в России</h3>
           <p className={p}>
             Приложение есть для Windows 10 и 11 и для macOS, оно бесплатное и
@@ -239,7 +282,38 @@ export default function DiscordAlternativePage() {
           {/* Подсказки обоих поисковиков: «где созвониться кроме дискорда»,
               «вместо дискорда», «где можно общаться с друзьями помимо
               дискорда» (01.10.2026). */}
-          <h2 className={h2}>Где созвониться кроме Discord</h2>
+          <h2 className={h2}>Что использовать вместо Discord: варианты по задачам</h2>
+          <p className={p}>
+            Одной замены на все случаи нет. Discord закрывал сразу несколько
+            задач, и вместо него обычно берут то, что лучше подходит под
+            свою: созвон компанией, клан с каналами или рабочие встречи.
+          </p>
+          <div className="mt-4 md:mt-6 overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#1F1F1F]">
+                  <th className="title-medium-semibold py-3 pr-4">Вариант</th>
+                  <th className="body-text text-text-secondary font-normal py-3 pr-4">Кому подходит</th>
+                  <th className="body-text text-text-secondary font-normal py-3 pr-4">Что нужно для старта</th>
+                  <th className="body-text text-text-secondary font-normal py-3 pr-4">Демонстрация экрана</th>
+                  <th className="body-text text-text-secondary font-normal py-3">Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                {optionRows.map((row) => (
+                  <tr key={row.name} className="border-b border-[#1F1F1F]">
+                    <td className="body-text py-3 pr-4">{row.name}</td>
+                    <td className="body-text text-text-secondary py-3 pr-4">{row.who}</td>
+                    <td className="body-text text-text-secondary py-3 pr-4">{row.start}</td>
+                    <td className="body-text text-text-secondary py-3 pr-4">{row.share}</td>
+                    <td className="body-text text-text-secondary py-3">{row.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className={h2}>Где общаться и созваниваться вместо Discord</h2>
           <p className={p}>
             Если Discord у компании не открывается, созвониться можно в трёх
             местах: во встроенном войсе игры, на своём сервере TeamSpeak или
