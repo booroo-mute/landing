@@ -15,9 +15,17 @@ interface OgImageOptions {
 // Satori не читает woff2, поэтому для OG-картинок лежит отдельный TTF
 // (Golos Text, OFL) в assets/fonts. OffBit намеренно не используем: у него
 // нет статического TTF в репозитории.
-function loadFont(file: string): ArrayBuffer {
+export function loadFont(file: string): ArrayBuffer {
   const buf = fs.readFileSync(path.join(process.cwd(), "assets/fonts", file));
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+}
+
+/** Golos Text 400 и 600 для ImageResponse (общие для всех OG-картинок). */
+export function ogFonts() {
+  return [
+    { name: "Golos Text", data: loadFont("GolosText-400.ttf"), weight: 400 as const, style: "normal" as const },
+    { name: "Golos Text", data: loadFont("GolosText-600.ttf"), weight: 600 as const, style: "normal" as const },
+  ];
 }
 
 /**
@@ -59,10 +67,7 @@ export function renderOgImage({ title, kicker, date }: OgImageOptions) {
     ),
     {
       ...OG_SIZE,
-      fonts: [
-        { name: "Golos Text", data: loadFont("GolosText-400.ttf"), weight: 400, style: "normal" },
-        { name: "Golos Text", data: loadFont("GolosText-600.ttf"), weight: 600, style: "normal" },
-      ],
+      fonts: ogFonts(),
     },
   );
 }
