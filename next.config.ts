@@ -40,6 +40,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // «Итоги года» переехали с /y/ на /itogi/ (3 декабря 2026, до того как
+      // кто-то получил ссылки). 307, а не 308: см. правило про «хвосты» ниже.
+      { source: "/y/:year/:token", destination: "/itogi/:year/:token", permanent: false },
       { source: "/blog/golosovoy-chat-v-brauz%D0%B5%D1%80%D0%B5", destination: "/blog/golosovoy-chat-v-brauzere", permanent: true },
       // Вымышленные релизы 1.x удалены (реальная версия приложения — 0.x).
       // URL были в sitemap и могли попасть в индекс — отдаём 301 на список релизов.

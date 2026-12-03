@@ -16,7 +16,7 @@ import {
 type Params = { params: Promise<{ year: string; token: string }> };
 
 /**
- * mute.ac/y/2026/<token>: «Итоги года», которыми поделился пользователь
+ * mute.ac/itogi/2026/<token>: «Итоги года», которыми поделился пользователь
  * (кнопка «Скопировать ссылку» в приложении). Страница нужна прежде всего
  * ради превью в мессенджерах: SPA на beta.mute.ac боты не выполняют.
  * В индекс не идёт (noindex), в sitemap её нет. robots.txt не трогаем:
@@ -31,7 +31,7 @@ async function load({ params }: Params) {
 
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const { year, token, card } = await load(props);
-  const url = `/y/${year}/${token}`;
+  const url = `/itogi/${year}/${token}`;
   if (!card) {
     return { title: `Итоги ${YEAR_REVIEW_YEAR} — Mute`, robots: { index: false, follow: false } };
   }
@@ -63,7 +63,7 @@ export default async function YearReviewSharePage(props: Params) {
           {/* Та же картинка, что уходит в превью: одна вёрстка карточки. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`/y/${year}/${token}/opengraph-image`}
+            src={`/itogi/${year}/${token}/opengraph-image`}
             width={1200}
             height={630}
             alt={`${card.displayName}: ${archetypeName(card.archetype)}. ${cardDescription(card)}`}
