@@ -12,14 +12,14 @@ export const DOWNLOAD_CONFIG = {
   // Дата последнего релиза на странице: dateModified /download берёт её,
   // если она новее ручной DOWNLOAD_UPDATED, чтобы страница «свежела» с
   // каждым релизом без правки lib/site.ts.
-  released: '2026-12-04',
+  released: '2026-12-05',
   versions: {
-    windows: '1.2.7',
+    windows: '1.2.9',
     macos: MACOS_VERSION,
   },
   // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
   // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
-  // curl -sI <ссылка> | grep -i content-length. На 4.12.2026: 36 398 988 и
+  // curl -sI <ссылка> | grep -i content-length. На 5.12.2026: 36 440 572 и
   // 28 572 973 байт.
   sizesMb: {
     windows: 36,
