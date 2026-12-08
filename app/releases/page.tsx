@@ -71,7 +71,7 @@ export default function ReleasesIndexPage() {
           </div>
           <h2 className="title-medium-semibold mt-10 md:mt-12">Как узнать о новом</h2>
           <p className="body-text text-text-secondary mt-3">
-            Обновления выходят примерно раз в месяц. Анонсы появляются в{" "}
+            Приложения обновляются сами, новые версии выходят по нескольку раз в месяц. Анонсы появляются в{" "}
             <a
               href="https://t.me/mutecalls"
               target="_blank"
