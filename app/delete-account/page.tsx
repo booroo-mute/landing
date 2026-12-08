@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE, OG_SITE } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, LEGAL_UPDATED, OG_SITE, SITE_URL } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { webPageSchema } from "@/lib/schema";
+
+const TITLE = "Как удалить аккаунт — Mute";
+const DESCRIPTION =
+  "Как удалить аккаунт Mute: где кнопка, как отменить удаление в течение 29 дней, что удаляется и что остаётся, сроки хранения журналов и резервных копий.";
+/** День, когда страница появилась на сайте. */
+const PUBLISHED = "2026-09-14";
 
 export const metadata: Metadata = {
-  title: "Как удалить аккаунт — Mute",
-  description:
-    "Как удалить аккаунт Mute: где кнопка, как отменить удаление в течение 29 дней, что удаляется и что остаётся, сроки хранения журналов и резервных копий.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/delete-account" },
   openGraph: {
     ...OG_SITE,
@@ -27,6 +34,17 @@ const link = "text-accent hover:underline";
 export default function DeleteAccountPage() {
   return (
     <>
+      {/* Даты в разметке: без них у страницы не было ни одной машиночитаемой
+          даты. dateModified совпадает с lastModified в sitemap. */}
+      <JsonLd
+        data={webPageSchema({
+          url: `${SITE_URL}/delete-account`,
+          name: TITLE,
+          description: DESCRIPTION,
+          datePublished: PUBLISHED,
+          dateModified: LEGAL_UPDATED,
+        })}
+      />
       <Header />
       <main className="container">
         <article className="max-w-[920px] mx-auto pt-10 md:pt-14 lg:pt-[72px] pb-12 md:pb-16 lg:pb-[80px]">
