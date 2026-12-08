@@ -130,9 +130,9 @@ export default function DownloadPage() {
 
           <h2 className={h2}>Не хотите устанавливать: веб-версия</h2>
           <p className={p}>
-            Звонки, комнаты, чаты и видео доступны во вкладке браузера на{" "}
-            <a href={webAppUrl("download", "web-section")} className={link}>beta.mute.ac</a>:
-            звонки, комнаты, чаты, видео и демонстрация экрана. На телефоне
+            Во вкладке браузера на{" "}
+            <a href={webAppUrl("download", "web-section")} className={link}>beta.mute.ac</a>{" "}
+            доступны звонки, комнаты, чаты, видео и демонстрация экрана. На телефоне
             откройте ту же ссылку в Safari на iPhone или в Chrome на Android,
             отдельного мобильного приложения нет. Захват экрана и системного
             звука зависит от браузера и ОС; на телефоне можно смотреть показ друга.
@@ -146,12 +146,13 @@ export default function DownloadPage() {
 
           <h2 className={h2}>Предупреждение при первом запуске</h2>
           <p className={p}>
-            Windows показывает окно SmartScreen, а macOS с первого раза не
-            открывает программу: так обе системы встречают приложения небольших
-            разработчиков. Как пройти дальше, по шагам:{" "}
-            <Link href="/install/windows" className={link}>инструкция для Windows</Link>{" "}
-            и{" "}
-            <Link href="/install/macos" className={link}>инструкция для macOS</Link>.
+            Windows при первом запуске показывает окно SmartScreen: так система
+            встречает приложения небольших разработчиков. Как пройти дальше, по
+            шагам:{" "}
+            <Link href="/install/windows" className={link}>инструкция для Windows</Link>.
+            Mute для Mac подписан и заверен Apple, macOS открывает его как
+            обычное приложение; установка описана в{" "}
+            <Link href="/install/macos" className={link}>инструкции для macOS</Link>.
             Если после установки нет звука или не показывается экран, загляните
             в <Link href="/help" className={link}>помощь по Mute</Link>.
           </p>
