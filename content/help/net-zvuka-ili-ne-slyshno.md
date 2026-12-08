@@ -6,6 +6,7 @@ date: "2026-09-27"
 updated: "2026-11-26"
 order: 2
 related:
+  - "help/rezhim-racii-push-to-talk"
   - "help/ne-rabotaet-demonstraciya-ekrana"
   - "blog/ne-slyshno-timmeytov-v-igre"
   - "landings/phone"
