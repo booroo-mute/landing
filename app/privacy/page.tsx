@@ -87,7 +87,7 @@ export default function PrivacyPage() {
             Политика обработки персональных данных
           </h1>
           <p className="body-text text-text-secondary mt-4">
-            <em>Редакция от 1 января 2026 года.</em>
+            <em>Редакция от 29 ноября 2026 года.</em>
           </p>
 
           <h2 className={h2}>1. Общие положения</h2>
