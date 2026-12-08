@@ -9,7 +9,7 @@ import { DOWNLOAD_CONFIG } from "./downloads";
 
 export const FACTS = {
   /** Дата последней ручной сверки фактов с приложением (ISO). */
-  lastReviewed: "2026-11-26",
+  lastReviewed: "2026-12-08",
   price: "бесплатно, без подписок и платных функций",
   roomLimit: 8,
   callTimeLimit: false,
