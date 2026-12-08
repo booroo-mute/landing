@@ -27,11 +27,16 @@ export default function Header() {
           <Image src="/logo.svg" alt="Mute — на главную" width={92} height={24} className="w-[72px] md:w-[82px] lg:w-[92px] h-auto" />
         </Link>
         <div className="flex items-center gap-3 md:gap-6">
-          {/* Главная ссылка на хаб под «голосовой чат» (71% показов в GSC на
-              27.09). На узких экранах прячем, чтобы шапка не переносилась;
-              в DOM ссылка остаётся и видна краулерам. */}
+          {/* Ссылка на /voice-chat. С 8.12.2026 подпись несёт фразу, по
+              которой страница стоит первой («с другом»), а голый «голосовой
+              чат» отдан главной: Google делил фразу между двумя страницами
+              (главная 6 015 показов на 6,7, /voice-chat 2 880 на 7,3 за
+              23.11–6.12). Сверка 22.12, откат при падении кликов /voice-chat
+              по своим запросам больше чем на 20 %. Подпись той же длины, что
+              прежняя «Голосовой чат». На узких экранах прячем, чтобы шапка
+              не переносилась; в DOM ссылка остаётся и видна краулерам. */}
           <Link href="/voice-chat" className="hidden md:block body-text text-text-secondary hover:text-accent transition-colors whitespace-nowrap">
-            Голосовой чат
+            Чат с другом
           </Link>
           <Link href="/games" className="hidden min-[380px]:block body-text text-text-secondary hover:text-accent transition-colors whitespace-nowrap">
             Для игр
