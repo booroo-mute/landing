@@ -11,9 +11,13 @@ const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
-const [launchYear, launchMonth, launchDay] = PRODUCT_LAUNCHED.split("-");
-/** Launch date in words: "January 5, 2026". */
-export const LAUNCHED_EN = `${MONTHS[parseInt(launchMonth) - 1]} ${parseInt(launchDay)}, ${launchYear}`;
+/** ISO date in words: "2026-01-05" becomes "January 5, 2026". */
+export function formatDateEn(date: string): string {
+  const [year, month, day] = date.split("-");
+  return `${MONTHS[parseInt(month) - 1]} ${parseInt(day)}, ${year}`;
+}
+/** Launch date in words. */
+export const LAUNCHED_EN = formatDateEn(PRODUCT_LAUNCHED);
 
 /** Top resolution and frame rate of a screen share, in English. */
 export const SCREEN_SHARE_MAX_EN = "1080p at 60 fps";

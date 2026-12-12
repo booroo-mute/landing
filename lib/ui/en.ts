@@ -93,6 +93,21 @@ export const en: UiStrings = {
     section: "Voice chat",
     compactCta: "Signing up takes a minute and asks for a nickname, an email and a password.",
   },
+  help: {
+    section: "Help",
+    notHelped: {
+      heading: "Still stuck?",
+      before: "Write to",
+      after: " and tell us your system, your browser or app, what exactly doesn't work and since when. All help articles are listed",
+      allLink: "on one page",
+    },
+  },
+  install: {
+    section: "Installation",
+    descriptionSuffix: ": a step-by-step guide for Mute users.",
+    ctaHeading: "Install didn't go through? Mute also runs in the browser",
+    ctaText: "Open the web version. It has the same calls, rooms and chats, and there is nothing to install. The installers for Windows and macOS are on the download page.",
+  },
   notFound: {
     heading: "There's no page here",
     text: "The link may be out of date, or the address has a typo.",

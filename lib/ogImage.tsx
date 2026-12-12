@@ -10,6 +10,8 @@ interface OgImageOptions {
   kicker: string;
   /** Дата в человекочитаемом виде, необязательна. */
   date?: string;
+  /** Подпись внизу справа; у английских карточек своя. */
+  footer?: string;
 }
 
 // Satori не читает woff2, поэтому для OG-картинок лежит отдельный TTF
@@ -33,7 +35,7 @@ export function ogFonts() {
  * раздел, заголовок, логотип-подпись. Раньше все посты делили одну общую
  * картинку главной, и в Telegram/VK превью были неотличимы друг от друга.
  */
-export function renderOgImage({ title, kicker, date }: OgImageOptions) {
+export function renderOgImage({ title, kicker, date, footer = "голосовой чат для игр · без VPN · mute.ac" }: OgImageOptions) {
   const fontSize = title.length > 90 ? 44 : title.length > 60 ? 52 : 60;
 
   return new ImageResponse(
@@ -61,7 +63,7 @@ export function renderOgImage({ title, kicker, date }: OgImageOptions) {
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 28, color: "#848484" }}>
           <span style={{ color: "#F3F3F3", fontWeight: 600, fontSize: 36 }}>Mute</span>
-          <span>голосовой чат для игр · без VPN · mute.ac</span>
+          <span>{footer}</span>
         </div>
       </div>
     ),
