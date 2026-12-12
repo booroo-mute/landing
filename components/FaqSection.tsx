@@ -1,6 +1,8 @@
 import JsonLd from "./JsonLd";
 import { FAQ_ITEMS, type FaqItem } from "@/lib/faq";
 import { faqPageSchema } from "@/lib/schema";
+import type { Locale } from "@/lib/i18n";
+import { getUi } from "@/lib/ui";
 
 interface FaqSectionProps {
   /** Подмножество вопросов (по умолчанию — все) */
@@ -9,16 +11,18 @@ interface FaqSectionProps {
   withSchema?: boolean;
   /** Фон секции: главная чередует тёмный и основной, по умолчанию тёмный */
   tone?: "tertiary" | "primary";
+  /** Язык заголовка секции (сами вопросы приходят в items). */
+  locale?: Locale;
 }
 
 // Серверный компонент: текст вопросов и ответов присутствует в HTML
 // (details/summary), краулеры видят его без JavaScript.
-export default function FaqSection({ items = FAQ_ITEMS, withSchema = true, tone = "tertiary" }: FaqSectionProps) {
+export default function FaqSection({ items = FAQ_ITEMS, withSchema = true, tone = "tertiary", locale = "ru" }: FaqSectionProps) {
   return (
     <section className={`w-full py-16 md:py-20 lg:!py-[132px] ${tone === "primary" ? "bg-background-primary" : "bg-background-tertiary"}`}>
       <div className="container">
         {withSchema && <JsonLd data={faqPageSchema(items)} />}
-        <h2 className="title-large text-center">Частые вопросы</h2>
+        <h2 className="title-large text-center">{getUi(locale).faq.heading}</h2>
         <div className="mt-6 md:mt-8 max-w-[920px] mx-auto flex flex-col">
           {items.map((item) => (
             <details

@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Locale } from "./i18n";
 
-const helpDirectory = path.join(process.cwd(), "content/help");
+// Русские файлы лежат в content/help, английские в content/en/help.
+const contentDir = (locale: Locale) =>
+  path.join(process.cwd(), locale === "en" ? "content/en/help" : "content/help");
 
 /**
  * Статьи помощи по самому Mute: демонстрация экрана, звук, установка,
@@ -22,22 +25,24 @@ export interface HelpArticle {
   order?: number;
   /** Связанные материалы для RelatedLinks ("blog/<slug>", "help/<slug>", …). */
   related?: string[];
+  /** Только в английских файлах: слаг русской пары (для hreflang). */
+  ru?: string;
   content: string;
 }
 
-export function getAllHelpSlugs(): string[] {
-  if (!fs.existsSync(helpDirectory)) {
+export function getAllHelpSlugs(locale: Locale = "ru"): string[] {
+  if (!fs.existsSync(contentDir(locale))) {
     return [];
   }
 
   return fs
-    .readdirSync(helpDirectory)
+    .readdirSync(contentDir(locale))
     .filter((fileName) => fileName.endsWith(".md"))
     .map((fileName) => fileName.replace(/\.md$/, ""));
 }
 
-export function getHelpArticleBySlug(slug: string): HelpArticle | null {
-  const fullPath = path.join(helpDirectory, `${slug}.md`);
+export function getHelpArticleBySlug(slug: string, locale: Locale = "ru"): HelpArticle | null {
+  const fullPath = path.join(contentDir(locale), `${slug}.md`);
 
   if (!fs.existsSync(fullPath)) {
     return null;
@@ -54,13 +59,14 @@ export function getHelpArticleBySlug(slug: string): HelpArticle | null {
     updated: data.updated,
     order: typeof data.order === "number" ? data.order : undefined,
     related: Array.isArray(data.related) ? data.related : undefined,
+    ru: typeof data.ru === "string" ? data.ru : undefined,
     content,
   };
 }
 
-export function getAllHelpArticles(): HelpArticle[] {
-  return getAllHelpSlugs()
-    .map((slug) => getHelpArticleBySlug(slug))
+export function getAllHelpArticles(locale: Locale = "ru"): HelpArticle[] {
+  return getAllHelpSlugs(locale)
+    .map((slug) => getHelpArticleBySlug(slug, locale))
     .filter((article): article is HelpArticle => article !== null)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.slug > b.slug ? 1 : -1));
 }

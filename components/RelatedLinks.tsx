@@ -5,6 +5,7 @@ import { getReleaseBySlug } from "@/lib/releases";
 import { getInstallGuideBySlug } from "@/lib/install";
 import { getLandingBySlug } from "@/lib/landings";
 import { getHelpArticleBySlug } from "@/lib/help";
+import { getUi } from "@/lib/ui";
 
 interface RelatedItem {
   href: string;
@@ -93,7 +94,7 @@ export default function RelatedLinks({ related = [], current, limit = 3 }: Relat
 
   return (
     <aside aria-labelledby="related-heading" className="mt-10 md:mt-12 border-t border-[#1F1F1F] pt-6 md:pt-8">
-      <h2 id="related-heading" className="title-medium-semibold">Читайте также</h2>
+      <h2 id="related-heading" className="title-medium-semibold">{getUi("ru").related.heading}</h2>
       {/* Те же карточки, что в блоке «Что нового, Mute?» на главной: колонка
           статьи не шире 920px, поэтому три карточки помещаются уже с md. */}
       <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">

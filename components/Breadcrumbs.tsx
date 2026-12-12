@@ -1,6 +1,8 @@
 import Link from "next/link";
 import JsonLd from "./JsonLd";
 import { SITE_URL } from "@/lib/site";
+import { localePath, type Locale } from "@/lib/i18n";
+import { getUi } from "@/lib/ui";
 
 export interface Crumb {
   /** Абсолютный путь ("/releases") — последний элемент может быть без href */
@@ -8,8 +10,9 @@ export interface Crumb {
   label: string;
 }
 
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const allItems: Crumb[] = [{ href: "/", label: "Главная" }, ...items];
+export default function Breadcrumbs({ items, locale = "ru" }: { items: Crumb[]; locale?: Locale }) {
+  const t = getUi(locale).breadcrumbs;
+  const allItems: Crumb[] = [{ href: localePath(locale, "/"), label: t.home }, ...items];
 
   return (
     <>
@@ -25,7 +28,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
           })),
         }}
       />
-      <nav aria-label="Хлебные крошки" className="body-text text-text-secondary">
+      <nav aria-label={t.ariaLabel} className="body-text text-text-secondary">
         <ol className="flex flex-wrap items-center gap-2">
           {allItems.map((item, i) => (
             <li key={i} className="flex items-center gap-2">

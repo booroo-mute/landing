@@ -39,6 +39,37 @@ test("никто не пишет, что режима рации / push-to-talk 
   assert.deepEqual(hits, [], `формулировки про отсутствие PTT: ${hits.join(", ")}`);
 });
 
+// Английская версия сайта (app/en, content/en, lib/ui/en.ts, lib/*.en.ts): те
+// же факты, что на русском. Ловим утверждения, которых продукт не поддерживает.
+// Проверка идёт по предложениям: отрицание в том же предложении снимает находку.
+test("английские тексты не противоречат фактам о продукте", () => {
+  const english = sources.filter(
+    (p) => p.startsWith(path.join("app", "en") + path.sep) || p.startsWith(path.join("content", "en") + path.sep) || /\.en\.ts$/.test(p) || p === path.join("lib", "ui", "en.ts"),
+  );
+  const negated = /\b(no|not|never|without|isn't|aren't|doesn't|don't|can't|cannot)\b/i;
+  const rules = [
+    // Режим рации есть в приложениях; «нет» допустимо только про веб-версию.
+    ["no push-to-talk", (x) => /\bno push[- ]to[- ]talk\b/i.test(x) && !/\b(web|browser)\b/i.test(x)],
+    // Гостевого входа нет: аккаунт нужен и тому, кто звонит, и тому, кто принимает.
+    ["вход без аккаунта", (x) => /\bno (sign[- ]?up|registration)\b|\bno account (is )?(needed|required|necessary)\b|\bwithout (signing up|registering|registration)\b/i.test(x)],
+    // Сквозное шифрование не заявляется: слово допустимо только с отрицанием.
+    ["end-to-end encryption как утверждение", (x) => /\bend[- ]to[- ]end encrypt/i.test(x) && !negated.test(x)],
+    // Мобильных приложений нет.
+    ["мобильное приложение", (x) => /\b(app store|google play|rustore)\b/i.test(x) && !negated.test(x)],
+    // Замеров задержки и памяти нет: числовое и сравнительное превосходство не заявляем.
+    ["обещание пинга или задержки", (x) => /\b(low(er|est)?|zero|no|minimal) (latency|ping|lag)\b/i.test(x)],
+  ];
+  const hits = [];
+  for (const p of english) {
+    for (const sentence of flat(p).split(/(?<=[.!?])\s+/)) {
+      for (const [label, bad] of rules) {
+        if (bad(sentence)) hits.push(`${p}: ${label}: «${sentence.slice(0, 140)}»`);
+      }
+    }
+  }
+  assert.deepEqual(hits, [], hits.join("\n"));
+});
+
 test("номера версий приложений не вписаны руками вне lib/downloads.ts и релизов", () => {
   const version = /\b(?:версия|version|v)\s*1\.\d+\.\d+\b/iu;
   const hits = sources

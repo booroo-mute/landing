@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Locale } from "./i18n";
 
-const installDirectory = path.join(process.cwd(), "content/install");
+// Русские файлы лежат в content/install, английские в content/en/install.
+const contentDir = (locale: Locale) =>
+  path.join(process.cwd(), locale === "en" ? "content/en/install" : "content/install");
 
 export interface InstallGuide {
   slug: string;
@@ -13,11 +16,13 @@ export interface InstallGuide {
   updated?: string;
   /** Связанные материалы для RelatedLinks ("blog/<slug>", "games/<slug>", …). */
   related?: string[];
+  /** Только в английских файлах: слаг русской пары (для hreflang). */
+  ru?: string;
   content: string;
 }
 
-export function getInstallGuideBySlug(slug: string): InstallGuide | null {
-  const fullPath = path.join(installDirectory, `${slug}.md`);
+export function getInstallGuideBySlug(slug: string, locale: Locale = "ru"): InstallGuide | null {
+  const fullPath = path.join(contentDir(locale), `${slug}.md`);
 
   if (!fs.existsSync(fullPath)) {
     return null;
@@ -34,24 +39,25 @@ export function getInstallGuideBySlug(slug: string): InstallGuide | null {
     date: data.date,
     updated: data.updated,
     related: Array.isArray(data.related) ? data.related : undefined,
+    ru: typeof data.ru === "string" ? data.ru : undefined,
     content,
   };
 }
 
-export function getAllInstallSlugs(): string[] {
-  if (!fs.existsSync(installDirectory)) {
+export function getAllInstallSlugs(locale: Locale = "ru"): string[] {
+  if (!fs.existsSync(contentDir(locale))) {
     return [];
   }
 
-  const fileNames = fs.readdirSync(installDirectory);
+  const fileNames = fs.readdirSync(contentDir(locale));
 
   return fileNames
     .filter((fileName) => fileName.endsWith(".md"))
     .map((fileName) => fileName.replace(/\.md$/, ""));
 }
 
-export function getAllInstallGuides(): InstallGuide[] {
-  return getAllInstallSlugs()
-    .map((slug) => getInstallGuideBySlug(slug))
+export function getAllInstallGuides(locale: Locale = "ru"): InstallGuide[] {
+  return getAllInstallSlugs(locale)
+    .map((slug) => getInstallGuideBySlug(slug, locale))
     .filter((guide): guide is InstallGuide => guide !== null);
 }

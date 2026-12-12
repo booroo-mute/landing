@@ -1,6 +1,7 @@
 import Script from "next/script";
 import "@/app/globals.css";
 import { OSProvider } from "@/components/OSProvider";
+import { LocaleProvider } from "@/components/LocaleProvider";
 import CookieBanner from "@/components/CookieBanner";
 import MetrikaGoals from "@/components/MetrikaGoals";
 import MetrikaPageViews from "@/components/MetrikaPageViews";
@@ -48,8 +49,10 @@ export default function SiteShell({
             alternates.canonical, и объект из layout на них исчезает целиком */}
         <link rel="alternate" type="application/rss+xml" title="Mute: блог и гайды" href="/blog/feed.xml" />
         <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]} />
-        <OSProvider>{children}</OSProvider>
-        <CookieBanner />
+        <LocaleProvider locale={locale}>
+          <OSProvider>{children}</OSProvider>
+          <CookieBanner />
+        </LocaleProvider>
         <MetrikaGoals />
         <MetrikaPageViews />
         <Script

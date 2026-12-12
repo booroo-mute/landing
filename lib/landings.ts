@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Locale } from "./i18n";
 
-const landingsDirectory = path.join(process.cwd(), "content/landings");
+// Русские файлы лежат в content/landings, английские в content/en/landings.
+const contentDir = (locale: Locale) =>
+  path.join(process.cwd(), locale === "en" ? "content/en/landings" : "content/landings");
 
 /**
  * Посадочные под отдельные сценарии голосового чата (телефон, демонстрация
@@ -24,22 +27,24 @@ export interface Landing {
   ogImage?: string;
   /** Связанные материалы для RelatedLinks ("blog/<slug>", "games/<slug>", …). */
   related?: string[];
+  /** Только в английских файлах: слаг русской пары (для hreflang). */
+  ru?: string;
   content: string;
 }
 
-export function getAllLandingSlugs(): string[] {
-  if (!fs.existsSync(landingsDirectory)) {
+export function getAllLandingSlugs(locale: Locale = "ru"): string[] {
+  if (!fs.existsSync(contentDir(locale))) {
     return [];
   }
 
   return fs
-    .readdirSync(landingsDirectory)
+    .readdirSync(contentDir(locale))
     .filter((fileName) => fileName.endsWith(".md"))
     .map((fileName) => fileName.replace(/\.md$/, ""));
 }
 
-export function getLandingBySlug(slug: string): Landing | null {
-  const fullPath = path.join(landingsDirectory, `${slug}.md`);
+export function getLandingBySlug(slug: string, locale: Locale = "ru"): Landing | null {
+  const fullPath = path.join(contentDir(locale), `${slug}.md`);
 
   if (!fs.existsSync(fullPath)) {
     return null;
@@ -59,13 +64,14 @@ export function getLandingBySlug(slug: string): Landing | null {
     image: data.image,
     ogImage: data.ogImage,
     related: Array.isArray(data.related) ? data.related : undefined,
+    ru: typeof data.ru === "string" ? data.ru : undefined,
     content,
   };
 }
 
-export function getAllLandings(): Landing[] {
-  return getAllLandingSlugs()
-    .map((slug) => getLandingBySlug(slug))
+export function getAllLandings(locale: Locale = "ru"): Landing[] {
+  return getAllLandingSlugs(locale)
+    .map((slug) => getLandingBySlug(slug, locale))
     .filter((landing): landing is Landing => landing !== null)
     .sort((a, b) => (a.slug > b.slug ? 1 : -1));
 }

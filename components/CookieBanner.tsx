@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/lib/i18n";
+import { getUi } from "@/lib/ui";
 
 const STORAGE_KEY = "mute_cookies_ok";
 
@@ -9,6 +12,8 @@ const STORAGE_KEY = "mute_cookies_ok";
 // согласно политике (§8), продолжение использования сайта означает согласие.
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const locale = useLocale();
+  const t = getUi(locale).cookie;
 
   useEffect(() => {
     try {
@@ -32,9 +37,9 @@ export default function CookieBanner() {
   return (
     <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-[400px] z-50 bg-background-tertiary border border-[#1F1F1F] p-4 md:p-5 flex items-center gap-4 md:gap-5">
       <p className="body-text text-text-secondary">
-        Пользуясь нашим сайтом, вы соглашаетесь с тем, что{" "}
-        <Link href="/privacy" className="underline hover:text-accent transition-colors">
-          мы используем cookies
+        {t.before}{" "}
+        <Link href={localePath(locale, "/privacy")} className="underline hover:text-accent transition-colors">
+          {t.link}
         </Link>
       </p>
       <button
@@ -42,7 +47,7 @@ export default function CookieBanner() {
         onClick={accept}
         className="body-text text-text-primary shrink-0 border border-[#1F1F1F] bg-background-primary px-5 py-3 hover:bg-white/5 transition-colors cursor-pointer"
       >
-        Окей
+        {t.ok}
       </button>
     </div>
   );

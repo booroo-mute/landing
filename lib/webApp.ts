@@ -33,8 +33,18 @@ export function withWebAppUtm(
   return webAppUrl(page, placement);
 }
 
-/** "/" → "home", "/games/steam" → "games/steam" (для компонентов с usePathname). */
+/**
+ * "/" → "home", "/games/steam" → "games/steam" (для компонентов с usePathname).
+ * Английские страницы несут префикс: "/en" → "en/home", "/en/download" →
+ * "en/download". По нему отчёт о регистрациях отделяет английскую версию.
+ */
 export function pageIdFromPath(pathname: string | null): string {
   const p = (pathname ?? "").replace(/^\/+|\/+$/g, "");
+  if (p === "en") return "en/home";
   return p || "home";
+}
+
+/** Идентификатор главной страницы языка: "home" или "en/home". */
+export function homePageId(locale: "ru" | "en"): string {
+  return locale === "en" ? "en/home" : "home";
 }
