@@ -6,7 +6,7 @@ date: "2026-08-13"
 updated: "2026-12-08"
 related:
   - "landings/phone"
-  - "blog/smotret-film-vmeste-onlayn-s-drugom"
+  - "landings/screen-share"
   - "games/roblox"
 ---
 

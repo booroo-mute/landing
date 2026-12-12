@@ -5,7 +5,6 @@ description: "Как включить трансляцию в Steam, кто мо
 date: "2026-10-17"
 related:
   - "games/steam"
-  - "blog/smotret-film-vmeste-onlayn-s-drugom"
   - "landings/screen-share"
 ---
 

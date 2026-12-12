@@ -84,13 +84,14 @@ const nextConfig: NextConfig = {
       // с трафиком. Уникальные разделы перенесены в целевые страницы.
       { source: "/blog/kak-sozvonitsya-s-drugom-iz-drugoy-strany", destination: "/blog/kak-razgovarivat-s-drugom-onlayn", permanent: true },
       { source: "/blog/kak-poigrat-v-minecraft-s-drugom", destination: "/games/minecraft", permanent: true },
+      { source: "/blog/smotret-film-vmeste-onlayn-s-drugom", destination: "/voice-chat/screen-share", permanent: true },
       // Два поста сняты 14.09.2026 — адреса были в индексе,
       // ведём на ближайшие по смыслу страницы.
       { source: "/blog/zapret-dlya-discord-ne-rabotaet", destination: "/blog/discord-ne-rabotaet-segodnya", permanent: true },
       { source: "/blog/vpn-tolko-dlya-discord", destination: "/discord-alternative", permanent: true },
       { source: "/blog/teamspeak-telegram-ili-mute", destination: "/discord-alternative", permanent: true },
       { source: "/blog/analogi-discord-v-rossii", destination: "/discord-alternative", permanent: true },
-      { source: "/blog/smotret-anime-vmeste-s-drugom", destination: "/blog/smotret-film-vmeste-onlayn-s-drugom", permanent: true },
+      { source: "/blog/smotret-anime-vmeste-s-drugom", destination: "/voice-chat/screen-share", permanent: true },
       { source: "/blog/igry-bez-golosovogo-chata", destination: "/blog/vo-chto-poigrat-s-drugom-po-seti", permanent: true },
       { source: "/blog/kak-pozvonit-druzyam-v-igre-bez-discord", destination: "/blog/kak-razgovarivat-s-drugom-onlayn", permanent: true },
       { source: "/blog/mute-na-telefone", destination: "/voice-chat/phone", permanent: true },
