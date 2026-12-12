@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Скриншоты получили постоянные говорящие адреса (12 декабря 2026);
+      // старые стояли в JSON-LD и в обложках внешних публикаций.
+      { source: "/calls.webp", destination: "/screenshots/mute-voice-chat-group-call.webp", permanent: true },
+      { source: "/chat.webp", destination: "/screenshots/mute-voice-chat-text-chat.webp", permanent: true },
       // «Итоги года» переехали с /y/ на /itogi/ (3 декабря 2026, до того как
       // кто-то получил ссылки). 307, а не 308: см. правило про «хвосты» ниже.
       { source: "/y/:year/:token", destination: "/itogi/:year/:token", permanent: false },

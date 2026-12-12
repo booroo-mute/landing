@@ -6,7 +6,7 @@
 площадках намеренно различаются — не выравнивать под одну.
 
 Ассеты для всех площадок: логотип `public/mute-logo.png` (PNG 512×512) / `public/mute-icon.svg`,
-скриншоты `public/calls.webp` (звонок) и `public/chat.webp` (чат),
+скриншоты `public/screenshots/mute-voice-chat-group-call.webp` (звонок) и `public/screenshots/mute-voice-chat-text-chat.webp` (чат),
 OG-баннер `public/open-graph.png` (1200×630).
 
 ---

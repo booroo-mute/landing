@@ -2,7 +2,7 @@ import { getAllBlogPosts } from "@/lib/blog";
 import { getAllGameGuides } from "@/lib/games";
 import { getAllLandings } from "@/lib/landings";
 import { getAllHelpArticles } from "@/lib/help";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SCREENSHOTS } from "@/lib/site";
 import { FACT_LINES, MISSING_LINES } from "@/lib/facts";
 import { getAllInstallGuides } from "@/lib/install";
 
@@ -46,6 +46,7 @@ ${install.map((g) => `- [${g.title}](${SITE_URL}/install/${g.slug}): ${g.descrip
 - [Что нового](${SITE_URL}/releases): история обновлений приложения
 - [Веб-версия](https://beta.mute.ac/welcome): Mute в браузере, без установки
 - [Логотип Mute](${SITE_URL}/mute-logo.png): иконка приложения, PNG 512×512
+${SCREENSHOTS.map((s) => `- [${s.alt}](${SITE_URL}${s.src}): настоящий интерфейс приложения, ${s.width}×${s.height}`).join("\n")}
 
 ## Гайды по играм
 

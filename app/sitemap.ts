@@ -16,6 +16,7 @@ import {
   INSTALL_UPDATED,
   ABOUT_UPDATED,
   LEGAL_UPDATED,
+  SCREENSHOTS,
 } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -97,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(HOME_UPDATED),
       changeFrequency: "weekly",
       priority: 1,
-      images: [`${baseUrl}/mute-logo.png`],
+      images: [`${baseUrl}/mute-logo.png`, ...SCREENSHOTS.map((s) => `${baseUrl}${s.src}`)],
     },
     {
       url: `${baseUrl}/discord-alternative`,
@@ -110,6 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(VOICE_CHAT_UPDATED),
       changeFrequency: "monthly",
       priority: 0.9,
+      images: [`${baseUrl}${SCREENSHOTS[0].src}`],
     },
     {
       url: `${baseUrl}/download`,

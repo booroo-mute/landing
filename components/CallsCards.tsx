@@ -11,13 +11,13 @@ export default function CallsCards() {
           <CallCard
             title="Звони как удобно"
             description="Разговоры 1-1 и комнаты до 8 участников"
-            imageSrc="/calls.webp"
+            imageSrc="/screenshots/mute-voice-chat-group-call.webp"
             imageAlt="Интерфейс звонка в Mute: голосовая комната с участниками"
           />
           <CallCard
             title="Общайся текстом"
             description="Личные сообщения и групповые чаты"
-            imageSrc="/chat.webp"
+            imageSrc="/screenshots/mute-voice-chat-text-chat.webp"
             imageAlt="Текстовый чат в Mute: личные сообщения и групповые переписки"
           />
         </div>

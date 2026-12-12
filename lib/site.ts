@@ -9,7 +9,7 @@ export const SITE_URL =
  * поисковиков к sitemap. У каждой посадочной своя дата, чтобы правка главной
  * не «обновляла» соседние страницы.
  */
-export const HOME_UPDATED = "2026-12-08";
+export const HOME_UPDATED = "2026-12-12";
 export const DISCORD_ALTERNATIVE_UPDATED = "2026-12-12";
 export const VOICE_CHAT_UPDATED = "2026-10-17";
 export const DOWNLOAD_UPDATED = "2026-10-10";
@@ -19,6 +19,37 @@ export const LEGAL_UPDATED = "2026-11-29";
 
 /** Дата публичного запуска беты (пост в t.me/mutecalls от 5 января 2026). */
 export const PRODUCT_LAUNCHED = "2026-01-05";
+
+/**
+ * Скриншоты интерфейса: один список для JSON-LD (SoftwareApplication.screenshot),
+ * карты изображений в sitemap и llms.txt. 12.12.2026 ChatGPT на запрос про Mute
+ * подставил скриншот чужого приложения: наши лежали под именами calls.webp и
+ * chat.webp, шли на страницу через /_next/image и не входили в sitemap.
+ * Имена файлов и name на английском: так нейросети формулируют поиск картинок.
+ */
+export const SCREENSHOTS = [
+  {
+    src: "/screenshots/mute-voice-chat-group-call.webp",
+    width: 1292,
+    height: 932,
+    name: "Mute voice chat app screenshot: group call in a room of 8",
+    alt: "Скриншот Mute: звонок в голосовой комнате на 8 человек, у говорящих подсвечены аватары",
+  },
+  {
+    src: "/screenshots/mute-voice-chat-text-chat.webp",
+    width: 1292,
+    height: 932,
+    name: "Mute voice chat app screenshot: room text chat",
+    alt: "Скриншот Mute: текстовый чат комнаты",
+  },
+  {
+    src: "/hero-image-new1.webp",
+    width: 1440,
+    height: 1254,
+    name: "Mute voice chat app screenshot: call window",
+    alt: "Скриншот Mute: окно звонка с участниками комнаты",
+  },
+] as const;
 
 /**
  * OG-картинка по умолчанию для страниц без своей графики. Страницы, которые

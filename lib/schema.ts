@@ -1,4 +1,4 @@
-import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED } from "./site";
+import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED, SCREENSHOTS } from "./site";
 import { DOWNLOAD_CONFIG } from "./downloads";
 import { FEATURE_LIST } from "./facts";
 import type { FaqItem } from "./faq";
@@ -93,7 +93,15 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   dateModified: DOWNLOAD_CONFIG.released > HOME_UPDATED ? DOWNLOAD_CONFIG.released : HOME_UPDATED,
   inLanguage: "ru-RU",
   image: `${SITE_URL}/open-graph.png`,
-  screenshot: [`${SITE_URL}/hero-image-new1.webp`, `${SITE_URL}/calls.webp`, `${SITE_URL}/chat.webp`],
+  screenshot: SCREENSHOTS.map((s) => ({
+    "@type": "ImageObject",
+    url: `${SITE_URL}${s.src}`,
+    contentUrl: `${SITE_URL}${s.src}`,
+    width: s.width,
+    height: s.height,
+    name: s.name,
+    caption: s.alt,
+  })),
   offers: {
     "@type": "Offer",
     price: "0",

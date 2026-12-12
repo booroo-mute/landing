@@ -142,7 +142,7 @@ export default function VoiceChatPage() {
           </ol>
 
           <MarkdownImage
-            src="/calls.webp"
+            src="/screenshots/mute-voice-chat-group-call.webp"
             alt="Звонок в Mute: восемь друзей в комнате, у говорящих подсвечены аватары, внизу микрофон, звук и кнопка завершения"
             className="w-full h-auto mt-8 md:mt-10"
           />
