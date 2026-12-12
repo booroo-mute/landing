@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { webPageSchema } from "@/lib/schema";
+import { pageAlternates } from "@/lib/alternates";
 
 const TITLE = "Как удалить аккаунт — Mute";
 const DESCRIPTION =
@@ -15,7 +16,7 @@ const PUBLISHED = "2026-09-14";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/delete-account" },
+  alternates: pageAlternates("/delete-account"),
   openGraph: {
     ...OG_SITE,
     title: "Как удалить аккаунт Mute",

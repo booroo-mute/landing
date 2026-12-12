@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TranslationNotice from "@/components/TranslationNotice";
+import { pageAlternates } from "@/lib/alternates";
 
 // English translation of app/(ru)/terms/page.tsx. The Russian text is the
 // binding one: when it changes, this file changes with it, clause by clause.
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Terms of Use | Mute",
   description:
     "Terms of use of the Mute service: conditions of use, registration, rights and duties of the user and the administrator, personal data.",
-  alternates: { canonical: "/en/terms" },
+  alternates: pageAlternates("/en/terms"),
   openGraph: {
     ...OG_SITE_EN,
     title: "Terms of Use",

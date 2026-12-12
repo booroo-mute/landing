@@ -10,9 +10,10 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { SOFTWARE_APPLICATION_SCHEMA_EN } from "@/lib/schema";
 import { FAQ_ITEMS_EN } from "@/lib/faq.en";
+import { pageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en" },
+  alternates: pageAlternates("/en"),
 };
 
 // English home page. Same blocks as the Russian one (app/(ru)/page.tsx)

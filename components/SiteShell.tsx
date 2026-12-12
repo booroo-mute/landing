@@ -7,7 +7,7 @@ import MetrikaGoals from "@/components/MetrikaGoals";
 import MetrikaPageViews from "@/components/MetrikaPageViews";
 import JsonLd from "@/components/JsonLd";
 import { golosText } from "@/lib/fonts";
-import type { Locale } from "@/lib/i18n";
+import { EN_LIVE, type Locale } from "@/lib/i18n";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import { siteSchemas } from "@/lib/schema";
 import { METRIKA_INIT_SCRIPT } from "@/lib/metrika";
@@ -52,6 +52,9 @@ export default function SiteShell({
                 alternates.canonical, и объект из layout на них исчезает целиком */}
             <link rel="alternate" type="application/rss+xml" title="Mute: блог и гайды" href="/blog/feed.xml" />
           </>
+        )}
+        {locale === "en" && EN_LIVE && (
+          <link rel="alternate" type="text/plain" href="/en/llms.txt" title="llms.txt" />
         )}
         <JsonLd data={siteSchemas(locale)} />
         <LocaleProvider locale={locale}>

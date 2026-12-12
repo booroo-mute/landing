@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import TranslationNotice from "@/components/TranslationNotice";
 import { webPageSchema } from "@/lib/schema";
+import { pageAlternates } from "@/lib/alternates";
 
 // English translation of app/(ru)/delete-account/page.tsx. The Russian text
 // is the binding one: when it changes, this file changes with it.
@@ -17,7 +18,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/en/delete-account" },
+  alternates: pageAlternates("/en/delete-account"),
   openGraph: {
     ...OG_SITE_EN,
     title: "How to delete your Mute account",

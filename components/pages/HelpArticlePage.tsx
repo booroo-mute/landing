@@ -14,6 +14,7 @@ import { PUBLISHER_REF, SOFTWARE_APPLICATION_ID } from "@/lib/schema";
 import { SITE_URL, OG_SITE, OG_SITE_EN } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
+import { pageAlternates } from "@/lib/alternates";
 
 // Шаблон статьи справки: /help/<slug> из content/help и /en/help/<slug> из
 // content/en/help. OG-картинка генерируется в opengraph-image.tsx рядом с
@@ -29,7 +30,7 @@ export function helpArticleMetadata(slug: string, locale: Locale = "ru"): Metada
   return {
     title: en ? `${seoTitle} | Mute` : `${seoTitle} — Mute`,
     description: article.description,
-    alternates: { canonical: url },
+    alternates: pageAlternates(url),
     openGraph: {
       ...(en ? OG_SITE_EN : OG_SITE),
       title: seoTitle,

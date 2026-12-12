@@ -9,6 +9,7 @@ import CtaBanner from "@/components/CtaBanner";
 import { ORGANIZATION_SCHEMA_EN, SOFTWARE_APPLICATION_SCHEMA_EN, webPageSchema } from "@/lib/schema";
 import { FACTS } from "@/lib/facts";
 import { LAUNCHED_EN } from "@/lib/facts.en";
+import { pageAlternates } from "@/lib/alternates";
 
 const TITLE = "About Mute: a voice chat app for gaming with friends";
 const DESCRIPTION =
@@ -17,7 +18,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/en/about" },
+  alternates: pageAlternates("/en/about"),
   openGraph: {
     ...OG_SITE_EN,
     title: "About Mute",

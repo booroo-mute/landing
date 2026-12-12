@@ -11,6 +11,7 @@ import CtaBanner from "@/components/CtaBanner";
 import MarkdownImage from "@/components/MarkdownImage";
 import { FAQ_ITEMS, type FaqItem } from "@/lib/faq";
 import { SOFTWARE_APPLICATION_SCHEMA, webPageSchema } from "@/lib/schema";
+import { pageAlternates } from "@/lib/alternates";
 
 const TITLE = "Голосовой чат с другом онлайн: в браузере, без VPN";
 const DESCRIPTION =
@@ -19,7 +20,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: `${TITLE} — Mute`,
   description: DESCRIPTION,
-  alternates: { canonical: "/voice-chat" },
+  alternates: pageAlternates("/voice-chat"),
   openGraph: {
     ...OG_SITE,
     title: "Голосовой чат с другом онлайн — Mute",

@@ -15,6 +15,7 @@ import { SOFTWARE_APPLICATION_SCHEMA, SOFTWARE_APPLICATION_SCHEMA_EN, webPageSch
 import { SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_EN, OG_SITE, OG_SITE_EN } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
+import { pageAlternates } from "@/lib/alternates";
 
 // Посадочные под сценарии (телефон, демонстрация экрана, комнаты) живут в
 // content/landings/*.md (английские в content/en/landings) и рендерятся этим
@@ -35,7 +36,7 @@ export function landingMetadata(slug: string, locale: Locale = "ru"): Metadata {
     // В русском title тире исторически, в английском разделитель «|».
     title: en ? `${seoTitle} | Mute` : `${seoTitle} — Mute`,
     description: landing.description,
-    alternates: { canonical: url },
+    alternates: pageAlternates(url),
     openGraph: {
       ...(en ? OG_SITE_EN : OG_SITE),
       title: seoTitle,

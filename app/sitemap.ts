@@ -17,7 +17,54 @@ import {
   ABOUT_UPDATED,
   LEGAL_UPDATED,
   SCREENSHOTS,
+  EN_HOME_UPDATED,
+  EN_DOWNLOAD_UPDATED,
+  EN_VOICE_CHAT_UPDATED,
+  EN_ABOUT_UPDATED,
+  EN_LEGAL_UPDATED,
 } from "@/lib/site";
+import { EN_LIVE } from "@/lib/i18n";
+import { allPairs } from "@/lib/alternates";
+
+/**
+ * Английские адреса и hreflang в sitemap. Вызывается только при EN_LIVE:
+ * каждой русской странице из пары добавляются alternates, а её английская
+ * пара встаёт отдельной записью с теми же alternates.
+ */
+function withEnglish(entries: MetadataRoute.Sitemap, baseUrl: string): MetadataRoute.Sitemap {
+  const abs = (path: string) => `${baseUrl}${path === "/" ? "" : path}`;
+  const latest = (dates: Array<string | undefined>, fallback: string) =>
+    dates.filter((d): d is string => Boolean(d)).sort().at(-1) ?? fallback;
+  const download = DOWNLOAD_CONFIG.released > EN_DOWNLOAD_UPDATED ? DOWNLOAD_CONFIG.released : EN_DOWNLOAD_UPDATED;
+  const staticDates: Record<string, string> = {
+    "/en": EN_HOME_UPDATED,
+    "/en/download": download,
+    "/en/voice-chat": EN_VOICE_CHAT_UPDATED,
+    "/en/about": EN_ABOUT_UPDATED,
+    "/en/install": latest(getAllInstallGuides("en").map((g) => g.updated ?? g.date), EN_HOME_UPDATED),
+    "/en/help": latest(getAllHelpArticles("en").map((a) => a.updated ?? a.date), EN_HOME_UPDATED),
+    "/en/privacy": EN_LEGAL_UPDATED,
+    "/en/terms": EN_LEGAL_UPDATED,
+    "/en/delete-account": EN_LEGAL_UPDATED,
+  };
+
+  const out = [...entries];
+  for (const pair of allPairs()) {
+    const languages = { ru: abs(pair.ru), en: abs(pair.en), "x-default": abs(pair.ru) };
+    const i = out.findIndex((e) => e.url === abs(pair.ru));
+    if (i === -1) continue;
+    out[i] = { ...out[i], alternates: { languages } };
+    out.push({
+      url: abs(pair.en),
+      lastModified: new Date(pair.enUpdated ?? staticDates[pair.en] ?? EN_HOME_UPDATED),
+      changeFrequency: "monthly",
+      // На ступень ниже русской пары: основной спрос сайта русский.
+      priority: Math.max(0.3, Math.round(((out[i].priority ?? 0.5) - 0.1) * 10) / 10),
+      alternates: { languages },
+    });
+  }
+  return out;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
@@ -92,7 +139,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(HOME_UPDATED),
@@ -185,4 +232,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogUrls,
     ...releaseUrls,
   ];
+
+  return EN_LIVE ? withEnglish(entries, baseUrl) : entries;
 }

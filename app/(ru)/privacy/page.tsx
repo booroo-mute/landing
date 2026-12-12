@@ -3,12 +3,13 @@ import { DEFAULT_OG_IMAGE, OG_SITE } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
   title: "Политика обработки персональных данных — Mute",
   description:
     "Политика обработки персональных данных сайта mute.ac: цели и состав обрабатываемых данных, cookie и веб-аналитика, права субъектов и контакты оператора.",
-  alternates: { canonical: "/privacy" },
+  alternates: pageAlternates("/privacy"),
   openGraph: {
     ...OG_SITE,
     title: "Политика обработки персональных данных",

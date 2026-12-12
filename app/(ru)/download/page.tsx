@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { SOFTWARE_APPLICATION_SCHEMA, webPageSchema } from "@/lib/schema";
 import { DOWNLOAD_CONFIG } from "@/lib/downloads";
 import { webAppUrl } from "@/lib/webApp";
+import { pageAlternates } from "@/lib/alternates";
 
 // «программа для созвона на пк», «приложение для созвона на пк» (подсказки
 // 01.10.2026) в title. «голосовой чат скачать» (102 показа) и «скачать
@@ -24,7 +25,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/download" },
+  alternates: pageAlternates("/download"),
   openGraph: {
     ...OG_SITE,
     title: "Скачать Mute — голосовой чат для игр",

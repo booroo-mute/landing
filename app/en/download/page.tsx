@@ -8,6 +8,7 @@ import { DEFAULT_OG_IMAGE_EN, OG_SITE_EN, SITE_URL, EN_DOWNLOAD_UPDATED, PRODUCT
 import { SOFTWARE_APPLICATION_SCHEMA_EN, webPageSchema } from "@/lib/schema";
 import { DOWNLOAD_CONFIG } from "@/lib/downloads";
 import { webAppUrl } from "@/lib/webApp";
+import { pageAlternates } from "@/lib/alternates";
 
 // "voice chat app for pc", "voice chat app for gaming", "gaming voice chat
 // apps free" are Google's own suggestions (13.12.2026), so the title leads
@@ -19,7 +20,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/en/download" },
+  alternates: pageAlternates("/en/download"),
   openGraph: {
     ...OG_SITE_EN,
     title: "Download Mute, voice chat for gaming",

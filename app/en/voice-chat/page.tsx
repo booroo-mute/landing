@@ -14,6 +14,7 @@ import { SOFTWARE_APPLICATION_SCHEMA_EN, webPageSchema } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE_EN, OG_SITE_EN, SITE_URL, EN_VOICE_CHAT_UPDATED } from "@/lib/site";
 import { getUi } from "@/lib/ui";
 import { webAppUrl } from "@/lib/webApp";
+import { pageAlternates } from "@/lib/alternates";
 
 // Google's suggestions on 13.12.2026: "voice chat with friends online",
 // "free voice chat in browser", "group voice call online". "Voice chat
@@ -26,7 +27,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: `${TITLE} | Mute`,
   description: DESCRIPTION,
-  alternates: { canonical: "/en/voice-chat" },
+  alternates: pageAlternates("/en/voice-chat"),
   openGraph: {
     ...OG_SITE_EN,
     title: "Voice chat with friends online | Mute",

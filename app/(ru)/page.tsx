@@ -10,9 +10,10 @@ import FinalCallSection from "@/components/FinalCallSection";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { SOFTWARE_APPLICATION_SCHEMA } from "@/lib/schema";
+import { pageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: pageAlternates("/"),
 };
 
 export default function Home() {

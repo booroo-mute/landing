@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllInstallGuides } from "@/lib/install";
 import { getUi } from "@/lib/ui";
+import { pageAlternates } from "@/lib/alternates";
 
 const DESCRIPTION =
   "Step-by-step guides to installing the Mute voice chat app: the SmartScreen warning on Windows, installation and microphone access on macOS.";
@@ -13,7 +14,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Installing Mute: guides for Windows and macOS",
   description: DESCRIPTION,
-  alternates: { canonical: "/en/install" },
+  alternates: pageAlternates("/en/install"),
   openGraph: {
     ...OG_SITE_EN,
     title: "Installing Mute: guides for Windows and macOS",

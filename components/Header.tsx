@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import ButtonPrimary from "./ButtonPrimary";
 import { useOS } from "@/components/OSProvider";
 import { useLocale } from "@/components/LocaleProvider";
-import { localePath } from "@/lib/i18n";
+import { EN_LIVE, localePath } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { webAppUrl, pageIdFromPath } from "@/lib/webApp";
 
@@ -15,7 +15,9 @@ const navClass = "body-text text-text-secondary hover:text-accent transition-col
 export default function Header() {
   const os = useOS();
   const locale = useLocale();
-  const t = getUi(locale).header;
+  const ui = getUi(locale);
+  const t = ui.header;
+  const other = ui.footer.otherLanguage;
   const home = localePath(locale, "/");
   const isMobile = os === "mobile" || os === "other";
   const icon = os === "macos" ? "/macos.svg" : "/windows.svg";
@@ -46,6 +48,13 @@ export default function Header() {
                 {item.label}
               </Link>
             ),
+          )}
+          {/* Переключатель языка стоит только в английской шапке: в русской
+              идёт замер ссылок, её состав не меняем. */}
+          {EN_LIVE && locale === "en" && (
+            <a href={other.href} hrefLang={other.hrefLang} className={navClass}>
+              {other.short}
+            </a>
           )}
           {isMobile ? (
             <ButtonPrimary href={webAppUrl(pageIdFromPath(pathname), "header")} target="_blank" className="whitespace-nowrap max-sm:px-3">{t.openMute}</ButtonPrimary>

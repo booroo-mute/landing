@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Locale } from "@/lib/i18n";
+import { EN_LIVE, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 
 type FooterLink = { href: string; label: string; external?: boolean };
@@ -58,6 +58,12 @@ export default function Footer({ locale = "ru" }: { locale?: Locale }) {
                 {link.label}
               </Link>
             ))}
+            {/* Обычная ссылка, а не Link: у языков разные корневые layout. */}
+            {EN_LIVE && (
+              <a href={t.otherLanguage.href} hrefLang={t.otherLanguage.hrefLang} lang={t.otherLanguage.hrefLang} className={linkClass}>
+                {t.otherLanguage.label}
+              </a>
+            )}
           </nav>
         </div>
       </div>

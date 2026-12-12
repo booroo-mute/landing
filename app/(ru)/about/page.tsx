@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import CtaBanner from "@/components/CtaBanner";
 import { ORGANIZATION_SCHEMA, SOFTWARE_APPLICATION_SCHEMA, webPageSchema } from "@/lib/schema";
 import { LAUNCHED_RU } from "@/lib/facts";
+import { pageAlternates } from "@/lib/alternates";
 
 // Страница под запросы-определения: «мут это», «мьют это», «mute это»,
 // «что такое mute». 21.10–17.11 title был «Что значит «мут» и «мьют» в играх,
@@ -22,7 +23,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/about" },
+  alternates: pageAlternates("/about"),
   openGraph: {
     ...OG_SITE,
     title: "Что такое Mute",

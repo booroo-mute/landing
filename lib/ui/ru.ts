@@ -184,6 +184,9 @@ export const ru = {
       { href: "/privacy", label: "Политика конфиденциальности" },
       { href: "/terms", label: "Пользовательское соглашение" },
     ],
+    // Ссылка на другую языковую версию; показывается только при EN_LIVE.
+    // short стоит в шапке английской версии, русская шапка её не показывает.
+    otherLanguage: { href: "/en", label: "English", short: "EN", hrefLang: "en" },
   },
 };
 

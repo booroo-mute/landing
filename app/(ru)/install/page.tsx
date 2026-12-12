@@ -5,12 +5,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllInstallGuides } from "@/lib/install";
+import { pageAlternates } from "@/lib/alternates";
 
 export const metadata: Metadata = {
   title: "Установка Mute — инструкции для Windows и macOS",
   description:
     "Пошаговые инструкции по установке голосового чата Mute: предупреждение SmartScreen на Windows, установка и доступ к микрофону на macOS.",
-  alternates: { canonical: "/install" },
+  alternates: pageAlternates("/install"),
   openGraph: {
     ...OG_SITE,
     title: "Установка Mute: инструкции для Windows и macOS",

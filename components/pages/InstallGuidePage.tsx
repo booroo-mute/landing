@@ -15,6 +15,7 @@ import { PUBLISHER_REF, SOFTWARE_APPLICATION_ID } from "@/lib/schema";
 import { SITE_URL, OG_SITE, OG_SITE_EN } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
+import { pageAlternates } from "@/lib/alternates";
 
 // Шаблон инструкции по установке: /install/<slug> из content/install и
 // /en/install/<slug> из content/en/install.
@@ -31,7 +32,7 @@ export function installGuideMetadata(slug: string, locale: Locale = "ru"): Metad
   return {
     title: en ? `${seoTitle} | Mute` : `${seoTitle} — Mute`,
     description,
-    alternates: { canonical: url },
+    alternates: pageAlternates(url),
     openGraph: {
       ...(en ? OG_SITE_EN : OG_SITE),
       title: seoTitle,

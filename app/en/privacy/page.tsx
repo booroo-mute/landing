@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TranslationNotice from "@/components/TranslationNotice";
+import { pageAlternates } from "@/lib/alternates";
 
 // English translation of app/(ru)/privacy/page.tsx. The Russian text is the
 // binding one: when it changes, this file changes with it, clause by clause.
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy | Mute",
   description:
     "The personal data processing policy of mute.ac: purposes and types of data processed, cookies and web analytics, rights of data subjects and the operator's contacts.",
-  alternates: { canonical: "/en/privacy" },
+  alternates: pageAlternates("/en/privacy"),
   openGraph: {
     ...OG_SITE_EN,
     title: "Privacy Policy",

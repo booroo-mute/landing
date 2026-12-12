@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getAllHelpArticles } from "@/lib/help";
 import { itemListSchema, webPageSchema } from "@/lib/schema";
+import { pageAlternates } from "@/lib/alternates";
 
 const TITLE = "Помощь по Mute: звук, демонстрация экрана, установка";
 const DESCRIPTION =
@@ -15,7 +16,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: `${TITLE} — Mute`,
   description: DESCRIPTION,
-  alternates: { canonical: "/help" },
+  alternates: pageAlternates("/help"),
   openGraph: {
     ...OG_SITE,
     title: TITLE,
