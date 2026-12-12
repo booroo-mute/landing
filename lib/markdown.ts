@@ -2,12 +2,13 @@ import type { FaqItem } from "./faq";
 
 /**
  * Вытаскивает пары «**Вопрос?** Ответ» из markdown-секции частых вопросов
- * («## Коротко о частых вопросах», «## Частые вопросы …»). Используется,
+ * («## Коротко о частых вопросах», «## Частые вопросы …», в английских
+ * файлах «## Common questions»). Используется,
  * чтобы объявить FAQPage-разметку из того же текста, который видит читатель,
  * без дублирования вопросов во frontmatter.
  */
 export function extractFaq(markdown: string): FaqItem[] {
-  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы)[^\n]*\n/im);
+  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions)[^\n]*\n/im);
   if (!header || header.index === undefined) return [];
   const rest = markdown.slice(header.index + header[0].length);
   const nextHeading = rest.search(/^##\s/m);
@@ -30,7 +31,7 @@ export function extractFaq(markdown: string): FaqItem[] {
  * вопросы показывались бы дважды.
  */
 export function splitFaq(markdown: string): { body: string; faq: FaqItem[] } {
-  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы)[^\n]*\n/im);
+  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions)[^\n]*\n/im);
   if (!header || header.index === undefined) return { body: markdown, faq: [] };
   const rest = markdown.slice(header.index + header[0].length);
   const nextHeading = rest.search(/^##\s/m);

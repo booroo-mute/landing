@@ -62,7 +62,7 @@ export const en: UiStrings = {
   cta: {
     ariaLabel: "Try Mute",
     heading: "Get your friends on a call",
-    text: "Sign up in a minute (nickname, email, password) and invite your friends with a link. Free, in the browser or in the apps for Windows and macOS.",
+    text: "Sign up in a minute (nickname, email, password) and invite your friends with a link. It's free, in the browser or in the apps for Windows and macOS.",
     compactText: "Mute is free and opens right in the browser.",
   },
   cookie: {
@@ -89,6 +89,10 @@ export const en: UiStrings = {
   },
   breadcrumbs: { home: "Home", ariaLabel: "Breadcrumbs" },
   related: { heading: "Read next" },
+  landing: {
+    section: "Voice chat",
+    compactCta: "Signing up takes a minute and asks for a nickname, an email and a password.",
+  },
   notFound: {
     heading: "There's no page here",
     text: "The link may be out of date, or the address has a typo.",

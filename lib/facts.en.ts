@@ -45,7 +45,7 @@ export const FACT_LINES_EN: string[] = [
   "On a phone: the web version works in Safari on iPhone and Chrome on Android; there are no separate mobile apps",
   "Sign-up: nickname, email and password; no phone number; an account is required, there is no guest access",
   "Push-to-talk: in the Windows and macOS apps, on a key or a mouse button; the web version does not have it and uses a mute button",
-  "Noise suppression: on by default, can be switched off in sound settings; on a slow computer Mute falls back to a lighter built-in one",
+  "Noise cancellation: on by default, can be switched off in sound settings; on a slow computer Mute falls back to a lighter built-in noise suppression",
   "Interface languages: English, Russian, Japanese, Kazakh, Georgian, Armenian; chosen in profile settings",
   "There are no public servers or channels: you talk only with people you invited",
   "End-to-end encryption of calls is not claimed",

@@ -3,9 +3,10 @@ import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { getAllGameGuides, getGameGuideBySlug } from "@/lib/games";
 import { getReleaseBySlug } from "@/lib/releases";
 import { getInstallGuideBySlug } from "@/lib/install";
-import { getLandingBySlug } from "@/lib/landings";
+import { getAllLandings, getLandingBySlug } from "@/lib/landings";
 import { getHelpArticleBySlug } from "@/lib/help";
 import { getUi } from "@/lib/ui";
+import type { Locale } from "@/lib/i18n";
 
 interface RelatedItem {
   href: string;
@@ -24,6 +25,30 @@ interface RelatedLinksProps {
   current: `${Section}/${string}`;
   /** Сколько ссылок показать (frontmatter + добор из соседнего раздела). */
   limit?: number;
+  /** Язык страницы: английская ссылается только на английские материалы. */
+  locale?: Locale;
+}
+
+/**
+ * Английские материалы: посадочные, справка и установка из content/en.
+ * Блога, гайдов и релизов на английском нет, такие записи пропускаются.
+ * Дат на карточках нет: PostCard пишет их по-русски, а страницы вечнозелёные.
+ */
+function resolveEn(ref: string): RelatedItem | null {
+  const [section, slug] = ref.split("/");
+  if (section === "landings") {
+    const landing = getLandingBySlug(slug, "en");
+    return landing ? { href: `/en/voice-chat/${slug}`, title: landing.title, description: landing.description } : null;
+  }
+  if (section === "install") {
+    const guide = getInstallGuideBySlug(slug, "en");
+    return guide ? { href: `/en/install/${slug}`, title: guide.title, description: guide.description } : null;
+  }
+  if (section === "help") {
+    const article = getHelpArticleBySlug(slug, "en");
+    return article ? { href: `/en/help/${slug}`, title: article.title, description: article.description } : null;
+  }
+  return null;
 }
 
 function resolve(ref: string): RelatedItem | null {
@@ -56,20 +81,21 @@ function resolve(ref: string): RelatedItem | null {
 }
 
 /** Куда ведёт текущая страница в разделе; посадочные и релизы лежат под другими путями. */
-function currentHref(current: string): string {
+function currentHref(current: string, locale: Locale): string {
   const [section, slug] = current.split("/");
-  return section === "landings" ? `/voice-chat/${slug}` : `/${section}/${slug}`;
+  const path = section === "landings" ? `/voice-chat/${slug}` : `/${section}/${slug}`;
+  return locale === "en" ? `/en${path}` : path;
 }
 
 // Перелинковка: явные ссылки из frontmatter, а недостающие места добираем
 // свежими материалами из соседнего раздела. Из гайда и релиза — посты блога,
 // из поста и посадочной — гайды по играм (они приводят больше всего трафика).
-export default function RelatedLinks({ related = [], current, limit = 3 }: RelatedLinksProps) {
-  const seen = new Set<string>([currentHref(current)]);
+export default function RelatedLinks({ related = [], current, limit = 3, locale = "ru" }: RelatedLinksProps) {
+  const seen = new Set<string>([currentHref(current, locale)]);
   const items: RelatedItem[] = [];
 
   for (const ref of related) {
-    const item = resolve(ref);
+    const item = locale === "en" ? resolveEn(ref) : resolve(ref);
     if (item && !seen.has(item.href)) {
       seen.add(item.href);
       items.push(item);
@@ -78,7 +104,10 @@ export default function RelatedLinks({ related = [], current, limit = 3 }: Relat
 
   if (items.length < limit) {
     const wantGuides = current.startsWith("blog/") || current.startsWith("landings/");
-    const fallback: RelatedItem[] = wantGuides
+    // На английском добираем остальными посадочными: других лент там нет.
+    const fallback: RelatedItem[] = locale === "en"
+      ? getAllLandings("en").map((l) => ({ href: `/en/voice-chat/${l.slug}`, title: l.title, description: l.description }))
+      : wantGuides
       ? getAllGameGuides().map((g) => ({ href: `/games/${g.slug}`, title: g.title, description: g.description, date: g.updated ?? g.date, image: g.image }))
       : getAllBlogPosts().map((p) => ({ href: `/blog/${p.slug}`, title: p.title, description: p.description, date: p.updated ?? p.date, image: p.image }));
     for (const item of fallback) {
@@ -94,7 +123,7 @@ export default function RelatedLinks({ related = [], current, limit = 3 }: Relat
 
   return (
     <aside aria-labelledby="related-heading" className="mt-10 md:mt-12 border-t border-[#1F1F1F] pt-6 md:pt-8">
-      <h2 id="related-heading" className="title-medium-semibold">{getUi("ru").related.heading}</h2>
+      <h2 id="related-heading" className="title-medium-semibold">{getUi(locale).related.heading}</h2>
       {/* Те же карточки, что в блоке «Что нового, Mute?» на главной: колонка
           статьи не шире 920px, поэтому три карточки помещаются уже с md. */}
       <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
