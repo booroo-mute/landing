@@ -21,6 +21,8 @@ export const EN_HOME_UPDATED = "2026-12-13";
 export const EN_DOWNLOAD_UPDATED = "2026-12-13";
 export const EN_VOICE_CHAT_UPDATED = "2026-12-13";
 export const EN_ABOUT_UPDATED = "2026-12-13";
+/** День, когда на /en появились переводы документов (privacy, terms, delete-account). */
+export const EN_LEGAL_UPDATED = "2026-12-13";
 
 /** Дата публичного запуска беты (пост в t.me/mutecalls от 5 января 2026). */
 export const PRODUCT_LAUNCHED = "2026-01-05";

@@ -33,7 +33,7 @@ macOS lets only permitted programs see the screen. In the app, Mute shows the "A
 
 ## The share didn't start, or the window isn't in the list
 
-If you picked a screen and the button went back to its normal state, the share didn't start: the dialog was closed, the browser cancelled it, or another program is already capturing the screen. Press the button again and pick a specific window. Minimised windows often don't show up in the list, so restore the one you need before sharing.
+If you picked a screen and the button went back to its normal state, the share didn't start: the dialog was closed, the browser canceled it, or another program is already capturing the screen. Press the button again and pick a specific window. Minimized windows often don't show up in the list, so restore the one you need before sharing.
 
 ## The picture is blurry or laggy
 

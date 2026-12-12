@@ -55,6 +55,11 @@ export const FAQ_ITEMS_EN: FaqItem[] = [
       "Only the people in the call. Mute has no public rooms or channels, and nobody joins a call without an invitation. We do not claim end-to-end encryption.",
   },
   {
+    question: "What happens to my data if I delete my account?",
+    answer:
+      "You can delete the account yourself in profile settings, on the Account tab. After the request the account is frozen for 29 days, and signing in during that time cancels the deletion. Then the account and its data are deleted for good, except what the law requires us to keep. The steps are at mute.ac/en/delete-account, and retention periods are in the Privacy Policy at mute.ac/en/privacy.",
+  },
+  {
     question: "Can I use Mute without installing anything?",
     answer:
       "Yes. The web version at beta.mute.ac runs in a browser with WebRTC support, such as Chrome, Safari or Firefox.",

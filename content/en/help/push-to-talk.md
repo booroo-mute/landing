@@ -24,7 +24,7 @@ The same checkbox is available during a call, in the device settings.
 
 ## Which key to pick
 
-A keyboard key works, and so does the middle or a side mouse button. The key works even when a game is on screen and the Mute window is minimised.
+A keyboard key works, and so does the middle or a side mouse button. The key works even when a game is on screen and the Mute window is minimized.
 
 If you choose a letter or a digit, it keeps typing in chat and acting in the game. Mute warns about this with the line "This key keeps working in games and chat". Pick a key the game doesn't use. Left and right Ctrl, Shift and Alt count as different keys, so you can assign right Ctrl, for example.
 
@@ -58,7 +58,7 @@ A browser tab sees key presses only while it is open and active. Switch to the g
 
 **Can I assign a mouse button?** Yes, the middle button or a side button.
 
-**Does the key work when Mute is minimised and a game is on screen?** Yes. On a Mac this needs the Input Monitoring permission.
+**Does the key work when Mute is minimized and a game is on screen?** Yes. On a Mac this needs the Input Monitoring permission.
 
 **Why is the end of my sentence cut off?** Increase the "Release delay" on the "Sound" tab.
 
