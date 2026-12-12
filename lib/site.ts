@@ -16,6 +16,9 @@ export const DOWNLOAD_UPDATED = "2026-10-10";
 export const INSTALL_UPDATED = "2026-10-21";
 export const ABOUT_UPDATED = "2026-12-12";
 export const LEGAL_UPDATED = "2026-11-29";
+/** Английские страницы под /en: дата последней содержательной правки каждой. */
+export const EN_HOME_UPDATED = "2026-12-13";
+export const EN_DOWNLOAD_UPDATED = "2026-12-13";
 
 /** Дата публичного запуска беты (пост в t.me/mutecalls от 5 января 2026). */
 export const PRODUCT_LAUNCHED = "2026-01-05";
@@ -34,6 +37,7 @@ export const SCREENSHOTS = [
     height: 932,
     name: "Mute voice chat app screenshot: group call in a room of 8",
     alt: "Скриншот Mute: звонок в голосовой комнате на 8 человек, у говорящих подсвечены аватары",
+    altEn: "Mute screenshot: a call in a voice room of 8, speakers have a highlighted avatar",
   },
   {
     src: "/screenshots/mute-voice-chat-text-chat.webp",
@@ -41,6 +45,7 @@ export const SCREENSHOTS = [
     height: 932,
     name: "Mute voice chat app screenshot: room text chat",
     alt: "Скриншот Mute: текстовый чат комнаты",
+    altEn: "Mute screenshot: the text chat of a room",
   },
   {
     src: "/hero-image-new1.webp",
@@ -48,6 +53,7 @@ export const SCREENSHOTS = [
     height: 1254,
     name: "Mute voice chat app screenshot: call window",
     alt: "Скриншот Mute: окно звонка с участниками комнаты",
+    altEn: "Mute screenshot: the call window with the people in a room",
   },
 ] as const;
 
@@ -72,3 +78,12 @@ export const DEFAULT_OG_IMAGE = {
  * opengraph-image.tsx, и общая картинка её бы перекрыла.
  */
 export const OG_SITE = { siteName: "Mute", locale: "ru_RU" } as const;
+
+/** То же для английских страниц под /en. */
+export const OG_SITE_EN = { siteName: "Mute", locale: "en_US" } as const;
+export const DEFAULT_OG_IMAGE_EN = {
+  url: "/open-graph.png",
+  width: 1200,
+  height: 630,
+  alt: "Mute, voice chat for gaming",
+};

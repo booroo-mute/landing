@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE, OG_SITE, SITE_URL, DOWNLOAD_UPDATED, PRODUCT_LAUNCHED } from "@/lib/site";
 import Link from "next/link";
-import DownloadClient from "./DownloadClient";
+import DownloadClient from "@/components/DownloadClient";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";

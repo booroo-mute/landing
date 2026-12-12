@@ -1,13 +1,12 @@
 import type { Locale } from "@/lib/i18n";
 import { ru, type UiStrings } from "./ru";
+import { en } from "./en";
 
 export type { UiStrings };
 
-// Английский словарь добавляется вместе с первыми страницами под /en; до
-// тех пор маршрутов с locale="en" нет, и запасной вариант недостижим.
-const DICTIONARIES: Partial<Record<Locale, UiStrings>> = { ru };
+const DICTIONARIES: Record<Locale, UiStrings> = { ru, en };
 
 /** Строки общих компонентов для языка страницы. */
 export function getUi(locale: Locale): UiStrings {
-  return DICTIONARIES[locale] ?? ru;
+  return DICTIONARIES[locale];
 }

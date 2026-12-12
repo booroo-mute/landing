@@ -81,7 +81,26 @@ export const ru = {
   cookie: {
     before: "Пользуясь нашим сайтом, вы соглашаетесь с тем, что",
     link: "мы используем cookies",
+    // Текст после ссылки и кнопка отказа: в русском баннере их нет, он только
+    // сообщает о cookie. В английском аналитика включается после согласия.
+    after: "",
     ok: "Окей",
+    decline: "",
+  },
+  download: {
+    heading: "Скачать Mute для Windows и macOS",
+    forWindows: "Скачать для Windows",
+    forMacos: "Скачать для macOS",
+    autoStart: "Скачивание начнётся автоматически. Если загрузка не началась,",
+    clickHere: "нажмите сюда",
+    installCard: { title: "Инструкция по установке", forMacos: "для macOS", forBoth: "для Windows и macOS" },
+    secondCard: {
+      href: "https://t.me/mutecalls",
+      external: true,
+      title: "Подпишитесь на наш Telegram",
+      text: "чтобы не пропустить новости",
+    },
+    imageAlt: "Mute — голосовой чат для геймеров на Windows и macOS",
   },
   breadcrumbs: { home: "Главная", ariaLabel: "Хлебные крошки" },
   related: { heading: "Читайте также" },

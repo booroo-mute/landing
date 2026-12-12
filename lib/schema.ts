@@ -1,6 +1,8 @@
 import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED, SCREENSHOTS } from "./site";
 import { DOWNLOAD_CONFIG } from "./downloads";
 import { FEATURE_LIST } from "./facts";
+import { FEATURE_LIST_EN } from "./facts.en";
+import type { Locale } from "./i18n";
 import type { FaqItem } from "./faq";
 
 // Стабильные @id, чтобы Organization / WebSite / SoftwareApplication
@@ -111,6 +113,66 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   author: { "@id": ORGANIZATION_ID },
 };
 
+// ---------- Английская версия (/en) ----------
+// Организация и приложение те же сущности с теми же @id; меняются описания,
+// язык и адреса. У английского раздела свой узел WebSite: у него другой
+// язык и другой корень.
+export const WEBSITE_EN_ID = `${SITE_URL}/en#website`;
+
+export const ORGANIZATION_SCHEMA_EN = {
+  ...ORGANIZATION_SCHEMA,
+  alternateName: ["mute.ac"],
+  logo: { ...LOGO_IMAGE, caption: "Mute logo, voice chat for gaming" },
+  description:
+    "A small independent team that makes Mute, a free voice chat app for gaming with friends.",
+  contactPoint: {
+    ...ORGANIZATION_SCHEMA.contactPoint,
+    availableLanguage: ["English", "Russian"],
+  },
+};
+
+export const WEBSITE_SCHEMA_EN = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_EN_ID,
+  name: "Mute",
+  url: `${SITE_URL}/en`,
+  inLanguage: "en",
+  publisher: { "@id": ORGANIZATION_ID },
+};
+
+export const SOFTWARE_APPLICATION_SCHEMA_EN = {
+  ...SOFTWARE_APPLICATION_SCHEMA,
+  alternateName: ["mute.ac"],
+  url: `${SITE_URL}/en`,
+  description:
+    "Voice chat app for gaming with your own group of friends: 1:1 calls with video, rooms for up to 8 people, screen sharing, direct and group text chats.",
+  featureList: FEATURE_LIST_EN,
+  browserRequirements: "A browser with WebRTC support: Chrome, Safari, Firefox",
+  downloadUrl: `${SITE_URL}/en/download`,
+  installUrl: `${SITE_URL}/en/install`,
+  inLanguage: "en",
+  screenshot: SCREENSHOTS.map((s) => ({
+    "@type": "ImageObject",
+    url: `${SITE_URL}${s.src}`,
+    contentUrl: `${SITE_URL}${s.src}`,
+    width: s.width,
+    height: s.height,
+    name: s.name,
+    caption: s.altEn,
+  })),
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
+/** Узлы Organization и WebSite для обвязки страницы на её языке. */
+export function siteSchemas(locale: Locale) {
+  return locale === "en" ? [ORGANIZATION_SCHEMA_EN, WEBSITE_SCHEMA_EN] : [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
+}
+
 interface WebPageOptions {
   /** Абсолютный URL страницы. */
   url: string;
@@ -124,6 +186,8 @@ interface WebPageOptions {
   mainEntity?: Record<string, unknown>;
   /** Иллюстрация страницы, абсолютный URL. */
   image?: string;
+  /** Язык страницы; по умолчанию русский. */
+  locale?: Locale;
 }
 
 /**
@@ -140,6 +204,7 @@ export function webPageSchema({
   type = "WebPage",
   mainEntity,
   image,
+  locale = "ru",
 }: WebPageOptions) {
   return {
     "@context": "https://schema.org",
@@ -148,8 +213,8 @@ export function webPageSchema({
     url,
     name,
     description,
-    inLanguage: "ru-RU",
-    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: locale === "en" ? "en" : "ru-RU",
+    isPartOf: { "@id": locale === "en" ? WEBSITE_EN_ID : WEBSITE_ID },
     about: { "@id": SOFTWARE_APPLICATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
     ...(datePublished && { datePublished }),

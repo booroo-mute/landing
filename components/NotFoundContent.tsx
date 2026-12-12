@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import type { Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 
 // Содержимое страницы 404. Его показывают два файла: app/(ru)/not-found.tsx
 // (notFound() внутри русских страниц) и app/global-not-found.tsx (адрес, под
 // который нет маршрута).
-export default function NotFoundContent() {
-  const t = getUi("ru").notFound;
+export default function NotFoundContent({ locale = "ru" }: { locale?: Locale }) {
+  const t = getUi(locale).notFound;
   return (
     <>
       <Header />
@@ -27,7 +28,7 @@ export default function NotFoundContent() {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }
