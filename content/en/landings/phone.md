@@ -10,7 +10,7 @@ related:
   - "help/no-sound-or-cant-be-heard"
 ---
 
-Mute works on a phone with nothing to install. The web version is the same one as on a computer, and it opens in Safari on iPhone and in Chrome on Android. You get the same 1:1 calls, rooms for up to 8 people and chats. There is no separate app in the App Store or on Google Play, and we won't promise a date for one.
+Mute works on a phone with nothing to install. The web version is the same one as on a computer, and it opens in Safari on iPhone and in Chrome on Android. You get the same 1:1 calls, rooms for up to 8 people and chats. Mobile apps are in development, and we aren't naming a release date yet.
 
 ## How to get on a call from your phone
 
@@ -33,7 +33,7 @@ In Safari tap Share, then "Add to Home Screen". In Chrome on Android open the me
 
 ## Common questions
 
-**Is there a Mute app for Android or iPhone?** No. On a phone you use the web version in the browser, and there is nothing to install.
+**Is there a Mute app for Android or iPhone?** Not yet. Mobile apps are in development. For now you use the web version in the browser, and there is nothing to install.
 
 **Can I talk from a phone if my friend is on a Windows PC?** Yes. It doesn't matter where each of you joined from: a phone browser and the app or a browser on a PC end up in the same call. Use Safari on iPhone and Chrome on Android.
 

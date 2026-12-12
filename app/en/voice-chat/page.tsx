@@ -177,7 +177,7 @@ export default function VoiceChatPageEn() {
           <p className={p}>
             Installing Mute is optional. Calls, rooms and chats all work in
             the web version, so you can join from a borrowed computer, a school
-            laptop or a phone. There are no separate mobile apps, and the same
+            laptop or a phone. Mobile apps are in the works. For now the same
             web version opens in Safari on iPhone and in Chrome on Android.
             How to open it, allow the microphone and put an icon on the home
             screen is described on the page{" "}
@@ -204,9 +204,9 @@ export default function VoiceChatPageEn() {
 
           <h2 className={h2}>What to know before you start</h2>
           <p className={p}>
-            Mute is a young project from a small team. There are no mobile
-            apps, and on a phone you use the web version. There are no public
-            servers or channels either: Mute is for calls within your own
+            Mute is a young project from a small team. Mobile apps are still in
+            development, and for now you use the web version on a phone. There
+            are no public servers or channels: Mute is for calls within your own
             circle and won&apos;t fit a community of hundreds. Everyone on a
             call needs an account.
           </p>

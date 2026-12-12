@@ -117,7 +117,7 @@ export default function DownloadPageEn() {
             <a href={webAppUrl(PAGE, "web-section")} className={link}>beta.mute.ac</a>{" "}
             gives you calls, rooms, chats, video and screen sharing. On a
             phone, open the same address in Safari on iPhone or Chrome on
-            Android; there is no separate mobile app. Whether the browser can
+            Android. Mobile apps are in the works. Whether the browser can
             capture your screen and system sound depends on the browser and
             the operating system, and on a phone you can watch a
             friend&apos;s share. If you call often while playing, the desktop

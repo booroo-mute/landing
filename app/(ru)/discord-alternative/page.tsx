@@ -247,8 +247,8 @@ export default function DiscordAlternativePage() {
 
           <h3 className={h3}>На телефоне</h3>
           <p className={p}>
-            Мобильного приложения нет, но та же веб-версия открывается в
-            Safari на iPhone и в Chrome на Android. Как добавить её на
+            Мобильные приложения в разработке, а пока та же веб-версия
+            открывается в Safari на iPhone и в Chrome на Android. Как добавить её на
             домашний экран и дать доступ к микрофону, рассказано на странице{" "}
             <Link href="/voice-chat/phone" className={link}>
               про Mute на телефоне

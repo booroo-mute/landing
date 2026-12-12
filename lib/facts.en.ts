@@ -46,7 +46,7 @@ export const FACT_LINES_EN: string[] = [
   `Screen sharing: yes, in the apps and in the browser, with system audio, up to ${SCREEN_SHARE_MAX_EN}`,
   "One participant shares a screen at a time",
   `Each participant's volume is set separately: up to ${FACTS.participantVolumeMax.web}% in the browser, up to ${FACTS.participantVolumeMax.apps}% in the apps`,
-  "On a phone: the web version works in Safari on iPhone and Chrome on Android; there are no separate mobile apps",
+  "On a phone: the web version works in Safari on iPhone and Chrome on Android; mobile apps are in development and not released yet",
   "Sign-up: nickname, email and password; no phone number; an account is required, there is no guest access",
   "Push-to-talk: in the Windows and macOS apps, on a key or a mouse button; the web version does not have it and uses a mute button",
   "Noise cancellation: on by default, can be switched off in sound settings; on a slow computer Mute falls back to a lighter built-in noise suppression",
@@ -59,7 +59,7 @@ export const FACT_LINES_EN: string[] = [
 
 /** What the product does not have, so answer engines do not guess. */
 export const MISSING_LINES_EN: string[] = [
-  "No mobile apps in the App Store or Google Play: on a phone you use the web version in the browser",
+  "No mobile apps in the App Store or Google Play yet: they are in development with no release date announced, and on a phone you use the web version in the browser",
   "No guest access: the friend you call needs an account too (nickname, email, password; a phone number is not needed)",
   "No public servers, channels, roles, bots or random strangers",
   "No import of a Discord server: Mute has no servers, channels or roles, so a group gathers again by invite link",

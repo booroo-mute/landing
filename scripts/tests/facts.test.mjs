@@ -54,7 +54,8 @@ test("английские тексты не противоречат факта
     ["вход без аккаунта", (x) => /\bno (sign[- ]?up|registration)\b|\bno account (is )?(needed|required|necessary)\b|\bwithout (signing up|registering|registration)\b/i.test(x)],
     // Сквозное шифрование не заявляется: слово допустимо только с отрицанием.
     ["end-to-end encryption как утверждение", (x) => /\bend[- ]to[- ]end encrypt/i.test(x) && !negated.test(x)],
-    // Мобильных приложений нет.
+    // Мобильные приложения в разработке и не выпущены: магазины упоминаем
+    // только с отрицанием.
     ["мобильное приложение", (x) => /\b(app store|google play|rustore)\b/i.test(x) && !negated.test(x)],
     // Замеров задержки и памяти нет: числовое и сравнительное превосходство не заявляем.
     ["обещание пинга или задержки", (x) => /\b(low(er|est)?|zero|no|minimal) (latency|ping|lag)\b/i.test(x)],

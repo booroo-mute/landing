@@ -18,7 +18,7 @@ export const FAQ_ITEMS_EN: FaqItem[] = [
   {
     question: "What platforms does Mute run on?",
     answer:
-      "There are apps for Windows 10 and 11 and for macOS 14 or later on Apple Silicon. The web version opens in a current browser, on a phone too. There are no separate mobile apps.",
+      "There are apps for Windows 10 and 11 and for macOS 14 or later on Apple Silicon. The web version opens in a current browser, on a phone too. Mobile apps are in development and not out yet.",
   },
   {
     question: "How many people fit in a room?",

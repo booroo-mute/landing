@@ -123,9 +123,9 @@ export default function AboutPageEn() {
           <h2 className={h2}>What Mute doesn&apos;t have</h2>
           <p className={p}>
             Mute has no public servers, channels or roles. It is made for
-            your own circle and won&apos;t fit a community of hundreds. There
-            are no mobile apps, and on a phone you use the web version. There
-            is no guest access either, so a friend needs an account of their
+            your own circle and won&apos;t fit a community of hundreds. Mobile
+            apps are in development, and until they ship you use the web version
+            on a phone. There is no guest access, so a friend needs an account of their
             own to join a call. Registering takes a minute and asks for a
             nickname, an email and a password; a phone number isn&apos;t
             needed.
