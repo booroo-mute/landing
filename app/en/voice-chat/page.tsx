@@ -17,12 +17,16 @@ import { webAppUrl } from "@/lib/webApp";
 import { pageAlternates } from "@/lib/alternates";
 
 // Google's suggestions on 13.12.2026: "voice chat with friends online",
-// "free voice chat in browser", "group voice call online". "Voice chat
-// online with strangers" is a separate intent that Mute does not serve, so
-// the title and the first screen say "with friends".
+// "free voice chat in browser". "Voice chat online with strangers" is a
+// separate intent that Mute does not serve, so the title and the first
+// screen say "with friends".
+// Google Trends, 12 months to 6.12.2026: in the US "talk to friends online"
+// (44) is far ahead of "voice chat with friends" (6) and is the only phrase
+// of the group that grew over the year, so it stands in the description and
+// in one heading. Of the browser forms only "voice chat website" has data.
 const TITLE = "Voice chat with friends online, free and in the browser";
 const DESCRIPTION =
-  `Free voice chat with your own friends and no strangers: 1:1 calls, rooms for up to ${FACTS.roomLimit} people, video and screen sharing. It runs in the browser, on a phone too.`;
+  `Talk to friends online in a free voice chat with no strangers: 1:1 calls, rooms for up to ${FACTS.roomLimit}, video and screen sharing. It runs in the browser, on a phone too.`;
 
 export const metadata: Metadata = {
   title: `${TITLE} | Mute`,
@@ -140,7 +144,7 @@ export default function VoiceChatPageEn() {
             className="w-full h-auto mt-8 md:mt-10"
           />
 
-          <h2 className={h2}>Free voice chat in a browser tab</h2>
+          <h2 className={h2}>A free voice chat website with nothing to download</h2>
           <p className={p}>
             If all you want is a site where you can talk to friends, Mute
             works as one. The voice chat opens in a browser tab at{" "}
@@ -153,7 +157,7 @@ export default function VoiceChatPageEn() {
             sit in voice all evening.
           </p>
 
-          <h2 className={h2}>Voice chat for gaming without a server to set up</h2>
+          <h2 className={h2}>Talk to friends online without setting up a server</h2>
           <p className={p}>
             Mute is made for calling a friend on PC and talking while the game
             runs, so it has no servers or channels to configure. A room for

@@ -32,7 +32,7 @@ export const en: UiStrings = {
     marquee: ["✴ less interface", "⚡ more game", "✨ steady voice", "⛔ friends only"],
   },
   calls: {
-    heading: "Voice chat for gaming: a quick call or a full room",
+    heading: "Game voice chat with friends: a quick call or a full room",
     cards: [
       {
         title: "Call the way you like",

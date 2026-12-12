@@ -7,7 +7,7 @@ import { LAUNCHED_EN, SCREEN_SHARE_MAX_EN } from "./facts.en";
 
 export const FAQ_ITEMS_EN: FaqItem[] = [
   {
-    question: "Is Mute like Discord?",
+    question: "Is Mute a Discord alternative?",
     answer:
       `Partly. Mute covers the calling side: a friends list, 1:1 calls, voice rooms for up to ${FACTS.roomLimit} people, screen sharing, direct and group chats. It has no public servers, channels, roles or bots, so there is less to set up. For a large community Discord is the better fit.`,
   },

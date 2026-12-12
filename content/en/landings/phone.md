@@ -1,5 +1,5 @@
 ---
-title: "Voice chat in your phone browser, no app to install"
+title: "Voice chat on your phone, in the browser with no app to install"
 description: "Mute opens in Safari on iPhone and in Chrome on Android. How to get on a call from your phone in a minute, what works there and what doesn't."
 date: "2026-12-12"
 breadcrumb: "On your phone"

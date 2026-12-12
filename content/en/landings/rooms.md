@@ -1,6 +1,6 @@
 ---
-title: "Group voice call online for up to 8 friends"
-description: "A Mute room is a standing group voice call for up to 8 friends. They join by invite link in the browser or the app. Chat, video and screen sharing are inside."
+title: "Group voice chat for up to 8 friends"
+description: "A Mute room is a standing group voice chat for up to 8 friends. They join by invite link in the browser or the app, with text chat, video and screen sharing."
 date: "2026-12-12"
 breadcrumb: "Rooms"
 ru: "rooms"
@@ -10,7 +10,7 @@ related:
   - "help/invite-a-friend"
 ---
 
-A room in Mute is a group voice call that stays with your group. It holds up to 8 people, and the only way in is an invitation. Inside there is a room chat, video and screen sharing. There is no server to set up and there are no roles to assign. Mute is free and runs in the browser or in the apps for Windows and macOS.
+A room in Mute is a group voice chat that stays with your group. It holds up to 8 people, and the only way in is an invitation. Inside there is a room chat, video and screen sharing. There is no server to set up and there are no roles to assign. Mute is free and runs in the browser or in the apps for Windows and macOS.
 
 ## How to get your group together
 
@@ -28,7 +28,7 @@ Only people who have the link or an invitation. Mute has no public rooms and no 
 - Voice. A button turns your microphone on and off, and whoever is speaking is highlighted. The Windows and macOS apps also have push-to-talk, where you are heard only while you hold a key you chose.
 - Room chat. You can write during the call, react to messages, mention people with @ and use custom emoji.
 - Video. Everyone gets their own tile, and the quality adjusts to who is on your screen at the moment.
-- Screen sharing with sound. One person shares at a time and the rest watch, even from a phone. The [screen sharing page](/en/voice-chat/screen-share) has the details.
+- Screen sharing with audio. One person shares at a time and the rest watch, even from a phone. The [screen sharing page](/en/voice-chat/screen-share) has the details.
 
 ## If there are more than eight of you
 

@@ -93,7 +93,7 @@ export default function DownloadPageEn() {
             friends. It has 1:1 calls with no time limit, voice rooms for up
             to 8 people, and direct and group text chats. In a call you can
             turn on your camera or share your screen with sound, which also
-            works for watching a replay or a film together. Friends join by
+            works for watching a replay or a movie together. Friends join by
             invite link, and there are no public servers or channels. With
             push-to-talk the mic transmits only while you hold the key or
             mouse button you picked, so you can talk without leaving the game.

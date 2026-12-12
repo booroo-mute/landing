@@ -1198,6 +1198,22 @@ site=landing) и `analytics/mute.ac_GSC_2026-11-22.xlsx` (Search Console,
 
 Как судим: спрос на английском не измерен, Вордстат его не показывает. Первые данные появятся в Search Console через 4–6 недель после включения. Мерить регистрациями с `landing_path LIKE '/en%'` и долей дозвонившихся, а не визитами. Оценки звонков по странам смотреть в motherbase отдельно: у игроков далеко от серверов задержка и потери выше, поэтому на английских страницах нет обещаний про пинг.
 
+### 23.1. Сверка формулировок с Google Trends (13 декабря)
+
+Источник: выгрузка Алекса «Mute Google Trends 2026-12.xlsx», 12 групп сравнения, мир и США, 12 месяцев до 6 декабря 2026. Trends считает запрос по словам в любом порядке, поэтому «online voice chat» на деле это «gta online voice chat», а «game voice chat» во многом про голосовой чат внутри игр. «voice chat app» занят запросами про ИИ-ассистентов и Google Voice. В неделю 8 февраля 2026 «discord alternative» вырос с 9 до 75–100, и первая половина года завышена у всей ниши; к декабрю он опустился до 6.
+
+Что поменяли по этим данным:
+
+- Комнаты: «group voice call» заменён на «group voice chat» (США 58 против 51, Великобритания 43 против 18; у «call» все похожие запросы про WhatsApp).
+- Демонстрация экрана: «with sound» заменено на «with audio» в заголовке и H2, «film» на «movie», в H2 про совместный просмотр добавлено «watch party» (в США 82 % против 16 % у «watch together»), в списке сценариев появилось «streaming a game to friends» («stream to friends» 12 против 1 у «screen share with friends»).
+- Режим рации: добавлены H2 «What push-to-talk is» и вопрос «What is push-to-talk?» (первый похожий запрос в США), H2 про клавишу стал «The best push-to-talk key». «push to talk» держится на 75–87 весь год.
+- Телефон: заголовок начинается с «Voice chat on your phone» (55–64 против 1–10 у «voice chat without app»).
+- FAQ: «Is Mute like Discord?» стал «Is Mute a Discord alternative?» (главный похожий запрос «alternative to discord»).
+- `/en/voice-chat`: «talk to friends online» стоит в description и в одном H2 (в США 44 против 6 у «voice chat with friends», за год вырос с 45 до 52), H2 про браузер стал «A free voice chat website with nothing to download».
+- Главная: заголовок блока звонков стал «Game voice chat with friends», title и H1 прежние.
+
+Что оставили: «lightweight» в H1 (ищут «discord slow» и «discord lag», но обещаний про пинг и нагрузку мы не даём), «noise cancellation» (чаще «noise suppression», 9–17 против 3–4), title страницы загрузки. «teamspeak alternative» и «mumble alternative» дают ноль, страниц под них не нужно.
+
 Не делаем: `/en/discord-alternative` до первых данных Search Console, переходы по IP и языку браузера, английские версии блога и гайдов.
 
 Что осталось за Алексом: английские рендеры трёх скриншотов (на скриншоте текстового чата русская переписка), показать перевод документов и примечание к разделу 8 юристу.

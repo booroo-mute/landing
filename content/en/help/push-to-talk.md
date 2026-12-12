@@ -11,7 +11,11 @@ related:
   - "install/windows"
 ---
 
-Mute has push-to-talk. It works in the Windows and macOS apps starting with 1.1.8, which came out in November 2026. In this mode the microphone sends your voice only while you hold the key or mouse button you chose. The web version has no push-to-talk: there you turn the microphone on and off with the button in the call.
+Mute has push-to-talk. It works in the Windows and macOS apps starting with 1.1.8, which came out in November 2026. The web version has no push-to-talk: there you turn the microphone on and off with the button in the call.
+
+## What push-to-talk is
+
+Push-to-talk is a microphone mode. The microphone sends your voice only while you hold the key or mouse button you chose, and stays off the rest of the time. In a game this keeps your keyboard and the noise of the room out of the call.
 
 ## How to turn on push-to-talk
 
@@ -22,7 +26,7 @@ Mute has push-to-talk. It works in the Windows and macOS apps starting with 1.1.
 
 The same checkbox is available during a call, in the device settings.
 
-## Which key to pick
+## The best push-to-talk key
 
 A keyboard key works, and so does the middle or a side mouse button. The key works even when a game is on screen and the Mute window is minimized.
 
@@ -49,6 +53,8 @@ The microphone button in the call outranks the push-to-talk key. While the micro
 A browser tab sees key presses only while it is open and active. Switch to the game and the key stops working, and a game is exactly where push-to-talk is needed. So in the web version and on a phone the microphone is turned on and off with the button in the call, and push-to-talk is in the [apps for Windows and macOS](/en/download).
 
 ## Common questions
+
+**What is push-to-talk?** A microphone mode in which you are heard only while you hold a key.
 
 **Does Mute have push-to-talk?** Yes, in the Windows and macOS apps. The web version doesn't have it.
 

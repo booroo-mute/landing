@@ -1,6 +1,6 @@
 ---
-title: "Screen share with friends online, with sound"
-description: "Share your screen with friends in a Mute call, from the browser or the app: a whole screen or one window with system sound, at up to 1080p and 60 fps."
+title: "Screen share with audio, for friends in a call"
+description: "Share your screen with friends in a Mute call, from the browser or the app: a whole screen or one window with audio, at up to 1080p and 60 fps."
 date: "2026-12-12"
 breadcrumb: "Screen sharing"
 ru: "screen-share"
@@ -10,7 +10,7 @@ related:
   - "landings/phone"
 ---
 
-In Mute you share your screen inside the call itself, from the browser or from the app. You can show the whole screen or a single window, and the system sound goes with it, so your friends hear the replay, the film or the game the way you do. Screen sharing is free, and viewers only need a browser, which can be the one on their phone.
+In Mute you share your screen inside the call itself, from the browser or from the app. You can show the whole screen or a single window, and the system sound goes with it, so your friends hear the replay, the movie or the game the way you do. Screen sharing is free, and viewers only need a browser, which can be the one on their phone.
 
 ## How to start sharing your screen
 
@@ -19,22 +19,22 @@ In Mute you share your screen inside the call itself, from the browser or from t
 3. The button has a quality menu: 1080p at 30 or 60 fps, and 720p at 60 or 30. The default is 1080p at 30 fps. You can switch while you share, and the share doesn't restart.
 4. You can leave your camera on. Your video stays in a corner on top of the screen.
 
-## System sound
+## Screen share with audio
 
 Sound can travel with the picture, so viewers hear the video, the game or the music directly. In the Windows app this is the "Share audio" checkbox in the picker, and it is on from the start. In the browser you tick a checkbox in the browser's own dialog, and the browser and the operating system decide what can be sent: on some setups it is the sound of the whole computer, on others only the sound of a tab. If there is no checkbox, or a note next to it says audio isn't supported on this system, only the picture goes out. In that case try sharing a tab or use another browser.
 
 ## What people use it for
 
-- Watching a film or a series together. One person plays it and the others watch in the call.
+- Watching a movie or a show together. One person plays it and the others watch in the call.
 - Going over a replay. Show a CS2 or Dota 2 demo and explain out loud where it went wrong.
 - Helping with settings. A friend shares their screen and you tell them where to click.
-- Showing a game to your own group. Three friends can watch you play without a streaming platform in between.
+- Streaming a game to friends. Three people can watch you play without a streaming platform in between.
 
-## Watching a film together online
+## Watch movies together online: a watch party in a call
 
-Screen sharing with sound works when one of you has the film as a file on disk, on a video site or in a stream. That person opens it and shares the player window or the tab, and everyone else watches and talks in the same window. Only one of you needs the source, and when they pause, it pauses for everyone.
+A watch party over a screen share works when one of you has the movie as a file on disk, on a video site or in a stream. That person opens it and shares the player window or the tab, and everyone else watches and talks in the same window. Only one of you needs the source, and when they pause, it pauses for everyone.
 
-Paid streaming services are the exception. Their players protect video from capture, and viewers get a black rectangle. For those, use the service's own watch-together mode if it has one. You can also start the film on a countdown, each from your own account, and keep the call open for the talking. Half a second of drift is hard to notice.
+Paid streaming services are the exception. Their players protect video from capture, and viewers get a black rectangle. For those, use the service's own watch-together mode if it has one. You can also start the movie on a countdown, each from your own account, and keep the call open for the talking. Half a second of drift is hard to notice.
 
 A screen share is compressed video, so cinema-grade 4K won't come through. For an evening with two or three friends the quality is enough.
 
@@ -46,7 +46,7 @@ OBS with a streaming platform makes sense when you want overlays, a recording an
 
 ## If the screen is black or the picture stutters
 
-A black rectangle in place of a film means the streaming service protects its video from capture, and you need another way of watching together. If the picture stutters, lower the quality to 720p in the menu, which helps when a viewer's connection is weak. Other cases where a viewer can't see or hear the share are covered in the help article [Screen share not working](/en/help/screen-share-not-working).
+A black rectangle in place of a movie means the streaming service protects its video from capture, and you need another way of watching together. If the picture stutters, lower the quality to 720p in the menu, which helps when a viewer's connection is weak. Other cases where a viewer can't see or hear the share are covered in the help article [Screen share not working](/en/help/screen-share-not-working).
 
 ## Watching on a phone
 
@@ -54,7 +54,7 @@ A phone can show a screen share in Safari or Chrome, and the picture can go full
 
 ## Common questions
 
-**Will my friends hear the sound of the film?** Yes, if the audio checkbox is ticked: "Share audio" in the app, or the checkbox in the browser's dialog. Some browsers send sound only with a tab.
+**Will my friends hear the movie's audio?** Yes, if the audio checkbox is ticked: "Share audio" in the app, or the checkbox in the browser's dialog. Some browsers send sound only with a tab.
 
 **Can I share one window and not the whole screen?** Yes. When you start, you pick the entire screen or a specific window.
 
@@ -66,4 +66,4 @@ A phone can show a screen share in Safari or Chrome, and the picture can go full
 
 **Can two people share at once?** No. One person shares at a time.
 
-**Why is the screen black when I share a film?** The streaming service protects its video from capture. Use its watch-together mode, or start the film at the same moment on each side.
+**Why is the screen black when I share a movie?** The streaming service protects its video from capture. Use its watch-together mode, or start the movie at the same moment on each side.
