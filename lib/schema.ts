@@ -45,10 +45,9 @@ export const ORGANIZATION_SCHEMA = {
   description:
     "Небольшая независимая команда, которая делает Mute — бесплатный голосовой чат для игр, работающий в России без VPN.",
   foundingDate: "2026",
-  sameAs: [
-    "https://t.me/mutecalls",
-    "https://github.com/ylwsubmarine/mute-releases",
-  ],
+  // Репозиторий релизов на GitHub убран 12.12.2026: установщики и лента
+  // обновлений давно лежат на beta.mute.ac/updates, репозиторий заброшен.
+  sameAs: ["https://t.me/mutecalls"],
   contactPoint: {
     "@type": "ContactPoint",
     email: "hello@mute.ac",
