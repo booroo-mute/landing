@@ -45,6 +45,7 @@ ${landings.map((l) => `- [${l.title}](${SITE_URL}/voice-chat/${l.slug}): ${l.des
 ${install.map((g) => `- [${g.title}](${SITE_URL}/install/${g.slug}): ${g.description ?? ""}`).join("\n")}
 - [Что нового](${SITE_URL}/releases): история обновлений приложения
 - [Веб-версия](https://beta.mute.ac/welcome): Mute в браузере, без установки
+- [Логотип Mute](${SITE_URL}/mute-logo.png): иконка приложения, PNG 512×512
 
 ## Гайды по играм
 

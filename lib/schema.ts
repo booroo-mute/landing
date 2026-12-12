@@ -9,16 +9,28 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SOFTWARE_APPLICATION_ID = `${SITE_URL}/#app`;
 
+// Логотип для поисковиков и нейросетей: квадратная иконка приложения 512×512,
+// читается на белом и на тёмном фоне. До 12.12.2026 здесь стоял /logo.png:
+// светлая надпись в углу прозрачного квадрата, на белом фоне её не видно, и
+// ChatGPT в списке приложений показывал Mute без иконки. Имя файла говорящее:
+// поиск по картинкам опирается на него и на подпись.
+export const LOGO_URL = `${SITE_URL}/mute-logo.png`;
+export const LOGO_IMAGE = {
+  "@type": "ImageObject",
+  url: LOGO_URL,
+  contentUrl: LOGO_URL,
+  width: 512,
+  height: 512,
+  caption: "Логотип Mute, голосового чата для игр",
+};
+
 /** Издатель для Article/BlogPosting/TechArticle — ссылка на организацию. */
 export const PUBLISHER_REF = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: "Mute",
   url: SITE_URL,
-  logo: {
-    "@type": "ImageObject",
-    url: `${SITE_URL}/logo.png`,
-  },
+  logo: LOGO_IMAGE,
 };
 
 export const ORGANIZATION_SCHEMA = {
@@ -28,7 +40,8 @@ export const ORGANIZATION_SCHEMA = {
   name: "Mute",
   alternateName: ["Мьют", "Мут", "Муте"],
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  logo: LOGO_IMAGE,
+  image: LOGO_URL,
   description:
     "Небольшая независимая команда, которая делает Mute — бесплатный голосовой чат для игр, работающий в России без VPN.",
   foundingDate: "2026",

@@ -97,6 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(HOME_UPDATED),
       changeFrequency: "weekly",
       priority: 1,
+      images: [`${baseUrl}/mute-logo.png`],
     },
     {
       url: `${baseUrl}/discord-alternative`,

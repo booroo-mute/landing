@@ -82,7 +82,9 @@ export default function Footer() {
         <div className="h-8 md:h-10"></div>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <Image src="/mute-icon.svg" alt="Mute" width={32} height={32} />
+            {/* PNG с говорящим именем, а не SVG: поиск по картинкам берёт логотип
+                отсюда, векторные файлы он почти не индексирует. */}
+            <Image src="/mute-logo.png" alt="Логотип Mute" width={32} height={32} unoptimized />
             <span className="body-text text-text-secondary">© 2026 Mute</span>
           </div>
           <nav aria-label="Документы" className="flex flex-wrap gap-4 md:gap-6">
