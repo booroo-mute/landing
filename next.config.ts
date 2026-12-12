@@ -68,6 +68,18 @@ const nextConfig: NextConfig = {
         destination: "/releases/1-2-10",
         permanent: true,
       })),
+      // 12.12.2026: девять коротких постов о ранних обновлениях и августовская
+      // заметка в блоге сведены в /releases/arhiv-2026. За 28 дней в Google и
+      // 14 дней в Яндексе на всех вместе 2 клика, семь из девяти Google не
+      // держал в индексе. Сентябрьская заметка из блога вошла в пост о
+      // сентябрьском обновлении.
+      ...["0-2-1", "0-2-2", "pixel-interfeys", "tekstovye-chaty", "reakcii-i-upominaniya", "videozvonki", "invajt-ssylki", "leto-2026-nadezhnost", "avgust-2026-nadezhnost"].map((slug) => ({
+        source: `/releases/${slug}`,
+        destination: "/releases/arhiv-2026",
+        permanent: true,
+      })),
+      { source: "/blog/chto-pochinili-v-mute-avgust-2026", destination: "/releases/arhiv-2026", permanent: true },
+      { source: "/blog/chto-novogo-v-mute-sentyabr-2026", destination: "/releases/sentyabr-2026-zvuk-i-ustroystva", permanent: true },
       // Два поста сняты 14.09.2026 — адреса были в индексе,
       // ведём на ближайшие по смыслу страницы.
       { source: "/blog/zapret-dlya-discord-ne-rabotaet", destination: "/blog/discord-ne-rabotaet-segodnya", permanent: true },
