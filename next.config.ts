@@ -85,6 +85,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/kak-sozvonitsya-s-drugom-iz-drugoy-strany", destination: "/blog/kak-razgovarivat-s-drugom-onlayn", permanent: true },
       { source: "/blog/kak-poigrat-v-minecraft-s-drugom", destination: "/games/minecraft", permanent: true },
       { source: "/blog/smotret-film-vmeste-onlayn-s-drugom", destination: "/voice-chat/screen-share", permanent: true },
+      { source: "/games/wardogs", destination: "/blog/ne-slyshno-timmeytov-v-igre", permanent: true },
       // Два поста сняты 14.09.2026 — адреса были в индексе,
       // ведём на ближайшие по смыслу страницы.
       { source: "/blog/zapret-dlya-discord-ne-rabotaet", destination: "/blog/discord-ne-rabotaet-segodnya", permanent: true },
