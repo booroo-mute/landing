@@ -8,7 +8,7 @@ image: "/games/golosovoy-chat-v-minecraft.webp?v=3"
 ogImage: "/games/golosovoy-chat-v-minecraft-og.jpg?v=3"
 topic: novoice
 related:
-  - "blog/vo-chto-poigrat-s-drugom-po-seti"
+  - "blog/proksimiti-chat"
   - "blog/golosovoy-chat-v-brauzere"
   - "blog/kak-razgovarivat-s-drugom-onlayn"
 ---

@@ -86,6 +86,9 @@ const nextConfig: NextConfig = {
       { source: "/blog/kak-poigrat-v-minecraft-s-drugom", destination: "/games/minecraft", permanent: true },
       { source: "/blog/smotret-film-vmeste-onlayn-s-drugom", destination: "/voice-chat/screen-share", permanent: true },
       { source: "/games/wardogs", destination: "/blog/ne-slyshno-timmeytov-v-igre", permanent: true },
+      // Подборка кооперативов: 0 кликов в Google (вне индекса) и 0 в Яндексе.
+      // Старый адрес igry-bez-golosovogo-chata выше ведёт сразу на /games.
+      { source: "/blog/vo-chto-poigrat-s-drugom-po-seti", destination: "/games", permanent: true },
       // Два поста сняты 14.09.2026 — адреса были в индексе,
       // ведём на ближайшие по смыслу страницы.
       { source: "/blog/zapret-dlya-discord-ne-rabotaet", destination: "/blog/discord-ne-rabotaet-segodnya", permanent: true },
@@ -93,7 +96,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/teamspeak-telegram-ili-mute", destination: "/discord-alternative", permanent: true },
       { source: "/blog/analogi-discord-v-rossii", destination: "/discord-alternative", permanent: true },
       { source: "/blog/smotret-anime-vmeste-s-drugom", destination: "/voice-chat/screen-share", permanent: true },
-      { source: "/blog/igry-bez-golosovogo-chata", destination: "/blog/vo-chto-poigrat-s-drugom-po-seti", permanent: true },
+      { source: "/blog/igry-bez-golosovogo-chata", destination: "/games", permanent: true },
       { source: "/blog/kak-pozvonit-druzyam-v-igre-bez-discord", destination: "/blog/kak-razgovarivat-s-drugom-onlayn", permanent: true },
       { source: "/blog/mute-na-telefone", destination: "/voice-chat/phone", permanent: true },
       // 17.11.2026: Google дважды отказался индексировать пост (дубль интента с
