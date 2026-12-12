@@ -102,7 +102,7 @@
 ## Цели Метрики (счётчик 108242058) и Top.Mail.Ru (3772222)
 
 JS-цели, которые шлёт сайт (`components/MetrikaGoals.tsx`, `lib/metrika.ts`,
-`app/download/DownloadClient.tsx`). Их нужно завести в интерфейсе Метрики
+`app/(ru)/download/DownloadClient.tsx`). Их нужно завести в интерфейсе Метрики
 как «JavaScript-событие» с тем же идентификатором, иначе события не попадут
 в отчёты:
 

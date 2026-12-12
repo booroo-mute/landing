@@ -7,12 +7,30 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Русские страницы лежат в группе маршрутов app/(ru), и Next дописывает к
+// адресам сгенерированных картинок (opengraph-image.tsx) суффикс: первые
+// шесть знаков djb2-хэша пути папки в base36, например
+// /blog/<slug>/opengraph-image-9vbx5t. Адреса без суффикса стояли в og:image
+// до 13.12.2026 и остались в кэшах превью, поэтому отдаём по ним ту же
+// картинку. Алгоритм повторяет getMetadataRouteSuffix из
+// next/dist/lib/metadata/get-metadata-route.js; при обновлении Next сверить.
+function ogImageSuffix(appDir: string): string {
+  let hash = 5381;
+  for (let i = 0; i < appDir.length; i++) {
+    hash = ((hash << 5) + hash + appDir.charCodeAt(i)) & 0xffffffff;
+  }
+  return (hash >>> 0).toString(36).slice(0, 6);
+}
+const OG_IMAGE_SECTIONS = ["blog", "games", "help", "install", "releases"];
+
 const nextConfig: NextConfig = {
   // Сборка идёт на продовой машине рядом с живыми звонками (4 ядра, mediasoup).
   // По умолчанию Next берёт под статическую генерацию все ядра минус одно, и
   // на графике хоста это минута под 80% CPU (24.09.2026). Два воркера вдвое
   // мягче, сборка на ~50 страниц дольше на секунды. Вместе с nice в deploy.sh.
-  experimental: { cpus: 2 },
+  // globalNotFound: корневых layout два (app/(ru) и app/en), и страницу 404
+  // для адресов без маршрута отдаёт app/global-not-found.tsx.
+  experimental: { cpus: 2, globalNotFound: true },
   // Заголовок X-Powered-By ничего не даёт, кроме подсказки сканерам уязвимостей.
   poweredByHeader: false,
   images: {
@@ -37,6 +55,22 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        ...OG_IMAGE_SECTIONS.map((section) => ({
+          source: `/${section}/:slug/opengraph-image`,
+          destination: `/${section}/:slug/opengraph-image-${ogImageSuffix(`/(ru)/${section}/[slug]`)}`,
+        })),
+        {
+          source: "/itogi/:year/:token/opengraph-image",
+          destination: `/itogi/:year/:token/opengraph-image-${ogImageSuffix("/(ru)/itogi/[year]/[token]")}`,
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [

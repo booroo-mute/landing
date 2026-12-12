@@ -141,7 +141,8 @@ const SCAN_DIRS = ["content", "app", "components", "lib", "docs"];
 const SCAN_FILES = ["README.md"];
 const SCAN_EXT = /\.(md|mdx|ts|tsx|js|mjs|txt)$/;
 // Юридические страницы обязаны ссылаться на регулятора (приказ № 179, право обжалования).
-const LEGAL_PAGES = [/^app\/privacy\//, /^app\/terms\//, /^app\/delete-account\//];
+// Русские страницы лежат в группе app/(ru), английские переводы в app/en.
+const LEGAL_PAGES = [/^app\/(?:\(ru\)|en)\/(?:privacy|terms|delete-account)\//];
 
 // Всегда запрещено: утилиты и сама тема возврата доступа к заблокированным сервисам.
 const ALWAYS_FORBIDDEN =

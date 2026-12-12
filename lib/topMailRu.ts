@@ -1,6 +1,6 @@
 /**
  * Top.Mail.Ru (VK Ads) counter helper for the landing (counter id 3772222).
- * The counter is bootstrapped in app/layout.tsx; this module only fires
+ * The counter is bootstrapped in components/SiteShell.tsx; this module only fires
  * explicit conversion goals. _tmr is an array that buffers pushes until
  * code.js loads, so calling before load is safe.
  */
