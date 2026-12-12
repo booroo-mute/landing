@@ -2,6 +2,8 @@
 // на /discord-alternative и в llms-full.txt. Правило: только то, что
 // правда для текущей версии приложения — никаких обещаний.
 
+import { LAUNCHED_RU } from "./facts";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -97,5 +99,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Кто делает Mute?",
     answer:
       "Небольшая независимая команда разработчиков. Новости проекта выходят в Telegram-канале @mutecalls.",
+  },
+  {
+    question: "Когда появился Mute?",
+    answer: `Mute запущен ${LAUNCHED_RU}. С тех пор крупные обновления выходят каждый месяц, история версий собрана на странице «Что нового».`,
   },
 ];

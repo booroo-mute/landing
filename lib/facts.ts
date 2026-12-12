@@ -1,4 +1,5 @@
 import { DOWNLOAD_CONFIG } from "./downloads";
+import { PRODUCT_LAUNCHED } from "./site";
 
 // Единый источник фактов о продукте для видимых страниц, JSON-LD и llms.txt.
 // Правило: здесь только то, что правда для текущей версии приложения.
@@ -6,6 +7,18 @@ import { DOWNLOAD_CONFIG } from "./downloads";
 // одна строка здесь, а не 25 мест по сайту, как было 10.11.2026.
 // Проверка scripts/tests/facts.test.mjs ловит противоречащие формулировки
 // и захардкоженные номера версий вне lib/.
+
+const MONTHS_GENITIVE = [
+  "января", "февраля", "марта", "апреля", "мая", "июня",
+  "июля", "августа", "сентября", "октября", "ноября", "декабря",
+];
+const [launchYear, launchMonth, launchDay] = PRODUCT_LAUNCHED.split("-");
+/**
+ * Дата запуска словами («5 января 2026 года») для видимого текста. 12.12.2026
+ * ChatGPT написал «достоверной даты основания не нашёл»: дата стояла только
+ * в JSON-LD и в llms-full, на страницах её не было.
+ */
+export const LAUNCHED_RU = `${parseInt(launchDay)} ${MONTHS_GENITIVE[parseInt(launchMonth) - 1]} ${launchYear} года`;
 
 export const FACTS = {
   /** Дата последней ручной сверки фактов с приложением (ISO). */
@@ -75,6 +88,7 @@ export const FACT_LINES: string[] = [
   // Первой строкой: в пробе ChatGPT 2.12.2026 это отличие выпадало из пересказа.
   "Работает в России: да, VPN не требуется",
   `Цена: ${FACTS.price}`,
+  `Запущен ${LAUNCHED_RU}; крупные обновления выходят каждый месяц`,
   "Платформы: Windows, macOS, веб-браузер (WebRTC)",
   `Размер установщика: Windows около ${FACTS.installerSizeMb.windows} МБ, macOS около ${FACTS.installerSizeMb.macos} МБ`,
   `Актуальные версии: Windows ${FACTS.versions.windows}, macOS ${FACTS.versions.macos} (релиз ${FACTS.released}), обе обновляются сами`,

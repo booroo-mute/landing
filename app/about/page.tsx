@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import CtaBanner from "@/components/CtaBanner";
 import { ORGANIZATION_SCHEMA, SOFTWARE_APPLICATION_SCHEMA, webPageSchema } from "@/lib/schema";
+import { LAUNCHED_RU } from "@/lib/facts";
 
 // Страница под запросы-определения: «мут это», «мьют это», «mute это»,
 // «что такое mute». 21.10–17.11 title был «Что значит «мут» и «мьют» в играх,
@@ -172,6 +173,22 @@ export default function AboutPage() {
             <a href="mailto:hello@mute.ac" className={link}>
               hello@mute.ac
             </a>
+            .
+          </p>
+
+          {/* ChatGPT 12.12.2026 прочитал эту страницу и «Что нового» и написал,
+              что достоверной даты основания не нашёл. Теперь она в тексте. */}
+          <h2 className={h2}>Когда появился Mute</h2>
+          <p className={p}>
+            Mute запущен {LAUNCHED_RU}: в этот день в Telegram-канале
+            @mutecalls вышел пост о запуске. С тех пор крупные обновления
+            выходят каждый месяц. В апреле появились текстовые чаты, в мае
+            видеозвонки и демонстрация экрана, в сентябре вышло новое
+            приложение для Windows, в октябре для macOS. Вся история версий
+            лежит в разделе{" "}
+            <Link href="/releases" className={link}>
+              «Что нового»
+            </Link>
             .
           </p>
 
