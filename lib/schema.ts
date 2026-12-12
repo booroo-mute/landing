@@ -91,7 +91,8 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   // Приложение «свежеет» с каждым релизом, а не с правкой главной.
   dateModified: DOWNLOAD_CONFIG.released > HOME_UPDATED ? DOWNLOAD_CONFIG.released : HOME_UPDATED,
   inLanguage: "ru-RU",
-  image: `${SITE_URL}/open-graph.png`,
+  // Изображение приложения: скриншот звонка, а не надпись на чёрном фоне.
+  image: `${SITE_URL}${SCREENSHOTS[0].src}`,
   screenshot: SCREENSHOTS.map((s) => ({
     "@type": "ImageObject",
     url: `${SITE_URL}${s.src}`,
