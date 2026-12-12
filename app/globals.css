@@ -231,13 +231,9 @@
   .marquee { animation: none; }
 }
 
-/* Inline links must remain distinguishable without color perception.
-   Navigation lists (footer) are exempt: unlayered CSS beats Tailwind's
-   layered no-underline utility, so the exception lives here. */
+/* Inline links carry no underline at rest (Alex, 12.12.2026): the accent
+   colour marks them, and the underline appears on hover through the
+   hover:underline class each link already has. Only the offset is set here. */
 p a, li a, td a {
-  text-decoration-line: underline;
   text-underline-offset: 3px;
-}
-footer li a {
-  text-decoration-line: none;
 }
