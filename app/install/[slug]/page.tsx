@@ -12,7 +12,7 @@ import { articleRemarkPlugins, tableMarkdownComponents } from "@/components/mark
 import { withWebAppUtm } from "@/lib/webApp";
 import { getInstallGuideBySlug, getAllInstallSlugs } from "@/lib/install";
 import { PUBLISHER_REF, SOFTWARE_APPLICATION_ID } from "@/lib/schema";
-import { SITE_URL, DEFAULT_OG_IMAGE, OG_SITE } from "@/lib/site";
+import { SITE_URL, OG_SITE } from "@/lib/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       ...(guide.date && { publishedTime: guide.date }),
       ...(guide.updated && { modifiedTime: guide.updated }),
-      images: [DEFAULT_OG_IMAGE],
+      // OG-картинка генерируется в ./opengraph-image.tsx.
     },
     twitter: {
       card: "summary_large_image",
@@ -82,6 +82,7 @@ export default async function InstallPage({ params }: Props) {
           inLanguage: "ru-RU",
           url,
           mainEntityOfPage: url,
+          image: `${url}/opengraph-image`,
           about: { "@id": SOFTWARE_APPLICATION_ID },
           author: PUBLISHER_REF,
           publisher: PUBLISHER_REF,

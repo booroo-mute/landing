@@ -11,7 +11,7 @@ import { articleMarkdownComponents, articleRemarkPlugins } from "@/components/ma
 import { getHelpArticleBySlug, getAllHelpSlugs } from "@/lib/help";
 import { splitFaq, firstImageSrc } from "@/lib/markdown";
 import { PUBLISHER_REF, SOFTWARE_APPLICATION_ID } from "@/lib/schema";
-import { SITE_URL, DEFAULT_OG_IMAGE, OG_SITE } from "@/lib/site";
+import { SITE_URL, OG_SITE } from "@/lib/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: seoTitle,
       description: article.description,
       url,
-      images: [DEFAULT_OG_IMAGE],
+      // OG-картинка генерируется в ./opengraph-image.tsx.
       type: "article",
       publishedTime: article.date,
       ...(article.updated && { modifiedTime: article.updated }),
@@ -74,6 +74,7 @@ export default async function HelpArticlePage({ params }: Props) {
           inLanguage: "ru-RU",
           url,
           mainEntityOfPage: url,
+          image: `${url}/opengraph-image`,
           about: { "@id": SOFTWARE_APPLICATION_ID },
           author: PUBLISHER_REF,
           publisher: PUBLISHER_REF,

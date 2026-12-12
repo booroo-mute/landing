@@ -82,7 +82,8 @@ export default async function GameGuidePage({ params }: Props) {
           inLanguage: "ru-RU",
           url,
           mainEntityOfPage: url,
-          ...(guide.image && { image: `${SITE_URL}${guide.image}` }),
+          // Без своей иллюстрации в разметку идёт сгенерированная карточка.
+          image: guide.image ? `${SITE_URL}${guide.image}` : `${url}/opengraph-image`,
           author: PUBLISHER_REF,
           publisher: PUBLISHER_REF,
         }}
