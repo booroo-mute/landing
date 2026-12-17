@@ -3,6 +3,10 @@
 // изменился <lastmod> с прошлого запуска. Запускать после каждого деплоя:
 //   npm run indexnow          — только изменившиеся URL
 //   npm run indexnow -- --all — весь sitemap (первый запуск, смена домена)
+//   npm run indexnow -- --only /blog/staryy-adres /games/staryy — только
+//     перечисленные адреса, sitemap и состояние не трогаются. Нужно для
+//     страниц, которые ушли в 308: их нет в sitemap, и без пинга Яндекс
+//     неделями держит их в базе как дубли.
 // Состояние хранится в .indexnow-last.json (в .gitignore). Яндекс подхватывает
 // изменения за часы вместо дней/недель; шлём только дельту, чтобы не выглядеть
 // как спам-пинг одних и тех же адресов.
@@ -18,6 +22,8 @@ const ENDPOINTS = [
 ];
 const STATE_FILE = path.join(process.cwd(), ".indexnow-last.json");
 const sendAll = process.argv.includes("--all");
+const onlyAt = process.argv.indexOf("--only");
+const onlyUrls = onlyAt === -1 ? [] : process.argv.slice(onlyAt + 1).filter((a) => !a.startsWith("--")).map((a) => new URL(a, SITE_URL).href);
 
 async function getSitemapEntries() {
   const res = await fetch(`${SITE_URL}/sitemap.xml`);
@@ -53,6 +59,24 @@ async function ping(endpoint, urlList) {
     return false;
   }
   return true;
+}
+
+if (onlyAt !== -1) {
+  if (onlyUrls.length === 0) {
+    console.error("--only: не передано ни одного адреса");
+    process.exit(1);
+  }
+  console.log(`Отправляем ${onlyUrls.length} URL по списку:`);
+  onlyUrls.forEach((u) => console.log(`  ${u}`));
+  let sent = false;
+  for (const endpoint of ENDPOINTS) {
+    try {
+      sent = (await ping(endpoint, onlyUrls)) || sent;
+    } catch (err) {
+      console.error(`${endpoint} — ошибка:`, err.message);
+    }
+  }
+  process.exit(sent ? 0 : 1);
 }
 
 const entries = await getSitemapEntries();
