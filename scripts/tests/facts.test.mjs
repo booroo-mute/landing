@@ -86,3 +86,24 @@ test("lib/facts.ts согласован с lib/downloads.ts и имеет дат
   const missing = facts.slice(facts.indexOf("MISSING_LINES"));
   assert.doesNotMatch(missing, /push-to-talk|рации/iu, "режим рации не должен стоять в списке «чего нет»");
 });
+
+// 17.12.2026: в поиске и у ИИ-ассистентов спрашивают «он безопасен?» и «mute
+// android». Ответы в FAQ не должны обещать больше, чем есть: установщик для
+// Windows не подписан сертификатом, мобильные приложения не выпущены.
+test("FAQ про безопасность и телефоны не обещает лишнего", () => {
+  for (const [file, safe, phone] of [
+    [path.join("lib", "faq.ts"), "Безопасно ли скачивать Mute?", "Есть ли Mute на Android и iPhone?"],
+    [path.join("lib", "faq.en.ts"), "Is Mute safe to download?", "Is there a Mute app for Android or iPhone?"],
+  ]) {
+    const src = flat(file);
+    const answer = (q) => {
+      const at = src.indexOf(`question: "${q}"`);
+      assert.notEqual(at, -1, `${file}: нет вопроса «${q}»`);
+      return src.slice(at, src.indexOf("question:", at + 10) === -1 ? undefined : src.indexOf("question:", at + 10));
+    };
+    assert.match(answer(safe), /пока не подписан сертификатом|no code-signing certificate yet/, `${file}: про подпись установщика для Windows`);
+    assert.doesNotMatch(answer(safe), /без вирусов|нет вирусов|virus[- ]free|100 ?%/iu, `${file}: гарантий «без вирусов» не даём`);
+    assert.match(answer(phone), /в разработке|in development/, `${file}: мобильные приложения в разработке`);
+    assert.doesNotMatch(answer(phone), /скачать в|доступн[оы] в|available (on|in) the/iu, `${file}: приложения в магазинах не заявляем`);
+  }
+});

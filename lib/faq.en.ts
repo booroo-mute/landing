@@ -21,6 +21,16 @@ export const FAQ_ITEMS_EN: FaqItem[] = [
       "There are apps for Windows 10 and 11 and for macOS 14 or later on Apple Silicon. The web version opens in a current browser, on a phone too. Mobile apps are in development and not out yet.",
   },
   {
+    question: "Is Mute safe to download?",
+    answer:
+      "Download the installer only from mute.ac/en/download; we don't publish it anywhere else. The Mac app is signed by the developer and notarized by Apple. The Windows installer has no code-signing certificate yet, so Windows shows a SmartScreen window on the first install: it means the file isn't in Microsoft's database of known threats and that few people have downloaded it so far. The web version runs in the browser and installs nothing.",
+  },
+  {
+    question: "Is there a Mute app for Android or iPhone?",
+    answer:
+      "On a phone Mute opens in the browser: Safari on iPhone and Chrome on Android. Calls and rooms work there. Apps for Android and iPhone are in development, they are not in the stores yet, and we give no release date. Mute has no APK files, and sites that offer one have nothing to do with us.",
+  },
+  {
     question: "How many people fit in a room?",
     answer: `Up to ${FACTS.roomLimit}. A 1:1 call does not need a room and has no time limit.`,
   },
