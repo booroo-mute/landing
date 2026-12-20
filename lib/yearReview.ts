@@ -13,7 +13,17 @@
  * (trust proxy 'loopback'), поэтому передаём IP посетителя дальше.
  */
 
+import { WEB_APP_URL } from "@/lib/webApp";
+
 export const YEAR_REVIEW_YEAR = 2026;
+
+/**
+ * Куда ведёт «Открыть Mute» на странице по ссылке: тот же адрес, что у кнопки
+ * в вебклиенте (PUBLIC_CTA_URL в YearReviewPublicPage.js). Корень, а не
+ * /welcome: вошедший попадает в приложение, остальные на экран входа.
+ * По меткам видно, сколько людей пришло по ссылкам из итогов.
+ */
+export const YEAR_REVIEW_CTA_URL = `${new URL(WEB_APP_URL).origin}/?utm_source=year${YEAR_REVIEW_YEAR}&utm_medium=share`;
 
 const API = (process.env.MUTE_API_INTERNAL_URL ?? "http://127.0.0.1:3001").replace(/\/+$/, "");
 // Как TOKEN_RE в backend/contexts/yearReview/yearReviewContext.js: 16 знаков base64url.
@@ -85,8 +95,18 @@ const ARCHETYPES: Record<string, string> = {
   legend: "Легенда Mute",
 };
 
+/** Что нарисовано на картинке ранга (yearReview.archetypes.<id>.art в вебклиенте). */
+const ARCHETYPE_ART: Record<string, string> = {
+  recruit: "Зелёный росток пробился сквозь клавишу на залитом солнцем подоконнике.",
+  insider: "Лягушка и жёлтый слайм в наушниках смеются у общего микрофона.",
+  regular: "Потёртое кресло у окна, худи на подлокотнике и кружка какао.",
+  veteran: "Золотые крылья обрамляют гарнитуру с бирюзовой звуковой волной.",
+  legend: "Дракон из северного сияния пролетает над заснеженными горами.",
+};
+
 export const knownArchetype = (id: string) => (id in ARCHETYPES ? id : "regular");
 export const archetypeName = (id: string) => ARCHETYPES[knownArchetype(id)];
+export const archetypeArtAlt = (id: string) => ARCHETYPE_ART[knownArchetype(id)];
 
 export const hoursOf = (seconds: number) => Math.round((Number(seconds) || 0) / 3600);
 

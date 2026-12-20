@@ -3,6 +3,7 @@ import path from "path";
 import { ImageResponse } from "next/og";
 import { OG_SIZE, loadFont } from "@/lib/ogImage";
 import { archetypeName, cardRows, knownArchetype, type CardRowIcon, type YearReviewCard } from "@/lib/yearReview";
+import { ICON_PATHS } from "@/lib/yearReviewIcons";
 
 /**
  * Карточка «Итогов» 1200 × 630 для превью в мессенджерах: та же, что в окне
@@ -43,23 +44,6 @@ function asset(file: string, mime: string) {
   const buf = fs.readFileSync(path.join(process.cwd(), "assets/year-review", file));
   return `data:${mime};base64,${buf.toString("base64")}`;
 }
-
-// Иконки строк, как в вебклиенте (PixelClock, PixelPhone, PixelDice
-// в src/components/ui/Icon/IconRegistry.js), сетка 24 × 24.
-const rects = (list: number[][]) => list.map(([x, y, w, h]) => `M${x} ${y}h${w}v${h}h${-w}z`).join("");
-const ICON_PATHS: Record<CardRowIcon, string> = {
-  clock:
-    "M18 22H6v-2h12v2ZM6 20H4v-2h2v2Zm14 0h-2v-2h2v2ZM4 18H2V6h2v12Zm18 0h-2V6h2v12Zm-5-1h-2v-2h2v2Zm-2-2h-2v-2h2v2Zm-2-2h-2V6h2v7ZM6 6H4V4h2v2Zm14 0h-2V4h2v2Zm-2-2H6V2h12v2Z",
-  phone: rects([
-    [4, 1, 5, 2], [9, 3, 2, 4], [7, 7, 2, 4], [4, 12, 2, 2], [2, 3, 2, 9], [9, 11, 2, 2], [11, 13, 2, 2],
-    [13, 15, 4, 2], [17, 13, 4, 2], [21, 15, 2, 5], [6, 14, 2, 2], [8, 16, 2, 2], [10, 18, 2, 2], [12, 20, 9, 2],
-  ]),
-  dice: rects([
-    [1, 9, 14, 2], [1, 11, 2, 10], [1, 21, 14, 2], [13, 11, 2, 10], [5, 17, 2, 2], [9, 13, 2, 2], [9, 5, 2, 2],
-    [11, 3, 2, 2], [13, 1, 2, 2], [15, 1, 2, 2], [17, 3, 2, 2], [19, 5, 2, 2], [19, 11, 2, 2], [17, 13, 2, 2],
-    [21, 7, 2, 4], [14, 5, 2, 2], [17, 8, 2, 2],
-  ]),
-};
 
 function iconSrc(icon: CardRowIcon) {
   return dataUri(

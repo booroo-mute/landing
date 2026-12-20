@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LocaleProvider";
 import { localePath } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
@@ -17,12 +18,15 @@ const hiddenOnServer = () => false;
 // от него не зависят, согласно политике (§8) продолжение использования сайта
 // означает согласие. На английской (в словаре есть подпись decline) это
 // выбор: аналитика включается только после Accept, см. ConsentAnalytics.
+// На странице «Итогов» (/itogi/…) баннера нет: на телефоне он закрыл бы
+// единственную кнопку страницы (решение от 20 декабря 2026).
 export default function CookieBanner() {
   const locale = useLocale();
   const t = getUi(locale).cookie;
   const visible = useSyncExternalStore(subscribeConsent, undecided, hiddenOnServer);
+  const pathname = usePathname();
 
-  if (!visible) return null;
+  if (!visible || pathname?.startsWith("/itogi/")) return null;
 
   const withChoice = t.decline !== "";
 
