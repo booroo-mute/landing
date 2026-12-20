@@ -16,7 +16,9 @@ interface OgImageOptions {
 
 // Satori не читает woff2, поэтому для OG-картинок лежит отдельный TTF
 // (Golos Text, OFL) в assets/fonts. OffBit намеренно не используем: у него
-// нет статического TTF в репозитории.
+// нет статического TTF в репозитории. Manrope 500/600/700 (OFL, статические
+// TTF с Google Fonts) и Noto Sans Georgian / Armenian 600 (OFL) там же —
+// для карточки «Итогов», см. yearReviewCard.tsx.
 export function loadFont(file: string): ArrayBuffer {
   const buf = fs.readFileSync(path.join(process.cwd(), "assets/fonts", file));
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;

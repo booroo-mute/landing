@@ -2,7 +2,8 @@
  * «Итоги года» по ссылке-приглашению: mute.ac/itogi/2026/<token>.
  *
  * Данные берём у бэкенда (публичный GET /api/year-review/public/:token,
- * без авторизации): имя, тип и три числа, больше ничего. На проде бэкенд
+ * без авторизации): имя, ранг, два числа и любимая игра, больше ничего
+ * (игра — поле topGame; бэкенд без него отдаёт карточку без этой строки). На проде бэкенд
  * живёт на том же хосте, 127.0.0.1:3001. Локально можно направить на стенд:
  * MUTE_API_INTERNAL_URL=https://mute.alextsknf.com.
  *
@@ -24,7 +25,20 @@ export interface YearReviewCard {
   archetype: string;
   seconds: number;
   calls: number;
-  friendsTotal: number;
+  /** Название первой игры года, по-русски, если оно есть. Игр нет: null. */
+  game: string | null;
+}
+
+// Название приходит из каталога игр, но карточка не должна зависеть от его длины.
+const GAME_NAME_MAX = 60;
+
+function gameNameOf(topGame: unknown): string | null {
+  if (!topGame || typeof topGame !== "object") return null;
+  const { nameRu, name } = topGame as { nameRu?: unknown; name?: unknown };
+  const text = [nameRu, name].find((v) => typeof v === "string" && v.trim()) as string | undefined;
+  if (!text) return null;
+  const clean = text.trim().replace(/\s+/g, " ");
+  return clean.length > GAME_NAME_MAX ? `${clean.slice(0, GAME_NAME_MAX - 1).trimEnd()}…` : clean;
 }
 
 /** Карточка по токену или null: ссылку убрали, итоги истекли, бэкенд молчит. */
@@ -51,7 +65,7 @@ export async function fetchYearReviewCard(
       archetype: String(card.archetype || ""),
       seconds: Number(card.seconds) || 0,
       calls: Number(card.calls) || 0,
-      friendsTotal: Number(card.friendsTotal) || 0,
+      game: gameNameOf(card.topGame),
     };
   } catch {
     return null;
@@ -59,8 +73,8 @@ export async function fetchYearReviewCard(
 }
 
 /**
- * Названия типов, как в вебклиенте (locales/ru.json, yearReview.archetypes).
- * Тип, о котором лендинг ещё не знает, показываем как «Завсегдатай» —
+ * Названия рангов, как в вебклиенте (locales/ru.json, yearReview.archetypes).
+ * Ранг, о котором лендинг ещё не знает, показываем как «Завсегдатай» —
  * то же правило, что в приложении.
  */
 const ARCHETYPES: Record<string, string> = {
@@ -82,18 +96,24 @@ function plural(n: number, one: string, few: string, many: string) {
   return c === "one" ? one : c === "few" ? few : many;
 }
 
-/** Три числа карточки с подписями, как statHours/statCalls/statFriends в приложении. */
-export function cardStats(card: YearReviewCard) {
-  const hours = hoursOf(card.seconds);
+export type CardRowIcon = "clock" | "phone" | "dice";
+
+/**
+ * Строки карточки, как в приложении (finaleTime, finaleCalls, finaleGame и
+ * hoursShort в locales/ru.json вебклиента). Строки игры нет, если игр нет.
+ */
+export function cardRows(card: YearReviewCard): { icon: CardRowIcon; label: string; value: string }[] {
   return [
-    { value: hours, label: plural(hours, "час", "часа", "часов") },
-    { value: card.calls, label: plural(card.calls, "звонок", "звонка", "звонков") },
-    { value: card.friendsTotal, label: plural(card.friendsTotal, "друг всего", "друга всего", "друзей всего") },
+    { icon: "clock", label: "Время в звонках", value: `${hoursOf(card.seconds)} ч` },
+    { icon: "phone", label: "Всего звонков", value: String(card.calls) },
+    ...(card.game ? [{ icon: "dice" as const, label: "Любимая игра", value: card.game }] : []),
   ];
 }
 
-/** «312 часов в голосе, 418 звонков, 23 друга. Итоги 2026 в Mute.» */
+/** «312 часов в звонках, 418 звонков. Любимая игра — Counter-Strike 2. Итоги 2026 в Mute.» */
 export function cardDescription(card: YearReviewCard) {
   const hours = hoursOf(card.seconds);
-  return `${hours} ${plural(hours, "час", "часа", "часов")} в голосе, ${card.calls} ${plural(card.calls, "звонок", "звонка", "звонков")}, ${card.friendsTotal} ${plural(card.friendsTotal, "друг", "друга", "друзей")}. Итоги ${card.year} в Mute.`;
+  const numbers = `${hours} ${plural(hours, "час", "часа", "часов")} в звонках, ${card.calls} ${plural(card.calls, "звонок", "звонка", "звонков")}.`;
+  const game = card.game ? ` Любимая игра — ${card.game}.` : "";
+  return `${numbers}${game} Итоги ${card.year} в Mute.`;
 }
