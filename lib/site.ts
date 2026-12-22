@@ -14,7 +14,7 @@ export const DISCORD_ALTERNATIVE_UPDATED = "2026-12-12";
 export const VOICE_CHAT_UPDATED = "2026-10-17";
 export const DOWNLOAD_UPDATED = "2026-10-10";
 export const INSTALL_UPDATED = "2026-10-21";
-export const ABOUT_UPDATED = "2026-12-12";
+export const ABOUT_UPDATED = "2026-12-23";
 export const LEGAL_UPDATED = "2026-11-29";
 /** Страница-инструмент /mic-test и её английская пара. */
 export const MIC_TEST_UPDATED = "2026-12-22";
@@ -23,7 +23,7 @@ export const EN_MIC_TEST_UPDATED = "2026-12-22";
 export const EN_HOME_UPDATED = "2026-12-13";
 export const EN_DOWNLOAD_UPDATED = "2026-12-13";
 export const EN_VOICE_CHAT_UPDATED = "2026-12-13";
-export const EN_ABOUT_UPDATED = "2026-12-13";
+export const EN_ABOUT_UPDATED = "2026-12-23";
 /** День, когда на /en появились переводы документов (privacy, terms, delete-account). */
 export const EN_LEGAL_UPDATED = "2026-12-13";
 

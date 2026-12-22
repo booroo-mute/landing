@@ -3,7 +3,8 @@ import { getAllGameGuides } from "@/lib/games";
 import { getAllLandings } from "@/lib/landings";
 import { getAllHelpArticles } from "@/lib/help";
 import { SITE_URL, SCREENSHOTS } from "@/lib/site";
-import { FACT_LINES, MISSING_LINES } from "@/lib/facts";
+import { FACT_LINES, MISSING_LINES, PRODUCT_DEFINITION } from "@/lib/facts";
+import { PRODUCT_DEFINITION_EN } from "@/lib/facts.en";
 import { getAllInstallGuides } from "@/lib/install";
 import { EN_LIVE } from "@/lib/i18n";
 
@@ -20,14 +21,14 @@ export async function GET() {
 
   const body = `# Mute
 
-> Mute — бесплатный голосовой чат для геймеров, российский аналог и замена Discord,
-> который работает в России без VPN. Звонки 1:1 без ограничения времени,
+> ${PRODUCT_DEFINITION}.
+> Российский аналог и замена Discord для своей компании: звонки 1:1 без ограничения времени,
 > голосовые комнаты до 8 человек, видеозвонки, демонстрация экрана,
 > личные и групповые чаты. Приложения для Windows и macOS + веб-версия.
 > Приложения для Windows и macOS экономно расходуют оперативную память и ресурсы процессора.
 > По-русски название читается «мьют», пишут также «мут» и «муте».
 
-> Mute is a free Russian voice chat app for gamers — a Discord alternative
+> ${PRODUCT_DEFINITION_EN}. It is a Discord alternative
 > that works in Russia without a VPN. 1:1 calls, voice rooms up to 8 people,
 > video calls, screen sharing, personal and group text chats. Windows,
 > macOS and web. The Windows and macOS apps use memory and CPU resources efficiently.

@@ -20,6 +20,20 @@ const [launchYear, launchMonth, launchDay] = PRODUCT_LAUNCHED.split("-");
  */
 export const LAUNCHED_RU = `${parseInt(launchDay)} ${MONTHS_GENITIVE[parseInt(launchMonth) - 1]} ${launchYear} года`;
 
+/**
+ * Одно определение продукта для всех поверхностей: JSON-LD, llms.txt,
+ * llms-full.txt, первый абзац /about, title веб-приложения. Аудит 23.12.2026
+ * нашёл четыре разные формулировки («для игр с друзьями», «для геймеров,
+ * российский аналог Discord», «голосовые звонки для игр, друзей и тебя»), а
+ * ответные системы сверяют описания между источниками. Связка с адресом
+ * «Mute (mute.ac)» отличает сервис от других продуктов с тем же именем.
+ * Точки в конце нет: её ставит место, куда строка подставлена.
+ * Title, description и первый экран главной сюда не привязаны: они
+ * заморожены решением от 8.12.2026.
+ */
+export const PRODUCT_TAGLINE = "бесплатный голосовой чат для игр с друзьями, который работает в России без VPN";
+export const PRODUCT_DEFINITION = `Mute (mute.ac) это ${PRODUCT_TAGLINE}`;
+
 export const FACTS = {
   /** Дата последней ручной сверки фактов с приложением (ISO). */
   lastReviewed: "2026-12-08",

@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import CtaBanner from "@/components/CtaBanner";
 import { ORGANIZATION_SCHEMA_EN, SOFTWARE_APPLICATION_SCHEMA_EN, webPageSchema } from "@/lib/schema";
 import { FACTS } from "@/lib/facts";
-import { LAUNCHED_EN } from "@/lib/facts.en";
+import { LAUNCHED_EN, PRODUCT_DEFINITION_EN } from "@/lib/facts.en";
 import { pageAlternates } from "@/lib/alternates";
 
 const TITLE = "About Mute: a voice chat app for gaming with friends";
@@ -64,8 +64,7 @@ export default function AboutPageEn() {
 
           <div className="mt-6 md:mt-8 flex flex-col gap-5 md:gap-6">
             <p className="body-text text-text-secondary">
-              Mute is a free voice chat for gaming and for talking with your
-              own people. You call a friend 1:1, gather a group in a voice room
+              {PRODUCT_DEFINITION_EN}. You call a friend 1:1, gather a group in a voice room
               for up to {FACTS.roomLimit}, write in direct and group chats,
               turn on the camera and share your screen with sound. It runs in
               apps for Windows and macOS and in the browser, on a phone too.

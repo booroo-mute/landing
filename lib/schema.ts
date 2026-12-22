@@ -1,7 +1,7 @@
 import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED, SCREENSHOTS } from "./site";
 import { DOWNLOAD_CONFIG } from "./downloads";
-import { FEATURE_LIST } from "./facts";
-import { FEATURE_LIST_EN } from "./facts.en";
+import { FACTS, FEATURE_LIST, PRODUCT_DEFINITION, PRODUCT_TAGLINE } from "./facts";
+import { FEATURE_LIST_EN, PRODUCT_DEFINITION_EN } from "./facts.en";
 import type { Locale } from "./i18n";
 import type { FaqItem } from "./faq";
 
@@ -26,6 +26,14 @@ export const LOGO_IMAGE = {
   caption: "Логотип Mute, голосового чата для игр",
 };
 
+/**
+ * Другие имена сущности. Адрес сайта и «Mute voice chat» отличают сервис от
+ * тёзок (по запросу «mute.ac» поиск показывал криптотокен, файлообменник и
+ * издательство), русские написания ловят запросы «мьют», «мут», «муте».
+ */
+const ALTERNATE_NAMES = ["mute.ac", "Mute voice chat", "Мьют", "Мут", "Муте"];
+const ALTERNATE_NAMES_EN = ["mute.ac", "Mute voice chat"];
+
 /** Издатель для Article/BlogPosting/TechArticle — ссылка на организацию. */
 export const PUBLISHER_REF = {
   "@type": "Organization",
@@ -40,12 +48,11 @@ export const ORGANIZATION_SCHEMA = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: "Mute",
-  alternateName: ["Мьют", "Мут", "Муте"],
+  alternateName: ALTERNATE_NAMES,
   url: SITE_URL,
   logo: LOGO_IMAGE,
   image: LOGO_URL,
-  description:
-    "Небольшая независимая команда, которая делает Mute — бесплатный голосовой чат для игр, работающий в России без VPN.",
+  description: `Небольшая независимая команда, которая делает Mute (mute.ac): ${PRODUCT_TAGLINE}.`,
   foundingDate: "2026",
   // Репозиторий релизов на GitHub убран 12.12.2026: установщики и лента
   // обновлений давно лежат на beta.mute.ac/updates, репозиторий заброшен.
@@ -75,10 +82,10 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   "@type": "SoftwareApplication",
   "@id": SOFTWARE_APPLICATION_ID,
   name: "Mute",
-  alternateName: ["Мьют", "Мут", "Муте"],
+  alternateName: ALTERNATE_NAMES,
   url: SITE_URL,
-  description:
-    "Голосовой чат для геймеров — российский аналог Discord без VPN. Звонки 1:1 с видео, комнаты до 8 человек, демонстрация экрана, личные и групповые чаты.",
+  // Первое предложение общее для всех поверхностей (PRODUCT_DEFINITION).
+  description: `${PRODUCT_DEFINITION}. Российский аналог Discord: звонки 1:1 с видео, комнаты до ${FACTS.roomLimit} человек, демонстрация экрана, личные и групповые чаты.`,
   applicationCategory: "CommunicationApplication",
   applicationSubCategory: "Voice chat",
   featureList: FEATURE_LIST,
@@ -121,7 +128,7 @@ export const WEBSITE_EN_ID = `${SITE_URL}/en#website`;
 
 export const ORGANIZATION_SCHEMA_EN = {
   ...ORGANIZATION_SCHEMA,
-  alternateName: ["mute.ac"],
+  alternateName: ALTERNATE_NAMES_EN,
   logo: { ...LOGO_IMAGE, caption: "Mute logo, voice chat for gaming" },
   description:
     "A small independent team that makes Mute, a free voice chat app for gaming with friends.",
@@ -143,10 +150,9 @@ export const WEBSITE_SCHEMA_EN = {
 
 export const SOFTWARE_APPLICATION_SCHEMA_EN = {
   ...SOFTWARE_APPLICATION_SCHEMA,
-  alternateName: ["mute.ac"],
+  alternateName: ALTERNATE_NAMES_EN,
   url: `${SITE_URL}/en`,
-  description:
-    "Voice chat app for gaming with your own group of friends: 1:1 calls with video, rooms for up to 8 people, screen sharing, direct and group text chats.",
+  description: `${PRODUCT_DEFINITION_EN}. It has 1:1 calls with video, rooms for up to ${FACTS.roomLimit} people, screen sharing, and direct and group text chats.`,
   featureList: FEATURE_LIST_EN,
   browserRequirements: "A browser with WebRTC support: Chrome, Safari, Firefox",
   downloadUrl: `${SITE_URL}/en/download`,

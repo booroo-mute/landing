@@ -3,7 +3,7 @@ import { getAllHelpArticles } from "@/lib/help";
 import { getAllInstallGuides } from "@/lib/install";
 import { SITE_URL, SCREENSHOTS } from "@/lib/site";
 import { FACTS } from "@/lib/facts";
-import { FACT_LINES_EN, MISSING_LINES_EN } from "@/lib/facts.en";
+import { FACT_LINES_EN, MISSING_LINES_EN, PRODUCT_DEFINITION_EN } from "@/lib/facts.en";
 import { FAQ_ITEMS_EN } from "@/lib/faq.en";
 import { EN_LIVE } from "@/lib/i18n";
 
@@ -20,7 +20,7 @@ export async function GET() {
 
   const body = `# Mute
 
-> Mute is a free voice chat app for gaming with your own group of friends.
+> ${PRODUCT_DEFINITION_EN}.
 > It has 1:1 calls with no time limit, voice rooms for up to ${FACTS.roomLimit} people,
 > video calls, screen sharing with sound, and direct and group text chats.
 > There are apps for Windows and macOS and a web version that runs in the browser.

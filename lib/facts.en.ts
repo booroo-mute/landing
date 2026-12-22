@@ -19,6 +19,14 @@ export function formatDateEn(date: string): string {
 /** Launch date in words. */
 export const LAUNCHED_EN = formatDateEn(PRODUCT_LAUNCHED);
 
+/**
+ * The one-sentence definition of the product in English, shared by JSON-LD,
+ * /en/llms.txt, the first paragraph of /en/about and the English paragraph of
+ * the Russian llms files. No full stop: the place that uses it adds one.
+ * See PRODUCT_DEFINITION in lib/facts.ts.
+ */
+export const PRODUCT_DEFINITION_EN = "Mute (mute.ac) is a free voice chat app for gaming with friends";
+
 /** Top resolution and frame rate of a screen share, in English. */
 export const SCREEN_SHARE_MAX_EN = "1080p at 60 fps";
 

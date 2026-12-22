@@ -107,3 +107,33 @@ test("FAQ про безопасность и телефоны не обещае�
     assert.doesNotMatch(answer(phone), /скачать в|доступн[оы] в|available (on|in) the/iu, `${file}: приложения в магазинах не заявляем`);
   }
 });
+
+// 23.12.2026: аудит нашёл четыре разных определения продукта (главная, JSON-LD,
+// llms.txt, веб-приложение). Определение одно, в lib/facts.ts и lib/facts.en.ts;
+// каждая поверхность подставляет константу, а не пишет свою фразу.
+test("определение продукта одно и подставлено из lib/facts", () => {
+  const facts = read(path.join("lib", "facts.ts"));
+  const tagline = facts.match(/PRODUCT_TAGLINE = "([^"]+)"/)?.[1];
+  assert.ok(tagline, "в lib/facts.ts нет PRODUCT_TAGLINE");
+  assert.match(facts, /PRODUCT_DEFINITION = `Mute \(mute\.ac\) это \$\{PRODUCT_TAGLINE\}`/, "определение начинается со связки «Mute (mute.ac)»");
+  assert.doesNotMatch(tagline, /[.—]/u, "без точки в конце и без тире");
+  const en = read(path.join("lib", "facts.en.ts")).match(/PRODUCT_DEFINITION_EN = "([^"]+)"/)?.[1];
+  assert.match(en ?? "", /^Mute \(mute\.ac\) is /, "английское определение начинается с «Mute (mute.ac) is»");
+
+  for (const [file, name] of [
+    [path.join("lib", "schema.ts"), "PRODUCT_DEFINITION"],
+    [path.join("lib", "schema.ts"), "PRODUCT_DEFINITION_EN"],
+    [path.join("app", "llms.txt", "route.ts"), "PRODUCT_DEFINITION"],
+    [path.join("app", "llms.txt", "route.ts"), "PRODUCT_DEFINITION_EN"],
+    [path.join("app", "llms-full.txt", "route.ts"), "PRODUCT_DEFINITION"],
+    [path.join("app", "en", "llms.txt", "route.ts"), "PRODUCT_DEFINITION_EN"],
+    [path.join("app", "(ru)", "about", "page.tsx"), "PRODUCT_DEFINITION"],
+    [path.join("app", "en", "about", "page.tsx"), "PRODUCT_DEFINITION_EN"],
+  ]) {
+    assert.match(read(file), new RegExp(`\\$?\\{${name}\\}`), `${file}: определение не подставлено из ${name}`);
+  }
+  // Прежние формулировки определения не возвращаются в разметку и llms.
+  for (const file of [path.join("lib", "schema.ts"), path.join("app", "llms.txt", "route.ts"), path.join("app", "llms-full.txt", "route.ts")]) {
+    assert.doesNotMatch(flat(file), /Mute — бесплатный голосовой чат для геймеров|Голосовой чат для геймеров — российский аналог/u, `${file}: старое определение`);
+  }
+});

@@ -7,7 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import CtaBanner from "@/components/CtaBanner";
 import { ORGANIZATION_SCHEMA, SOFTWARE_APPLICATION_SCHEMA, webPageSchema } from "@/lib/schema";
-import { LAUNCHED_RU } from "@/lib/facts";
+import { LAUNCHED_RU, PRODUCT_DEFINITION } from "@/lib/facts";
 import { pageAlternates } from "@/lib/alternates";
 
 // Страница под запросы-определения: «мут это», «мьют это», «mute это»,
@@ -65,13 +65,12 @@ export default function AboutPage() {
 
           <div className="mt-6 md:mt-8 flex flex-col gap-5 md:gap-6">
             <p className="body-text text-text-secondary">
-              Mute (читается «мьют», в поиске часто пишут «мут» или «муте»)
-              это бесплатный голосовой чат для игр и разговоров со своими. В
-              нём звонят другу один на один, собираются компанией в голосовой
-              комнате до 8 человек, переписываются в личных и групповых чатах,
-              включают камеру и показывают экран со звуком. Mute работает в
-              России без VPN: в приложении для Windows и macOS и прямо в
-              браузере, в том числе на телефоне.
+              {PRODUCT_DEFINITION}. Название читается «мьют», в поиске часто
+              пишут «мут» или «муте». В Mute звонят другу один на один,
+              собираются компанией в голосовой комнате до 8 человек,
+              переписываются в личных и групповых чатах, включают камеру и
+              показывают экран со звуком. Есть приложения для Windows и macOS
+              и веб-версия в браузере, в том числе на телефоне.
             </p>
             <CtaBanner compact />
           </div>
