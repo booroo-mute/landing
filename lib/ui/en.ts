@@ -175,6 +175,7 @@ export const en: UiStrings = {
           { href: "/en/download", label: "Download", external: false },
           { href: "/en/install", label: "Installation", external: false },
           { href: "/en/help", label: "Help", external: false },
+          { href: "/en/mic-test", label: "Mic test", external: false },
           { href: "/releases", label: "Release notes (in Russian)", external: false },
         ],
       },

@@ -17,7 +17,7 @@ Sound settings in Mute are on the "Sound" tab: click your avatar or the gear at 
 
 Start with the microphone button in the call: if the microphone is off, its tooltip says "Unmute". If it is on and no sound goes out, after about 20 seconds Mute shows the warning "Nobody can hear you" with a "How to fix" button. The button opens the microphone picker. Choose the headset you are speaking into and watch the "Signal level". Meanwhile your friends see a red mark on your tile that says your microphone isn't sending audio.
 
-If Mute says your microphone is in use by another app, close the program that holds it and try again. "No microphone found" means the system doesn't see one, so reconnect the headset.
+If Mute says your microphone is in use by another app, close the program that holds it and try again. "No microphone found" means the system doesn't see one, so reconnect the headset. To check the microphone outside a call, open the [online mic test](/en/mic-test). It has a level meter and a 5-second recording you can play back.
 
 If the meter shows "Too quiet", raise the microphone volume with the "Volume" slider on the "Sound" tab. The slider exists in the app and in Chromium-based browsers such as Chrome and Edge. Safari and Firefox don't have it, and there the microphone level is set in the system.
 

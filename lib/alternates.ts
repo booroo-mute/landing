@@ -15,6 +15,7 @@ export const STATIC_PAIRS: Record<string, string> = {
   "/download": "/en/download",
   "/voice-chat": "/en/voice-chat",
   "/about": "/en/about",
+  "/mic-test": "/en/mic-test",
   "/install": "/en/install",
   "/help": "/en/help",
   "/privacy": "/en/privacy",

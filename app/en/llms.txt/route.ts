@@ -29,6 +29,7 @@ export async function GET() {
 
 - [Home](${en}): what Mute is and what it can do
 - [About Mute](${en}/about): the app, its name, what it has and what it lacks
+- [Online mic test](${en}/mic-test): a browser tool with a level meter, a 5-second recording with playback and a noise suppression switch; the sound stays on the page
 - [Voice chat with friends online](${en}/voice-chat): how to start a call in the browser, on a phone too
 ${landings.map((l) => `- [${l.title}](${en}/voice-chat/${l.slug}): ${l.description}`).join("\n")}
 - [Download](${en}/download): installers for Windows and macOS
