@@ -68,7 +68,8 @@ export default function BlogIndexPage() {
                 href={`/blog/${post.slug}`}
                 title={post.title}
                 description={post.description}
-                date={post.updated ?? post.date}
+                date={post.date}
+                updated={post.updated}
                 image={post.image}
               />
             ))}
@@ -86,7 +87,8 @@ export default function BlogIndexPage() {
                 href={`/games/${guide.slug}`}
                 title={guide.title}
                 description={guide.description}
-                date={guide.updated ?? guide.date}
+                date={guide.date}
+                updated={guide.updated}
                 image={guide.image}
               />
             ))}

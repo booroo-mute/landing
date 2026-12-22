@@ -13,6 +13,7 @@ interface RelatedItem {
   title: string;
   description?: string;
   date?: string;
+  updated?: string;
   image?: string;
 }
 
@@ -55,11 +56,11 @@ function resolve(ref: string): RelatedItem | null {
   const [section, slug] = ref.split("/");
   if (section === "blog") {
     const post = getBlogPostBySlug(slug);
-    return post ? { href: `/blog/${slug}`, title: post.title, description: post.description, date: post.updated ?? post.date, image: post.image } : null;
+    return post ? { href: `/blog/${slug}`, title: post.title, description: post.description, date: post.date, updated: post.updated, image: post.image } : null;
   }
   if (section === "games") {
     const guide = getGameGuideBySlug(slug);
-    return guide ? { href: `/games/${slug}`, title: guide.title, description: guide.description, date: guide.updated ?? guide.date, image: guide.image } : null;
+    return guide ? { href: `/games/${slug}`, title: guide.title, description: guide.description, date: guide.date, updated: guide.updated, image: guide.image } : null;
   }
   if (section === "releases") {
     const release = getReleaseBySlug(slug);
@@ -67,15 +68,15 @@ function resolve(ref: string): RelatedItem | null {
   }
   if (section === "install") {
     const guide = getInstallGuideBySlug(slug);
-    return guide ? { href: `/install/${slug}`, title: guide.title, description: guide.description, date: guide.updated ?? guide.date } : null;
+    return guide ? { href: `/install/${slug}`, title: guide.title, description: guide.description, date: guide.date, updated: guide.updated } : null;
   }
   if (section === "help") {
     const article = getHelpArticleBySlug(slug);
-    return article ? { href: `/help/${slug}`, title: article.title, description: article.description, date: article.updated ?? article.date } : null;
+    return article ? { href: `/help/${slug}`, title: article.title, description: article.description, date: article.date, updated: article.updated } : null;
   }
   if (section === "landings") {
     const landing = getLandingBySlug(slug);
-    return landing ? { href: `/voice-chat/${slug}`, title: landing.title, description: landing.description, date: landing.updated ?? landing.date, image: landing.image } : null;
+    return landing ? { href: `/voice-chat/${slug}`, title: landing.title, description: landing.description, date: landing.date, updated: landing.updated, image: landing.image } : null;
   }
   return null;
 }
@@ -108,8 +109,8 @@ export default function RelatedLinks({ related = [], current, limit = 3, locale 
     const fallback: RelatedItem[] = locale === "en"
       ? getAllLandings("en").map((l) => ({ href: `/en/voice-chat/${l.slug}`, title: l.title, description: l.description }))
       : wantGuides
-      ? getAllGameGuides().map((g) => ({ href: `/games/${g.slug}`, title: g.title, description: g.description, date: g.updated ?? g.date, image: g.image }))
-      : getAllBlogPosts().map((p) => ({ href: `/blog/${p.slug}`, title: p.title, description: p.description, date: p.updated ?? p.date, image: p.image }));
+      ? getAllGameGuides().map((g) => ({ href: `/games/${g.slug}`, title: g.title, description: g.description, date: g.date, updated: g.updated, image: g.image }))
+      : getAllBlogPosts().map((p) => ({ href: `/blog/${p.slug}`, title: p.title, description: p.description, date: p.date, updated: p.updated, image: p.image }));
     for (const item of fallback) {
       if (items.length >= limit) break;
       if (!seen.has(item.href)) {
@@ -136,6 +137,7 @@ export default function RelatedLinks({ related = [], current, limit = 3, locale 
             title={item.title}
             description={item.description}
             date={item.date}
+            updated={item.updated}
             image={item.image}
           />
         ))}

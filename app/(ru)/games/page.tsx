@@ -98,7 +98,8 @@ export default function GamesIndexPage() {
                       href={`/games/${guide.slug}`}
                       title={guide.title}
                       description={guide.description}
-                      date={guide.updated ?? guide.date}
+                      date={guide.date}
+                      updated={guide.updated}
                       image={guide.image}
                     />
                   ))}
