@@ -52,7 +52,9 @@ export default function Footer({ locale = "ru" }: { locale?: Locale }) {
             {/* PNG с говорящим именем, а не SVG: поиск по картинкам берёт логотип
                 отсюда, векторные файлы он почти не индексирует. */}
             <Image src="/mute-logo.png" alt={t.logoAlt} width={32} height={32} unoptimized />
-            <span className="body-text text-text-secondary">© 2026 Mute</span>
+            {/* Год подставляется при сборке: страницы статические, так что он
+                сменится с первой выкладкой нового года, без правки руками. */}
+            <span className="body-text text-text-secondary">© {new Date().getFullYear()} Mute</span>
           </div>
           <nav aria-label={t.docsAriaLabel} className="flex flex-wrap gap-4 md:gap-6">
             {t.legal.map((link) => (
