@@ -6,24 +6,24 @@
 // сервере обновлений всегда указывает на последнюю стабильную сборку, так
 // что ссылка тоже постоянная; меняется только номер ниже. Только Apple
 // Silicon и macOS 14+, это сказано на /download и в /install/macos.
-const MACOS_VERSION = '1.2.10'
+const MACOS_VERSION = '1.3.0'
 
 export const DOWNLOAD_CONFIG = {
   // Дата последнего релиза на странице: dateModified /download берёт её,
   // если она новее ручной DOWNLOAD_UPDATED, чтобы страница «свежела» с
   // каждым релизом без правки lib/site.ts.
-  released: '2026-12-09',
+  released: '2026-12-22',
   versions: {
     windows: '1.2.10',
     macos: MACOS_VERSION,
   },
   // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
   // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
-  // curl -sI <ссылка> | grep -i content-length. На 5.12.2026: 36 440 572 и
-  // 28 572 973 байт.
+  // curl -sI <ссылка> | grep -i content-length. Windows на 5.12.2026: 36 440 572 байт,
+  // Mac на 22.12.2026 (1.3.0): 31 950 677 байт.
   sizesMb: {
     windows: 36,
-    macos: 29,
+    macos: 32,
   },
   files: {
     windows: 'https://beta.mute.ac/updates/win/x64/stable/MuteSetup.exe',
