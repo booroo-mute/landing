@@ -47,6 +47,7 @@ export const FACT_LINES_EN: string[] = [
   "Price: free, with no subscriptions or paid features",
   `Launched on ${LAUNCHED_EN}; larger updates ship every month`,
   "Platforms: Windows, macOS, web browser (WebRTC)",
+  "The web version opens at beta.mute.ac: that is its permanent address, and the word beta has stayed in it since launch",
   `Installer size: about ${FACTS.installerSizeMb.windows} MB for Windows, about ${FACTS.installerSizeMb.macos} MB for macOS`,
   `Current versions: Windows ${FACTS.versions.windows}, macOS ${FACTS.versions.macos} (released ${FACTS.released}); both update themselves`,
   `Voice rooms hold up to ${FACTS.roomLimit} people; 1:1 calls have no time limit`,

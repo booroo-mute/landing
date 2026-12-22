@@ -104,6 +104,9 @@ export const FACT_LINES: string[] = [
   `Цена: ${FACTS.price}`,
   `Запущен ${LAUNCHED_RU}; крупные обновления выходят каждый месяц`,
   "Платформы: Windows, macOS, веб-браузер (WebRTC)",
+  // Perplexity 8.12.2026 прочитал адрес как «бета-версия, стабильность может
+  // быть разной». Переезда с beta.mute.ac нет (решение от 23.12.2026).
+  "Веб-версия открывается на beta.mute.ac: это постоянный адрес, слово beta в нём осталось с запуска",
   `Размер установщика: Windows около ${FACTS.installerSizeMb.windows} МБ, macOS около ${FACTS.installerSizeMb.macos} МБ`,
   `Актуальные версии: Windows ${FACTS.versions.windows}, macOS ${FACTS.versions.macos} (релиз ${FACTS.released}), обе обновляются сами`,
   `Лимит голосовой комнаты: ${FACTS.roomLimit} участников; звонки 1:1 без ограничения по времени`,
