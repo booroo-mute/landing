@@ -110,12 +110,6 @@ export const archetypeArtAlt = (id: string) => ARCHETYPE_ART[knownArchetype(id)]
 
 export const hoursOf = (seconds: number) => Math.round((Number(seconds) || 0) / 3600);
 
-const rules = new Intl.PluralRules("ru");
-function plural(n: number, one: string, few: string, many: string) {
-  const c = rules.select(n);
-  return c === "one" ? one : c === "few" ? few : many;
-}
-
 export type CardRowIcon = "clock" | "phone" | "dice";
 
 /**
@@ -130,10 +124,18 @@ export function cardRows(card: YearReviewCard): { icon: CardRowIcon; label: stri
   ];
 }
 
-/** «312 часов в звонках, 418 звонков. Любимая игра — Counter-Strike 2. Итоги 2026 в Mute.» */
-export function cardDescription(card: YearReviewCard) {
-  const hours = hoursOf(card.seconds);
-  const numbers = `${hours} ${plural(hours, "час", "часа", "часов")} в звонках, ${card.calls} ${plural(card.calls, "звонок", "звонка", "звонков")}.`;
-  const game = card.game ? ` Любимая игра — ${card.game}.` : "";
-  return `${numbers}${game} Итоги ${card.year} в Mute.`;
+/**
+ * Заголовок превью в мессенджерах: «Я Чемпион в Mute · Итоги 2026».
+ * Ранг «Легенда Mute» уже несёт название, второй раз его не пишем.
+ * Цифры есть на картинке, поэтому заголовок и описание работают на продукт
+ * (решение Алекса, 22.12.2026).
+ */
+export function cardTitle(card: YearReviewCard) {
+  const rank = archetypeName(card.archetype);
+  const where = rank.endsWith("Mute") ? "" : " в Mute";
+  return `Я ${rank}${where} · Итоги ${card.year}`;
 }
+
+/** Описание превью: что такое Mute, одной строкой. Одинаковое для всех карточек. */
+export const CARD_DESCRIPTION =
+  "Играем и созваниваемся в Mute. Бесплатно, без VPN, с показом экрана со звуком. Присоединяйся!";

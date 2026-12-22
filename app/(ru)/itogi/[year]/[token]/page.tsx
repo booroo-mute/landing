@@ -5,8 +5,8 @@ import YearReviewPublic from "@/components/yearReview/YearReviewPublic";
 import { OG_SITE } from "@/lib/site";
 import {
   YEAR_REVIEW_YEAR,
-  archetypeName,
-  cardDescription,
+  CARD_DESCRIPTION,
+  cardTitle,
   fetchYearReviewCard,
 } from "@/lib/yearReview";
 
@@ -34,10 +34,11 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   if (!card) {
     return { title: `Итоги ${YEAR_REVIEW_YEAR} — Mute`, robots: { index: false, follow: false } };
   }
-  const title = `${card.displayName}: ${archetypeName(card.archetype)} · Итоги ${card.year}`;
-  const description = cardDescription(card);
+  // В заголовке уже есть «Mute», хвост «— Mute» не добавляем.
+  const title = cardTitle(card);
+  const description = CARD_DESCRIPTION;
   return {
-    title: `${title} — Mute`,
+    title,
     description,
     robots: { index: false, follow: false },
     // images не задаём: Next подставит opengraph-image.tsx этого сегмента.
