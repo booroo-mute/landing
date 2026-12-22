@@ -33,7 +33,9 @@ export default function Footer({ locale = "ru" }: { locale?: Locale }) {
         <nav aria-label={t.navAriaLabel} className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:gap-x-8">
           {t.groups.map(({ title, links }) => (
             <div key={title}>
-              <h2 className="body-text text-text-primary font-semibold mb-3 md:mb-4">{title}</h2>
+              {/* Абзац, а не заголовок: названия колонок повторяются на каждой
+                  странице и попадали в её структуру четырьмя лишними h2. */}
+              <p className="body-text text-text-primary font-semibold mb-3 md:mb-4">{title}</p>
               <ul className="flex flex-col gap-2 md:gap-3">
                 {links.map((link) => (
                   <li key={link.href}>

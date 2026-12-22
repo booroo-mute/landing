@@ -123,7 +123,9 @@ export default function RelatedLinks({ related = [], current, limit = 3, locale 
 
   return (
     <aside aria-labelledby="related-heading" className="mt-10 md:mt-12 border-t border-[#1F1F1F] pt-6 md:pt-8">
-      <h2 id="related-heading" className="title-medium-semibold">{getUi(locale).related.heading}</h2>
+      {/* Подпись блока, а не h2: «Читайте также» не раздел статьи. Подпись
+          по-прежнему называет aside через aria-labelledby. */}
+      <p id="related-heading" className="title-medium-semibold">{getUi(locale).related.heading}</p>
       {/* Те же карточки, что в блоке «Что нового, Mute?» на главной: колонка
           статьи не шире 920px, поэтому три карточки помещаются уже с md. */}
       <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
