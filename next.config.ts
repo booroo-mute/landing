@@ -7,6 +7,13 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Страница проверки микрофона: единственное место на сайте, которому нужен
+// микрофон. Правило стоит после общего и заменяет у него один заголовок,
+// остальные страницы по-прежнему отдают microphone=().
+const MIC_TEST_HEADERS = [
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
+];
+
 // Русские страницы лежат в группе маршрутов app/(ru), и Next дописывает к
 // адресам сгенерированных картинок (opengraph-image.tsx) суффикс: первые
 // шесть знаков djb2-хэша пути папки в base36, например
@@ -45,6 +52,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      { source: "/mic-test", headers: MIC_TEST_HEADERS },
+      { source: "/en/mic-test", headers: MIC_TEST_HEADERS },
       // Статика из public/ по умолчанию отдаётся с max-age=0 (перепроверка
       // по ETag на каждый запрос). Картинки и шрифты меняются редко; при
       // замене файла с тем же именем добавляйте ?v=N к URL (см. content/games).
