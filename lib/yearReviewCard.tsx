@@ -16,9 +16,11 @@ import { ICON_PATHS } from "@/lib/yearReviewIcons";
  * а ступеньки углов нарисованы прямоугольниками поверх.
  *
  * Картинки рангов лежат в assets/year-review уже в размере карточки
- * (432 × 288, увеличены из 192 × 128 без сглаживания через ffmpeg
- * flags=neighbor из webclient/src/features/yearReview/art/archetypes):
- * Satori масштабирует картинки со сглаживанием и размыл бы пиксель-арт.
+ * (432 × 288, увеличены из 384 × 256 через ffmpeg flags=lanczos
+ * из webclient/src/features/yearReview/art/archetypes; у этой графики нет
+ * ровной сетки пикселей, так что увеличение без сглаживания её только портит).
+ * Новая картинка в вебклиенте = скопировать её в assets/year-review/art
+ * и пересобрать эту.
  */
 
 const C = {
