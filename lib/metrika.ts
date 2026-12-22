@@ -36,7 +36,9 @@ export type MetrikaGoal =
   | "download_win"
   | "download_mac"
   | "telegram_click"
-  | "guide_cta";
+  | "guide_cta"
+  // Первый успешный доступ к микрофону на /mic-test и /en/mic-test.
+  | "mic_test_start";
 
 declare global {
   interface Window {
