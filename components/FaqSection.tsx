@@ -30,7 +30,9 @@ export default function FaqSection({ items = FAQ_ITEMS, withSchema = true, tone 
               className="group border-b border-[#1F1F1F] py-4 md:py-5"
             >
               <summary className="title-medium-semibold cursor-pointer list-none flex items-center justify-between gap-4 marker:content-none">
-                {item.question}
+                {/* h3 внутри summary: вопрос входит в структуру заголовков под
+                    «Частыми вопросами». Размер и вес наследуются от summary. */}
+                <h3>{item.question}</h3>
                 <span
                   aria-hidden="true"
                   className="font-offbit text-2xl text-text-secondary group-open:rotate-45 transition-transform shrink-0"

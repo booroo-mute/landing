@@ -1,3 +1,4 @@
+import { Children, isValidElement, type ReactNode } from "react";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import MarkdownImage from "./MarkdownImage";
@@ -36,14 +37,32 @@ function hastText(node: unknown): string {
 /**
  * Абзац частых вопросов: «**Вопрос?** Ответ». Вопрос в таком абзаце
  * выносится на отдельную строку, чтобы ответ читался под ним, а не в
- * продолжение жирного текста. Распознаётся по форме: первый узел абзаца —
- * strong, который заканчивается вопросительным знаком.
+ * продолжение жирного текста, и становится заголовком h3 (см. FaqParagraph).
+ * Распознаётся по форме: первый узел абзаца — strong, который заканчивается
+ * вопросительным знаком.
  */
 function isFaqParagraph(node: unknown): boolean {
   const n = node as { children?: Array<{ type?: string; tagName?: string }> } | undefined;
   const first = n?.children?.[0];
   if (!first || first.type !== "element" || first.tagName !== "strong") return false;
   return /\?\s*$/.test(hastText(first).trim());
+}
+
+/**
+ * Вопрос как h3, ответ абзацем под ним. Вид тот же, что был у жирной строки
+ * внутри абзаца: размер текста статьи, а не размер раздела. Заголовком вопрос
+ * сделан ради структуры документа: по ней поиск и нейросети делят страницу на
+ * фрагменты, и пара «вопрос и ответ» становится отдельным фрагментом.
+ */
+function FaqParagraph({ children }: { children: ReactNode }) {
+  const [question, ...answer] = Children.toArray(children);
+  const questionText = isValidElement<{ children?: ReactNode }>(question) ? question.props.children : question;
+  return (
+    <>
+      <h3 className="body-text text-text-primary font-semibold mb-3">{questionText}</h3>
+      <p className="body-text text-text-secondary mb-5 md:mb-6">{answer}</p>
+    </>
+  );
 }
 
 /**
@@ -60,17 +79,12 @@ export function articleMarkdownComponents(eagerSrc: string | null = null, page =
     h3: ({ children }) => (
       <h3 className="title-medium-semibold mt-6 md:mt-8 mb-2 md:mb-3">{children}</h3>
     ),
-    p: ({ children, node }) => (
-      <p
-        className={
-          isFaqParagraph(node)
-            ? "body-text text-text-secondary mb-5 md:mb-6 [&>strong]:block [&>strong]:mb-3"
-            : "body-text text-text-secondary mb-5 md:mb-6"
-        }
-      >
-        {children}
-      </p>
-    ),
+    p: ({ children, node }) =>
+      isFaqParagraph(node) ? (
+        <FaqParagraph>{children}</FaqParagraph>
+      ) : (
+        <p className="body-text text-text-secondary mb-5 md:mb-6">{children}</p>
+      ),
     ul: ({ children }) => (
       <ul className="list-disc list-inside space-y-3 md:space-y-4 mb-5">{children}</ul>
     ),
