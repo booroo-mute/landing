@@ -16,6 +16,9 @@ export const DOWNLOAD_UPDATED = "2026-10-10";
 export const INSTALL_UPDATED = "2026-10-21";
 export const ABOUT_UPDATED = "2026-12-12";
 export const LEGAL_UPDATED = "2026-11-29";
+/** Страница-инструмент /mic-test и её английская пара. */
+export const MIC_TEST_UPDATED = "2026-12-22";
+export const EN_MIC_TEST_UPDATED = "2026-12-22";
 /** Английские страницы под /en: дата последней содержательной правки каждой. */
 export const EN_HOME_UPDATED = "2026-12-13";
 export const EN_DOWNLOAD_UPDATED = "2026-12-13";

@@ -15,12 +15,14 @@ import {
   DOWNLOAD_UPDATED,
   INSTALL_UPDATED,
   ABOUT_UPDATED,
+  MIC_TEST_UPDATED,
   LEGAL_UPDATED,
   SCREENSHOTS,
   EN_HOME_UPDATED,
   EN_DOWNLOAD_UPDATED,
   EN_VOICE_CHAT_UPDATED,
   EN_ABOUT_UPDATED,
+  EN_MIC_TEST_UPDATED,
   EN_LEGAL_UPDATED,
 } from "@/lib/site";
 import { EN_LIVE } from "@/lib/i18n";
@@ -41,6 +43,7 @@ function withEnglish(entries: MetadataRoute.Sitemap, baseUrl: string): MetadataR
     "/en/download": download,
     "/en/voice-chat": EN_VOICE_CHAT_UPDATED,
     "/en/about": EN_ABOUT_UPDATED,
+    "/en/mic-test": EN_MIC_TEST_UPDATED,
     "/en/install": latest(getAllInstallGuides("en").map((g) => g.updated ?? g.date), EN_HOME_UPDATED),
     "/en/help": latest(getAllHelpArticles("en").map((a) => a.updated ?? a.date), EN_HOME_UPDATED),
     "/en/privacy": EN_LEGAL_UPDATED,
@@ -172,6 +175,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(ABOUT_UPDATED),
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/mic-test`,
+      lastModified: new Date(MIC_TEST_UPDATED),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/install`,

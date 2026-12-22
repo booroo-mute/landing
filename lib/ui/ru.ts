@@ -200,6 +200,7 @@ export const ru = {
           { href: "/install", label: "Установка", external: false },
           { href: "/releases", label: "Что нового", external: false },
           { href: "/help", label: "Помощь", external: false },
+          { href: "/mic-test", label: "Проверка микрофона", external: false },
         ],
       },
       {
