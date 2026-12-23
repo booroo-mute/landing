@@ -15,8 +15,8 @@ import { getAllInstallGuides } from "./install";
  */
 export const STATIC_PAGES: Record<string, readonly Translation[]> = {
   "/": ["en", "ja"],
-  "/download": ["en"],
-  "/voice-chat": ["en"],
+  "/download": ["en", "ja"],
+  "/voice-chat": ["en", "ja"],
   "/about": ["en"],
   "/mic-test": ["en"],
   "/install": ["en"],
