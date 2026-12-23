@@ -14,7 +14,7 @@ import { getAllInstallGuides } from "./install";
  * перевод. Путь перевода всегда тот же под /<язык>: "/download" → "/en/download".
  */
 export const STATIC_PAGES: Record<string, readonly Translation[]> = {
-  "/": ["en"],
+  "/": ["en", "ja"],
   "/download": ["en"],
   "/voice-chat": ["en"],
   "/about": ["en"],

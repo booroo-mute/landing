@@ -3,13 +3,13 @@
  * его код вписывают сюда и в TRANSLATIONS; дальше компилятор покажет каждую
  * таблицу, которой не хватает строки (словарь, разметка, даты для sitemap).
  */
-export type Locale = "ru" | "en";
+export type Locale = "ru" | "en" | "ja";
 
 /** Язык перевода: любой, кроме русского. */
 export type Translation = Exclude<Locale, "ru">;
 
 /** Переводы в порядке, в котором они идут в hreflang, sitemap и футере. */
-export const TRANSLATIONS: readonly Translation[] = ["en"];
+export const TRANSLATIONS: readonly Translation[] = ["en", "ja"];
 
 /**
  * Английская версия открыта поисковикам (включена 13 декабря 2026). При false
@@ -28,8 +28,15 @@ export const EN_LIVE: boolean = true;
  */
 export const EN_LINK_ON_RU: boolean = true;
 
+/**
+ * Японская версия под /ja открыта поисковикам. Пока false, страницы под /ja
+ * отдают noindex, их нет в sitemap и в hreflang, ссылок на них с других
+ * языков нет.
+ */
+export const JA_LIVE: boolean = false;
+
 /** Язык страницы для schema.org (inLanguage). */
-export const LANGUAGE_TAG: Record<Locale, string> = { ru: "ru-RU", en: "en" };
+export const LANGUAGE_TAG: Record<Locale, string> = { ru: "ru-RU", en: "en", ja: "ja" };
 
 /** <title> с именем продукта: в русском тире исторически, в переводах «|». */
 export function titleWithBrand(locale: Locale, title: string): string {
@@ -38,7 +45,7 @@ export function titleWithBrand(locale: Locale, title: string): string {
 
 /** Открыт ли язык поисковикам. Русский открыт всегда. */
 export function isLive(locale: Locale): boolean {
-  const live: Record<Locale, boolean> = { ru: true, en: EN_LIVE };
+  const live: Record<Locale, boolean> = { ru: true, en: EN_LIVE, ja: JA_LIVE };
   return live[locale];
 }
 
@@ -60,7 +67,32 @@ export function localeOfPath(path: string): Locale {
 export const LANGUAGE_LINKS: Record<Locale, { href: string; label: string; short: string; hrefLang: string }> = {
   ru: { href: "/", label: "Русский", short: "RU", hrefLang: "ru" },
   en: { href: "/en", label: "English", short: "EN", hrefLang: "en" },
+  ja: { href: "/ja", label: "日本語", short: "JA", hrefLang: "ja" },
 };
+
+/**
+ * Разделы, которых на языке нет: ссылки в них ведут на английскую версию
+ * (в тексте ссылки стоит пометка языка). Японской справки и инструкций по
+ * установке нет, пока с /ja нет регистраций.
+ */
+const SECTIONS_IN_ENGLISH: Partial<Record<Locale, readonly string[]>> = {
+  ja: ["/install", "/help"],
+};
+
+/** Как localePath, но для раздела без перевода отдаёт английский адрес. */
+/**
+ * Разделитель между куском фразы и ссылкой внутри неё. В японском слова
+ * пишутся без пробелов, и пробел половинной ширины перед ссылкой выглядит
+ * ошибкой.
+ */
+export function wordGap(locale: Locale): string {
+  return locale === "ja" ? "" : " ";
+}
+
+export function sectionPath(locale: Locale, path: string): string {
+  const missing = SECTIONS_IN_ENGLISH[locale]?.some((s) => path === s || path.startsWith(`${s}/`));
+  return localePath(missing ? "en" : locale, path);
+}
 
 /**
  * На какие языки ссылается страница языка locale. Закрытый язык не

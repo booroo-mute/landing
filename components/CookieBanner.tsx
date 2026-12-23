@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LocaleProvider";
-import { localePath } from "@/lib/i18n";
+import { localePath, wordGap } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { readConsent, subscribeConsent, writeConsent } from "@/lib/consent";
 
@@ -35,7 +35,7 @@ export default function CookieBanner() {
       className={`fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-[400px] z-50 bg-background-tertiary border border-[#1F1F1F] p-4 md:p-5 flex gap-4 md:gap-5 ${withChoice ? "flex-col" : "items-center"}`}
     >
       <p className="body-text text-text-secondary">
-        {t.before}{" "}
+        {t.before}{wordGap(locale)}
         <Link href={localePath(locale, "/privacy")} className="underline hover:text-accent transition-colors">
           {t.link}
         </Link>

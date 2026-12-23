@@ -237,3 +237,43 @@
 p a, li a, td a {
   text-underline-offset: 3px;
 }
+
+/* Японская версия (/ja). У Golos Text и OffBit нет японских знаков: латиница
+   и цифры остаются в Golos, японский текст рисует системный гротеск (на Mac
+   Hiragino, на Windows BIZ UDPGothic или Meiryo, на Android Noto). Веб-шрифт
+   для японского не грузим: это несколько мегабайт. Правила стоят вне слоёв,
+   чтобы перекрыть размеры из @layer components. */
+html:lang(ja) body {
+  font-family: var(--font-golos), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, "Noto Sans JP", sans-serif;
+  /* Запрет переноса перед 。、」ー и маленькой каной. */
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Плотному японскому набору нужен интерлиньяж больше латинского. */
+html:lang(ja) .body-text {
+  line-height: 1.75;
+}
+
+html:lang(ja) .title-medium,
+html:lang(ja) .title-medium-semibold {
+  line-height: 1.5;
+}
+
+/* Заголовки переносятся по границам фраз, а не посреди слова (Chrome и Edge;
+   остальные браузеры правило пропускают). */
+html:lang(ja) .title-large,
+html:lang(ja) .title-medium,
+html:lang(ja) .title-medium-semibold {
+  word-break: auto-phrase;
+}
+
+/* Бегущая строка: в OffBit остаются только значки, японский текст идёт
+   жирным системным шрифтом без разрядки. */
+html:lang(ja) .title-accent {
+  /* "Offbit" по имени, а не var(--font-offbit): в переменной после него уже
+     стоит sans-serif, и список японских шрифтов за ней не сработал бы. */
+  font-family: "Offbit", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}

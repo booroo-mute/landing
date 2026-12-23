@@ -11,7 +11,7 @@ import { tmrReachGoal } from "@/lib/topMailRu";
 import { ymReachGoal } from "@/lib/metrika";
 import { captureCta } from "@/lib/acquisition";
 import { useLocale } from "@/components/LocaleProvider";
-import { localePath } from "@/lib/i18n";
+import { localePath, sectionPath, wordGap } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { analyticsAllowed } from "@/lib/consent";
 
@@ -85,14 +85,14 @@ export default function DownloadClient() {
           </div>
         ) : (
           <p className="body-text text-text-secondary mt-4 md:mt-6">
-            {t.autoStart}{" "}
+            {t.autoStart}{wordGap(locale)}
             <LinkText href={downloadUrl!}>{t.clickHere}</LinkText>
           </p>
         )}
         {/* Ссылка всегда в серверном HTML: os === "other" при SSR, и краулеры
             без JS иначе никогда не увидят путь на /install/* */}
         <Link
-          href={localePath(locale, os === "macos" ? "/install/macos" : "/install")}
+          href={sectionPath(locale, os === "macos" ? "/install/macos" : "/install")}
           className="group mt-14 p-4 border border-[#1F1F1F] hover:bg-white/5 body-text text-text-secondary transition-colors flex items-center justify-between gap-6 w-full"
         >
           <div className="flex flex-col">

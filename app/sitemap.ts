@@ -24,6 +24,9 @@ import {
   EN_ABOUT_UPDATED,
   EN_MIC_TEST_UPDATED,
   EN_LEGAL_UPDATED,
+  JA_HOME_UPDATED,
+  JA_DOWNLOAD_UPDATED,
+  JA_VOICE_CHAT_UPDATED,
 } from "@/lib/site";
 import { TRANSLATIONS, isLive, type Translation } from "@/lib/i18n";
 import { allGroups } from "@/lib/alternates";
@@ -55,6 +58,11 @@ function withTranslations(entries: MetadataRoute.Sitemap, baseUrl: string): Meta
       "/privacy": EN_LEGAL_UPDATED,
       "/terms": EN_LEGAL_UPDATED,
       "/delete-account": EN_LEGAL_UPDATED,
+    },
+    ja: {
+      "/": JA_HOME_UPDATED,
+      "/download": downloadDate(JA_DOWNLOAD_UPDATED),
+      "/voice-chat": JA_VOICE_CHAT_UPDATED,
     },
   };
 

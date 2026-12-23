@@ -28,6 +28,10 @@ export const EN_VOICE_CHAT_UPDATED = "2026-12-13";
 export const EN_ABOUT_UPDATED = "2026-12-23";
 /** День, когда на /en появились переводы документов (privacy, terms, delete-account). */
 export const EN_LEGAL_UPDATED = "2026-12-13";
+/** Японские страницы под /ja: дата последней содержательной правки каждой. */
+export const JA_HOME_UPDATED = "2026-12-23";
+export const JA_DOWNLOAD_UPDATED = "2026-12-23";
+export const JA_VOICE_CHAT_UPDATED = "2026-12-23";
 
 /** Дата публичного запуска беты (пост в t.me/mutecalls от 5 января 2026). */
 export const PRODUCT_LAUNCHED = "2026-01-05";
@@ -47,6 +51,7 @@ export const SCREENSHOTS = [
     name: "Mute voice chat app screenshot: group call in a room of 8",
     alt: "Скриншот Mute: звонок в голосовой комнате на 8 человек, у говорящих подсвечены аватары",
     altEn: "Mute screenshot: a call in a voice room of 8, speakers have a highlighted avatar",
+    altJa: "Muteのスクリーンショット：8人のボイスルームでの通話。話している人のアバターが光る",
   },
   {
     src: "/screenshots/mute-voice-chat-text-chat.webp",
@@ -55,6 +60,7 @@ export const SCREENSHOTS = [
     name: "Mute voice chat app screenshot: room text chat",
     alt: "Скриншот Mute: текстовый чат комнаты",
     altEn: "Mute screenshot: the text chat of a room",
+    altJa: "Muteのスクリーンショット：ルームのテキストチャット",
   },
   {
     src: "/hero-image-new1.webp",
@@ -63,6 +69,7 @@ export const SCREENSHOTS = [
     name: "Mute voice chat app screenshot: call window",
     alt: "Скриншот Mute: окно звонка с участниками комнаты",
     altEn: "Mute screenshot: the call window with the people in a room",
+    altJa: "Muteのスクリーンショット：ルームの参加者が並ぶ通話ウィンドウ",
   },
 ] as const;
 
@@ -97,12 +104,23 @@ export const DEFAULT_OG_IMAGE_EN = {
   alt: "Mute, voice chat for gaming",
 };
 
+/** То же для японских страниц под /ja. */
+export const OG_SITE_JA = { siteName: "Mute", locale: "ja_JP" } as const;
+export const DEFAULT_OG_IMAGE_JA = {
+  url: "/open-graph.png",
+  width: 1200,
+  height: 630,
+  alt: "Mute、ゲーム向けボイスチャット",
+};
+
 /** og:site_name / og:locale и картинка по умолчанию по языку страницы. */
 export const OG_SITE_BY_LOCALE: Record<Locale, { siteName: string; locale: string }> = {
   ru: OG_SITE,
   en: OG_SITE_EN,
+  ja: OG_SITE_JA,
 };
 export const DEFAULT_OG_IMAGE_BY_LOCALE: Record<Locale, typeof DEFAULT_OG_IMAGE> = {
   ru: DEFAULT_OG_IMAGE,
   en: DEFAULT_OG_IMAGE_EN,
+  ja: DEFAULT_OG_IMAGE_JA,
 };

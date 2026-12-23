@@ -2,6 +2,7 @@ import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED, SCREENSHOTS } from "./site";
 import { DOWNLOAD_CONFIG } from "./downloads";
 import { FACTS, FEATURE_LIST, PRODUCT_DEFINITION, PRODUCT_TAGLINE } from "./facts";
 import { FEATURE_LIST_EN, PRODUCT_DEFINITION_EN } from "./facts.en";
+import { FEATURE_LIST_JA, PRODUCT_DEFINITION_JA } from "./facts.ja";
 import { LANGUAGE_TAG, type Locale } from "./i18n";
 import type { FaqItem } from "./faq";
 
@@ -33,6 +34,8 @@ export const LOGO_IMAGE = {
  */
 const ALTERNATE_NAMES = ["mute.ac", "Mute voice chat", "Мьют", "Мут", "Муте"];
 const ALTERNATE_NAMES_EN = ["mute.ac", "Mute voice chat"];
+/** «ミュート» ловит запрос названия катаканой. */
+const ALTERNATE_NAMES_JA = ["mute.ac", "Mute voice chat", "ミュート"];
 
 /** Издатель для Article/BlogPosting/TechArticle — ссылка на организацию. */
 export const PUBLISHER_REF = {
@@ -174,18 +177,73 @@ export const SOFTWARE_APPLICATION_SCHEMA_EN = {
   },
 };
 
+// ---------- Японская версия (/ja) ----------
+// Те же сущности с теми же @id, как у английской версии. Японских инструкций
+// по установке нет, installUrl ведёт на английские.
+export const WEBSITE_JA_ID = `${SITE_URL}/ja#website`;
+
+export const ORGANIZATION_SCHEMA_JA = {
+  ...ORGANIZATION_SCHEMA,
+  alternateName: ALTERNATE_NAMES_JA,
+  logo: { ...LOGO_IMAGE, caption: "Muteのロゴ、ゲーム向けボイスチャット" },
+  description:
+    "友達とゲームをしながら話すための無料ボイスチャットアプリ「Mute」を開発している、小さな独立チーム。",
+  contactPoint: {
+    ...ORGANIZATION_SCHEMA.contactPoint,
+    availableLanguage: ["English", "Russian"],
+  },
+};
+
+export const WEBSITE_SCHEMA_JA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_JA_ID,
+  name: "Mute",
+  url: `${SITE_URL}/ja`,
+  inLanguage: "ja",
+  publisher: { "@id": ORGANIZATION_ID },
+};
+
+export const SOFTWARE_APPLICATION_SCHEMA_JA = {
+  ...SOFTWARE_APPLICATION_SCHEMA,
+  alternateName: ALTERNATE_NAMES_JA,
+  url: `${SITE_URL}/ja`,
+  description: `${PRODUCT_DEFINITION_JA}です。ビデオ付きの1対1通話、最大${FACTS.roomLimit}人のルーム、画面共有、個別チャットとグループチャットに対応しています。`,
+  featureList: FEATURE_LIST_JA,
+  browserRequirements: "WebRTC対応のブラウザ：Chrome、Safari、Firefox",
+  downloadUrl: `${SITE_URL}/ja/download`,
+  installUrl: `${SITE_URL}/en/install`,
+  inLanguage: "ja",
+  screenshot: SCREENSHOTS.map((s) => ({
+    "@type": "ImageObject",
+    url: `${SITE_URL}${s.src}`,
+    contentUrl: `${SITE_URL}${s.src}`,
+    width: s.width,
+    height: s.height,
+    name: s.name,
+    caption: s.altJa,
+  })),
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "JPY",
+  },
+};
+
 // ---------- Таблицы по языкам ----------
 // Шаблоны страниц берут разметку по языку отсюда, а не сравнивают язык с "en".
 const SITE_SCHEMAS: Record<Locale, ReadonlyArray<Record<string, unknown>>> = {
   ru: [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA],
   en: [ORGANIZATION_SCHEMA_EN, WEBSITE_SCHEMA_EN],
+  ja: [ORGANIZATION_SCHEMA_JA, WEBSITE_SCHEMA_JA],
 };
 
-const WEBSITE_IDS: Record<Locale, string> = { ru: WEBSITE_ID, en: WEBSITE_EN_ID };
+const WEBSITE_IDS: Record<Locale, string> = { ru: WEBSITE_ID, en: WEBSITE_EN_ID, ja: WEBSITE_JA_ID };
 
 const SOFTWARE_APPLICATION_SCHEMAS: Record<Locale, Record<string, unknown>> = {
   ru: SOFTWARE_APPLICATION_SCHEMA,
   en: SOFTWARE_APPLICATION_SCHEMA_EN,
+  ja: SOFTWARE_APPLICATION_SCHEMA_JA,
 };
 
 /** Узлы Organization и WebSite для обвязки страницы на её языке. */
