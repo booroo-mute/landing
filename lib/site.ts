@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n";
+
 /** Canonical public URL (production: https://mute.ac). Override via NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://mute.ac";
@@ -93,4 +95,14 @@ export const DEFAULT_OG_IMAGE_EN = {
   width: 1200,
   height: 630,
   alt: "Mute, voice chat for gaming",
+};
+
+/** og:site_name / og:locale и картинка по умолчанию по языку страницы. */
+export const OG_SITE_BY_LOCALE: Record<Locale, { siteName: string; locale: string }> = {
+  ru: OG_SITE,
+  en: OG_SITE_EN,
+};
+export const DEFAULT_OG_IMAGE_BY_LOCALE: Record<Locale, typeof DEFAULT_OG_IMAGE> = {
+  ru: DEFAULT_OG_IMAGE,
+  en: DEFAULT_OG_IMAGE_EN,
 };

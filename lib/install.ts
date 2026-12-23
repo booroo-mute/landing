@@ -5,7 +5,7 @@ import type { Locale } from "./i18n";
 
 // Русские файлы лежат в content/install, английские в content/en/install.
 const contentDir = (locale: Locale) =>
-  path.join(process.cwd(), locale === "en" ? "content/en/install" : "content/install");
+  path.join(process.cwd(), locale === "ru" ? "content/install" : `content/${locale}/install`);
 
 export interface InstallGuide {
   slug: string;

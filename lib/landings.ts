@@ -5,7 +5,7 @@ import type { Locale } from "./i18n";
 
 // Русские файлы лежат в content/landings, английские в content/en/landings.
 const contentDir = (locale: Locale) =>
-  path.join(process.cwd(), locale === "en" ? "content/en/landings" : "content/landings");
+  path.join(process.cwd(), locale === "ru" ? "content/landings" : `content/${locale}/landings`);
 
 /**
  * Посадочные под отдельные сценарии голосового чата (телефон, демонстрация

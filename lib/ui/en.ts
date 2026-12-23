@@ -201,6 +201,5 @@ export const en: UiStrings = {
       { href: "/en/privacy", label: "Privacy Policy" },
       { href: "/en/terms", label: "Terms of Use" },
     ],
-    otherLanguage: { href: "/", label: "Русский", short: "RU", hrefLang: "ru" },
   },
 };

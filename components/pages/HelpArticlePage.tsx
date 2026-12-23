@@ -11,8 +11,8 @@ import { articleMarkdownComponents, articleRemarkPlugins } from "@/components/ma
 import { getHelpArticleBySlug } from "@/lib/help";
 import { splitFaq, firstImageSrc } from "@/lib/markdown";
 import { PUBLISHER_REF, SOFTWARE_APPLICATION_ID } from "@/lib/schema";
-import { SITE_URL, OG_SITE, OG_SITE_EN } from "@/lib/site";
-import { localePath, type Locale } from "@/lib/i18n";
+import { SITE_URL, OG_SITE_BY_LOCALE } from "@/lib/site";
+import { LANGUAGE_TAG, localePath, titleWithBrand, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { pageAlternates } from "@/lib/alternates";
 
@@ -24,15 +24,14 @@ export function helpArticleMetadata(slug: string, locale: Locale = "ru"): Metada
   const article = getHelpArticleBySlug(slug, locale);
   if (!article) return {};
 
-  const en = locale === "en";
   const url = localePath(locale, `/help/${slug}`);
   const seoTitle = article.seoTitle ?? article.title;
   return {
-    title: en ? `${seoTitle} | Mute` : `${seoTitle} — Mute`,
+    title: titleWithBrand(locale, seoTitle),
     description: article.description,
     alternates: pageAlternates(url),
     openGraph: {
-      ...(en ? OG_SITE_EN : OG_SITE),
+      ...OG_SITE_BY_LOCALE[locale],
       title: seoTitle,
       description: article.description,
       url,
@@ -69,7 +68,7 @@ export default function HelpArticlePage({ slug, locale = "ru" }: { slug: string;
           description: article.description,
           datePublished: article.date,
           dateModified: article.updated ?? article.date,
-          inLanguage: locale === "en" ? "en" : "ru-RU",
+          inLanguage: LANGUAGE_TAG[locale],
           url,
           mainEntityOfPage: url,
           image: `${url}/opengraph-image`,

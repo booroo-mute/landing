@@ -2,7 +2,7 @@ import { SITE_URL, HOME_UPDATED, PRODUCT_LAUNCHED, SCREENSHOTS } from "./site";
 import { DOWNLOAD_CONFIG } from "./downloads";
 import { FACTS, FEATURE_LIST, PRODUCT_DEFINITION, PRODUCT_TAGLINE } from "./facts";
 import { FEATURE_LIST_EN, PRODUCT_DEFINITION_EN } from "./facts.en";
-import type { Locale } from "./i18n";
+import { LANGUAGE_TAG, type Locale } from "./i18n";
 import type { FaqItem } from "./faq";
 
 // Стабильные @id, чтобы Organization / WebSite / SoftwareApplication
@@ -174,9 +174,28 @@ export const SOFTWARE_APPLICATION_SCHEMA_EN = {
   },
 };
 
+// ---------- Таблицы по языкам ----------
+// Шаблоны страниц берут разметку по языку отсюда, а не сравнивают язык с "en".
+const SITE_SCHEMAS: Record<Locale, ReadonlyArray<Record<string, unknown>>> = {
+  ru: [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA],
+  en: [ORGANIZATION_SCHEMA_EN, WEBSITE_SCHEMA_EN],
+};
+
+const WEBSITE_IDS: Record<Locale, string> = { ru: WEBSITE_ID, en: WEBSITE_EN_ID };
+
+const SOFTWARE_APPLICATION_SCHEMAS: Record<Locale, Record<string, unknown>> = {
+  ru: SOFTWARE_APPLICATION_SCHEMA,
+  en: SOFTWARE_APPLICATION_SCHEMA_EN,
+};
+
 /** Узлы Organization и WebSite для обвязки страницы на её языке. */
 export function siteSchemas(locale: Locale) {
-  return locale === "en" ? [ORGANIZATION_SCHEMA_EN, WEBSITE_SCHEMA_EN] : [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
+  return [...SITE_SCHEMAS[locale]];
+}
+
+/** Узел SoftwareApplication на языке страницы. */
+export function softwareApplicationSchema(locale: Locale) {
+  return SOFTWARE_APPLICATION_SCHEMAS[locale];
 }
 
 interface WebPageOptions {
@@ -219,8 +238,8 @@ export function webPageSchema({
     url,
     name,
     description,
-    inLanguage: locale === "en" ? "en" : "ru-RU",
-    isPartOf: { "@id": locale === "en" ? WEBSITE_EN_ID : WEBSITE_ID },
+    inLanguage: LANGUAGE_TAG[locale],
+    isPartOf: { "@id": WEBSITE_IDS[locale] },
     about: { "@id": SOFTWARE_APPLICATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
     ...(datePublished && { datePublished }),

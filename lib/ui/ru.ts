@@ -237,7 +237,6 @@ export const ru = {
     // Ссылка на другую языковую версию; на русских страницах показывается
     // при EN_LIVE и EN_LINK_ON_RU.
     // short стоит в шапке английской версии, русская шапка её не показывает.
-    otherLanguage: { href: "/en", label: "English", short: "EN", hrefLang: "en" },
   },
 };
 

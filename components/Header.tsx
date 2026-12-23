@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import ButtonPrimary from "./ButtonPrimary";
 import { useOS } from "@/components/OSProvider";
 import { useLocale } from "@/components/LocaleProvider";
-import { EN_LIVE, localePath } from "@/lib/i18n";
+import { LANGUAGE_LINKS, localePath, otherLanguages } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { webAppUrl, pageIdFromPath } from "@/lib/webApp";
 
@@ -17,7 +17,10 @@ export default function Header() {
   const locale = useLocale();
   const ui = getUi(locale);
   const t = ui.header;
-  const other = ui.footer.otherLanguage;
+  // В шапке перевода одна ссылка на другой язык: с английской на русскую
+  // версию, с остальных на английскую. Все языки перечислены в футере.
+  const otherLocale = otherLanguages(locale).find((l) => l === (locale === "en" ? "ru" : "en"));
+  const other = locale !== "ru" && otherLocale ? LANGUAGE_LINKS[otherLocale] : null;
   const home = localePath(locale, "/");
   const isMobile = os === "mobile" || os === "other";
   const icon = os === "macos" ? "/macos.svg" : "/windows.svg";
@@ -49,9 +52,9 @@ export default function Header() {
               </Link>
             ),
           )}
-          {/* Переключатель языка стоит только в английской шапке: в русской
-              идёт замер ссылок, её состав не меняем. */}
-          {EN_LIVE && locale === "en" && (
+          {/* Переключателя языка в русской шапке нет: в ней идёт замер
+              ссылок, её состав не меняем. */}
+          {other && (
             <a href={other.href} hrefLang={other.hrefLang} className={navClass}>
               {other.short}
             </a>

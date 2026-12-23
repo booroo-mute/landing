@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useOS, OS } from "@/components/OSProvider";
 import { getDownloadUrl, DOWNLOAD_CONFIG } from "@/lib/downloads";
-import { webAppUrl } from "@/lib/webApp";
+import { pageId, webAppUrl } from "@/lib/webApp";
 import LinkText from "@/components/LinkText";
 import { tmrReachGoal } from "@/lib/topMailRu";
 import { ymReachGoal } from "@/lib/metrika";
@@ -26,7 +26,7 @@ export default function DownloadClient() {
   const locale = useLocale();
   const t = getUi(locale).download;
   // "download" на русской версии, "en/download" на английской (отчёт о регистрациях).
-  const page = locale === "en" ? "en/download" : "download";
+  const page = pageId(locale, "/download");
 
   const started = useRef(false);
 

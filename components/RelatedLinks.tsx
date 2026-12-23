@@ -6,7 +6,7 @@ import { getInstallGuideBySlug } from "@/lib/install";
 import { getAllLandings, getLandingBySlug } from "@/lib/landings";
 import { getHelpArticleBySlug } from "@/lib/help";
 import { getUi } from "@/lib/ui";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale, type Translation } from "@/lib/i18n";
 
 interface RelatedItem {
   href: string;
@@ -31,23 +31,24 @@ interface RelatedLinksProps {
 }
 
 /**
- * Английские материалы: посадочные, справка и установка из content/en.
- * Блога, гайдов и релизов на английском нет, такие записи пропускаются.
- * Дат на карточках нет: PostCard пишет их по-русски, а страницы вечнозелёные.
+ * Материалы перевода: посадочные, справка и установка из content/<язык>.
+ * Блога, гайдов и релизов в переводах нет, такие записи пропускаются, как и
+ * запись раздела, которого на этом языке нет. Дат на карточках нет: PostCard
+ * пишет их по-русски, а страницы вечнозелёные.
  */
-function resolveEn(ref: string): RelatedItem | null {
+function resolveTranslated(ref: string, locale: Translation): RelatedItem | null {
   const [section, slug] = ref.split("/");
   if (section === "landings") {
-    const landing = getLandingBySlug(slug, "en");
-    return landing ? { href: `/en/voice-chat/${slug}`, title: landing.title, description: landing.description } : null;
+    const landing = getLandingBySlug(slug, locale);
+    return landing ? { href: localePath(locale, `/voice-chat/${slug}`), title: landing.title, description: landing.description } : null;
   }
   if (section === "install") {
-    const guide = getInstallGuideBySlug(slug, "en");
-    return guide ? { href: `/en/install/${slug}`, title: guide.title, description: guide.description } : null;
+    const guide = getInstallGuideBySlug(slug, locale);
+    return guide ? { href: localePath(locale, `/install/${slug}`), title: guide.title, description: guide.description } : null;
   }
   if (section === "help") {
-    const article = getHelpArticleBySlug(slug, "en");
-    return article ? { href: `/en/help/${slug}`, title: article.title, description: article.description } : null;
+    const article = getHelpArticleBySlug(slug, locale);
+    return article ? { href: localePath(locale, `/help/${slug}`), title: article.title, description: article.description } : null;
   }
   return null;
 }
@@ -85,7 +86,7 @@ function resolve(ref: string): RelatedItem | null {
 function currentHref(current: string, locale: Locale): string {
   const [section, slug] = current.split("/");
   const path = section === "landings" ? `/voice-chat/${slug}` : `/${section}/${slug}`;
-  return locale === "en" ? `/en${path}` : path;
+  return localePath(locale, path);
 }
 
 // Перелинковка: явные ссылки из frontmatter, а недостающие места добираем
@@ -96,7 +97,7 @@ export default function RelatedLinks({ related = [], current, limit = 3, locale 
   const items: RelatedItem[] = [];
 
   for (const ref of related) {
-    const item = locale === "en" ? resolveEn(ref) : resolve(ref);
+    const item = locale === "ru" ? resolve(ref) : resolveTranslated(ref, locale);
     if (item && !seen.has(item.href)) {
       seen.add(item.href);
       items.push(item);
@@ -105,9 +106,9 @@ export default function RelatedLinks({ related = [], current, limit = 3, locale 
 
   if (items.length < limit) {
     const wantGuides = current.startsWith("blog/") || current.startsWith("landings/");
-    // На английском добираем остальными посадочными: других лент там нет.
-    const fallback: RelatedItem[] = locale === "en"
-      ? getAllLandings("en").map((l) => ({ href: `/en/voice-chat/${l.slug}`, title: l.title, description: l.description }))
+    // В переводе добираем остальными посадочными: других лент там нет.
+    const fallback: RelatedItem[] = locale !== "ru"
+      ? getAllLandings(locale).map((l) => ({ href: localePath(locale, `/voice-chat/${l.slug}`), title: l.title, description: l.description }))
       : wantGuides
       ? getAllGameGuides().map((g) => ({ href: `/games/${g.slug}`, title: g.title, description: g.description, date: g.date, updated: g.updated, image: g.image }))
       : getAllBlogPosts().map((p) => ({ href: `/blog/${p.slug}`, title: p.title, description: p.description, date: p.date, updated: p.updated, image: p.image }));

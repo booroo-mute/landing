@@ -1,4 +1,5 @@
 import { DOWNLOAD_CONFIG } from "./downloads";
+import { TRANSLATIONS, localePath, type Locale } from "./i18n";
 
 /**
  * Голый адрес веб-версии: для llms.txt, FAQ и цели open_web (MetrikaGoals
@@ -40,11 +41,16 @@ export function withWebAppUtm(
  */
 export function pageIdFromPath(pathname: string | null): string {
   const p = (pathname ?? "").replace(/^\/+|\/+$/g, "");
-  if (p === "en") return "en/home";
+  if ((TRANSLATIONS as readonly string[]).includes(p)) return `${p}/home`;
   return p || "home";
 }
 
+/** Идентификатор страницы по русскому пути: ("en", "/download") → "en/download". */
+export function pageId(locale: Locale, path: string): string {
+  return pageIdFromPath(localePath(locale, path));
+}
+
 /** Идентификатор главной страницы языка: "home" или "en/home". */
-export function homePageId(locale: "ru" | "en"): string {
-  return locale === "en" ? "en/home" : "home";
+export function homePageId(locale: Locale): string {
+  return pageId(locale, "/");
 }

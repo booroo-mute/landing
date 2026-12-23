@@ -25,46 +25,59 @@ import {
   EN_MIC_TEST_UPDATED,
   EN_LEGAL_UPDATED,
 } from "@/lib/site";
-import { EN_LIVE } from "@/lib/i18n";
-import { allPairs } from "@/lib/alternates";
+import { TRANSLATIONS, isLive, type Translation } from "@/lib/i18n";
+import { allGroups } from "@/lib/alternates";
 
 /**
- * Английские адреса и hreflang в sitemap. Вызывается только при EN_LIVE:
- * каждой русской странице из пары добавляются alternates, а её английская
- * пара встаёт отдельной записью с теми же alternates.
+ * Адреса переводов и hreflang в sitemap, только для языков, открытых
+ * поисковикам: каждой русской странице из группы добавляются alternates, а
+ * её переводы встают отдельными записями с теми же alternates.
  */
-function withEnglish(entries: MetadataRoute.Sitemap, baseUrl: string): MetadataRoute.Sitemap {
+function withTranslations(entries: MetadataRoute.Sitemap, baseUrl: string): MetadataRoute.Sitemap {
+  const live = TRANSLATIONS.filter(isLive);
+  if (live.length === 0) return entries;
+
   const abs = (path: string) => `${baseUrl}${path === "/" ? "" : path}`;
   const latest = (dates: Array<string | undefined>, fallback: string) =>
     dates.filter((d): d is string => Boolean(d)).sort().at(-1) ?? fallback;
-  const download = DOWNLOAD_CONFIG.released > EN_DOWNLOAD_UPDATED ? DOWNLOAD_CONFIG.released : EN_DOWNLOAD_UPDATED;
-  const staticDates: Record<string, string> = {
-    "/en": EN_HOME_UPDATED,
-    "/en/download": download,
-    "/en/voice-chat": EN_VOICE_CHAT_UPDATED,
-    "/en/about": EN_ABOUT_UPDATED,
-    "/en/mic-test": EN_MIC_TEST_UPDATED,
-    "/en/install": latest(getAllInstallGuides("en").map((g) => g.updated ?? g.date), EN_HOME_UPDATED),
-    "/en/help": latest(getAllHelpArticles("en").map((a) => a.updated ?? a.date), EN_HOME_UPDATED),
-    "/en/privacy": EN_LEGAL_UPDATED,
-    "/en/terms": EN_LEGAL_UPDATED,
-    "/en/delete-account": EN_LEGAL_UPDATED,
+  const downloadDate = (updated: string) => (DOWNLOAD_CONFIG.released > updated ? DOWNLOAD_CONFIG.released : updated);
+  // Даты статических страниц перевода по русскому пути; у страниц из
+  // content/<язык> дата берётся из frontmatter.
+  const staticDates: Record<Translation, Record<string, string>> = {
+    en: {
+      "/": EN_HOME_UPDATED,
+      "/download": downloadDate(EN_DOWNLOAD_UPDATED),
+      "/voice-chat": EN_VOICE_CHAT_UPDATED,
+      "/about": EN_ABOUT_UPDATED,
+      "/mic-test": EN_MIC_TEST_UPDATED,
+      "/install": latest(getAllInstallGuides("en").map((g) => g.updated ?? g.date), EN_HOME_UPDATED),
+      "/help": latest(getAllHelpArticles("en").map((a) => a.updated ?? a.date), EN_HOME_UPDATED),
+      "/privacy": EN_LEGAL_UPDATED,
+      "/terms": EN_LEGAL_UPDATED,
+      "/delete-account": EN_LEGAL_UPDATED,
+    },
   };
 
   const out = [...entries];
-  for (const pair of allPairs()) {
-    const languages = { ru: abs(pair.ru), en: abs(pair.en), "x-default": abs(pair.ru) };
-    const i = out.findIndex((e) => e.url === abs(pair.ru));
+  for (const group of allGroups()) {
+    const locales = live.filter((l) => group.paths[l]);
+    if (locales.length === 0) continue;
+    const i = out.findIndex((e) => e.url === abs(group.ru));
     if (i === -1) continue;
+    const languages: Record<string, string> = { ru: abs(group.ru) };
+    for (const l of locales) languages[l] = abs(group.paths[l] as string);
+    languages["x-default"] = abs(group.ru);
     out[i] = { ...out[i], alternates: { languages } };
-    out.push({
-      url: abs(pair.en),
-      lastModified: new Date(pair.enUpdated ?? staticDates[pair.en] ?? EN_HOME_UPDATED),
-      changeFrequency: "monthly",
-      // На ступень ниже русской пары: основной спрос сайта русский.
-      priority: Math.max(0.3, Math.round(((out[i].priority ?? 0.5) - 0.1) * 10) / 10),
-      alternates: { languages },
-    });
+    for (const l of locales) {
+      out.push({
+        url: abs(group.paths[l] as string),
+        lastModified: new Date(group.updated[l] ?? staticDates[l][group.ru] ?? staticDates[l]["/"]),
+        changeFrequency: "monthly",
+        // На ступень ниже русской страницы: основной спрос сайта русский.
+        priority: Math.max(0.3, Math.round(((out[i].priority ?? 0.5) - 0.1) * 10) / 10),
+        alternates: { languages },
+      });
+    }
   }
   return out;
 }
@@ -242,5 +255,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...releaseUrls,
   ];
 
-  return EN_LIVE ? withEnglish(entries, baseUrl) : entries;
+  return withTranslations(entries, baseUrl);
 }

@@ -1,5 +1,15 @@
-/** Языки сайта: русский под корнем, английский под /en. */
+/**
+ * Языки сайта: русский под корнем, перевод под /<язык>. Чтобы добавить язык,
+ * его код вписывают сюда и в TRANSLATIONS; дальше компилятор покажет каждую
+ * таблицу, которой не хватает строки (словарь, разметка, даты для sitemap).
+ */
 export type Locale = "ru" | "en";
+
+/** Язык перевода: любой, кроме русского. */
+export type Translation = Exclude<Locale, "ru">;
+
+/** Переводы в порядке, в котором они идут в hreflang, sitemap и футере. */
+export const TRANSLATIONS: readonly Translation[] = ["en"];
 
 /**
  * Английская версия открыта поисковикам (включена 13 декабря 2026). При false
@@ -18,8 +28,50 @@ export const EN_LIVE: boolean = true;
  */
 export const EN_LINK_ON_RU: boolean = true;
 
+/** Язык страницы для schema.org (inLanguage). */
+export const LANGUAGE_TAG: Record<Locale, string> = { ru: "ru-RU", en: "en" };
+
+/** <title> с именем продукта: в русском тире исторически, в переводах «|». */
+export function titleWithBrand(locale: Locale, title: string): string {
+  return locale === "ru" ? `${title} — Mute` : `${title} | Mute`;
+}
+
+/** Открыт ли язык поисковикам. Русский открыт всегда. */
+export function isLive(locale: Locale): boolean {
+  const live: Record<Locale, boolean> = { ru: true, en: EN_LIVE };
+  return live[locale];
+}
+
 /** Внутренний путь для языка: "/download" → "/en/download", "/" → "/en". */
 export function localePath(locale: Locale, path: string): string {
   if (locale === "ru") return path;
-  return path === "/" ? "/en" : `/en${path}`;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+/** Язык по пути страницы: "/en/download" → "en", "/download" → "ru". */
+export function localeOfPath(path: string): Locale {
+  return TRANSLATIONS.find((l) => path === `/${l}` || path.startsWith(`/${l}/`)) ?? "ru";
+}
+
+/**
+ * Ссылка на главную каждого языка для переключателя в шапке и футере.
+ * label написан на самом языке, short стоит в шапке.
+ */
+export const LANGUAGE_LINKS: Record<Locale, { href: string; label: string; short: string; hrefLang: string }> = {
+  ru: { href: "/", label: "Русский", short: "RU", hrefLang: "ru" },
+  en: { href: "/en", label: "English", short: "EN", hrefLang: "en" },
+};
+
+/**
+ * На какие языки ссылается страница языка locale. Закрытый язык не
+ * показывается нигде; на русских страницах ссылка на английскую версию
+ * дополнительно ждёт флага EN_LINK_ON_RU.
+ */
+export function otherLanguages(locale: Locale): Locale[] {
+  const all: Locale[] = ["ru", ...TRANSLATIONS];
+  return all.filter((l) => {
+    if (l === locale || !isLive(l) || !isLive(locale)) return false;
+    if (locale === "ru" && l === "en") return EN_LINK_ON_RU;
+    return true;
+  });
 }

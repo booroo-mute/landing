@@ -11,9 +11,9 @@ import FaqSection from "@/components/FaqSection";
 import { articleMarkdownComponents, articleRemarkPlugins } from "@/components/markdownComponents";
 import { getLandingBySlug } from "@/lib/landings";
 import { splitFaq, firstImageSrc } from "@/lib/markdown";
-import { SOFTWARE_APPLICATION_SCHEMA, SOFTWARE_APPLICATION_SCHEMA_EN, webPageSchema } from "@/lib/schema";
-import { SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_EN, OG_SITE, OG_SITE_EN } from "@/lib/site";
-import { localePath, type Locale } from "@/lib/i18n";
+import { softwareApplicationSchema, webPageSchema } from "@/lib/schema";
+import { SITE_URL, DEFAULT_OG_IMAGE_BY_LOCALE, OG_SITE_BY_LOCALE } from "@/lib/site";
+import { localePath, titleWithBrand, type Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
 import { pageAlternates } from "@/lib/alternates";
 
@@ -28,17 +28,15 @@ export function landingMetadata(slug: string, locale: Locale = "ru"): Metadata {
   const landing = getLandingBySlug(slug, locale);
   if (!landing) return {};
 
-  const en = locale === "en";
   const url = localePath(locale, `/voice-chat/${slug}`);
   const seoTitle = landing.seoTitle ?? landing.title;
-  const defaultImage = en ? DEFAULT_OG_IMAGE_EN : DEFAULT_OG_IMAGE;
+  const defaultImage = DEFAULT_OG_IMAGE_BY_LOCALE[locale];
   return {
-    // В русском title тире исторически, в английском разделитель «|».
-    title: en ? `${seoTitle} | Mute` : `${seoTitle} — Mute`,
+    title: titleWithBrand(locale, seoTitle),
     description: landing.description,
     alternates: pageAlternates(url),
     openGraph: {
-      ...(en ? OG_SITE_EN : OG_SITE),
+      ...OG_SITE_BY_LOCALE[locale],
       title: seoTitle,
       description: landing.description,
       url,
@@ -64,7 +62,6 @@ export default function LandingPage({ slug, locale = "ru" }: { slug: string; loc
     notFound();
   }
 
-  const en = locale === "en";
   const t = getUi(locale).landing;
   const path = localePath(locale, `/voice-chat/${slug}`);
   const url = `${SITE_URL}${path}`;
@@ -78,7 +75,7 @@ export default function LandingPage({ slug, locale = "ru" }: { slug: string; loc
     <>
       <JsonLd
         data={[
-          en ? SOFTWARE_APPLICATION_SCHEMA_EN : SOFTWARE_APPLICATION_SCHEMA,
+          softwareApplicationSchema(locale),
           webPageSchema({
             url,
             name: landing.title,
@@ -86,7 +83,7 @@ export default function LandingPage({ slug, locale = "ru" }: { slug: string; loc
             datePublished: landing.date,
             dateModified: landing.updated ?? landing.date,
             ...(landing.image && { image: `${SITE_URL}${landing.image}` }),
-            ...(en && { locale }),
+            locale,
           }),
         ]}
       />

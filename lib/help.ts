@@ -5,7 +5,7 @@ import type { Locale } from "./i18n";
 
 // Русские файлы лежат в content/help, английские в content/en/help.
 const contentDir = (locale: Locale) =>
-  path.join(process.cwd(), locale === "en" ? "content/en/help" : "content/help");
+  path.join(process.cwd(), locale === "ru" ? "content/help" : `content/${locale}/help`);
 
 /**
  * Статьи помощи по самому Mute: демонстрация экрана, звук, установка,

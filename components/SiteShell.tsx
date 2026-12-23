@@ -7,14 +7,14 @@ import MetrikaGoals from "@/components/MetrikaGoals";
 import MetrikaPageViews from "@/components/MetrikaPageViews";
 import JsonLd from "@/components/JsonLd";
 import { golosText } from "@/lib/fonts";
-import { EN_LIVE, type Locale } from "@/lib/i18n";
+import { isLive, localePath, type Locale } from "@/lib/i18n";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import { siteSchemas } from "@/lib/schema";
 import { METRIKA_INIT_SCRIPT } from "@/lib/metrika";
 
 // Общая обвязка страницы: <html>, <body>, шрифты, разметка организации,
-// баннер cookie и счётчики. Её рендерят оба корневых layout (app/(ru) и
-// app/en) и app/global-not-found.tsx, который рендерится без layout.
+// баннер cookie и счётчики. Её рендерят корневые layout всех языков
+// (app/(ru), app/en) и app/global-not-found.tsx, который рендерится без layout.
 export default function SiteShell({
   locale,
   children,
@@ -53,8 +53,8 @@ export default function SiteShell({
             <link rel="alternate" type="application/rss+xml" title="Mute: блог и гайды" href="/blog/feed.xml" />
           </>
         )}
-        {locale === "en" && EN_LIVE && (
-          <link rel="alternate" type="text/plain" href="/en/llms.txt" title="llms.txt" />
+        {locale !== "ru" && isLive(locale) && (
+          <link rel="alternate" type="text/plain" href={localePath(locale, "/llms.txt")} title="llms.txt" />
         )}
         <JsonLd data={siteSchemas(locale)} />
         <LocaleProvider locale={locale}>
