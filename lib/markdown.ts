@@ -8,7 +8,7 @@ import type { FaqItem } from "./faq";
  * без дублирования вопросов во frontmatter.
  */
 export function extractFaq(markdown: string): FaqItem[] {
-  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions)[^\n]*\n/im);
+  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions|よくある質問)[^\n]*\n/im);
   if (!header || header.index === undefined) return [];
   const rest = markdown.slice(header.index + header[0].length);
   const nextHeading = rest.search(/^##\s/m);
@@ -31,7 +31,7 @@ export function extractFaq(markdown: string): FaqItem[] {
  * вопросы показывались бы дважды.
  */
 export function splitFaq(markdown: string): { body: string; faq: FaqItem[] } {
-  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions)[^\n]*\n/im);
+  const header = markdown.match(/^##\s+[^\n]*(?:частых вопросах|частые вопросы|common questions|frequently asked questions|よくある質問)[^\n]*\n/im);
   if (!header || header.index === undefined) return { body: markdown, faq: [] };
   const rest = markdown.slice(header.index + header[0].length);
   const nextHeading = rest.search(/^##\s/m);
