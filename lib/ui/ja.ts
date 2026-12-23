@@ -61,8 +61,9 @@ export const ja: UiStrings = {
   ],
   faq: { heading: "よくある質問" },
   finalCall: {
-    heading: "さあ、話そう！",
-    text: "友達を通話に誘いましょう",
+    // Текст Алекса (23.12.2026).
+    heading: "集まれ、ゲームの時間だ！",
+    text: "仲間を誘ってボイチャを始めよう",
   },
   cta: {
     ariaLabel: "Muteを試す",
