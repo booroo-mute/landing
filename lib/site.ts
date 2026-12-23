@@ -32,6 +32,10 @@ export const EN_LEGAL_UPDATED = "2026-12-13";
 export const JA_HOME_UPDATED = "2026-12-23";
 export const JA_DOWNLOAD_UPDATED = "2026-12-23";
 export const JA_VOICE_CHAT_UPDATED = "2026-12-23";
+export const JA_MIC_TEST_UPDATED = "2026-12-23";
+export const JA_ABOUT_UPDATED = "2026-12-23";
+/** День, когда на /ja появились переводы документов (privacy, terms, delete-account). */
+export const JA_LEGAL_UPDATED = "2026-12-23";
 
 /** Дата публичного запуска беты (пост в t.me/mutecalls от 5 января 2026). */
 export const PRODUCT_LAUNCHED = "2026-01-05";

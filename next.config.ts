@@ -54,6 +54,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: SECURITY_HEADERS },
       { source: "/mic-test", headers: MIC_TEST_HEADERS },
       { source: "/en/mic-test", headers: MIC_TEST_HEADERS },
+      { source: "/ja/mic-test", headers: MIC_TEST_HEADERS },
       // Статика из public/ по умолчанию отдаётся с max-age=0 (перепроверка
       // по ETag на каждый запрос). Картинки и шрифты меняются редко; при
       // замене файла с тем же именем добавляйте ?v=N к URL (см. content/games).
