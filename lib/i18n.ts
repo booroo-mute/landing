@@ -33,7 +33,7 @@ export const EN_LINK_ON_RU: boolean = true;
  * отдают noindex, их нет в sitemap и в hreflang, ссылок на них с других
  * языков нет.
  */
-export const JA_LIVE: boolean = false;
+export const JA_LIVE: boolean = true;
 
 /** Язык страницы для schema.org (inLanguage). */
 export const LANGUAGE_TAG: Record<Locale, string> = { ru: "ru-RU", en: "en", ja: "ja" };
