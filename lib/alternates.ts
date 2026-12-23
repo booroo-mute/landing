@@ -21,9 +21,9 @@ export const STATIC_PAGES: Record<string, readonly Translation[]> = {
   "/mic-test": ["en", "ja"],
   "/install": ["en"],
   "/help": ["en"],
-  "/privacy": ["en"],
-  "/terms": ["en"],
-  "/delete-account": ["en"],
+  "/privacy": ["en", "ja"],
+  "/terms": ["en", "ja"],
+  "/delete-account": ["en", "ja"],
 };
 
 export interface PageGroup {
