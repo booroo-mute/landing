@@ -6,7 +6,7 @@
 // сервере обновлений всегда указывает на последнюю стабильную сборку, так
 // что ссылка тоже постоянная; меняется только номер ниже. Только Apple
 // Silicon и macOS 14+, это сказано на /download и в /install/macos.
-const MACOS_VERSION = '1.3.1'
+const MACOS_VERSION = '1.3.2'
 
 export const DOWNLOAD_CONFIG = {
   // Дата последнего релиза на странице: dateModified /download берёт её,
@@ -20,7 +20,7 @@ export const DOWNLOAD_CONFIG = {
   // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
   // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
   // curl -sI <ссылка> | grep -i content-length. Windows на 23.12.2026 (1.3.1): 42 100 744 байт,
-  // Mac на 23.12.2026 (1.3.1): 31 949 190 байт.
+  // Mac на 23.12.2026 (1.3.2): 31 978 230 байт.
   sizesMb: {
     windows: 42,
     macos: 32,
