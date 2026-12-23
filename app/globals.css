@@ -267,6 +267,11 @@ html:lang(ja) .title-medium,
 html:lang(ja) .title-medium-semibold {
   word-break: auto-phrase;
 }
+/* В узких карточках (PostCard, «関連ページ») перенос по фразам оставляет
+   строки из одного слова; там обычный перенос. */
+html:lang(ja) h3.title-medium-semibold {
+  word-break: normal;
+}
 
 /* Бегущая строка: в OffBit остаются только значки, японский текст идёт
    жирным системным шрифтом без разрядки. */

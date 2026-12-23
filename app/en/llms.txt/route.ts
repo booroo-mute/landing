@@ -5,7 +5,7 @@ import { SITE_URL, SCREENSHOTS } from "@/lib/site";
 import { FACTS } from "@/lib/facts";
 import { FACT_LINES_EN, MISSING_LINES_EN, PRODUCT_DEFINITION_EN } from "@/lib/facts.en";
 import { FAQ_ITEMS_EN } from "@/lib/faq.en";
-import { EN_LIVE } from "@/lib/i18n";
+import { EN_LIVE, JA_LIVE } from "@/lib/i18n";
 
 // English llms.txt (llmstxt.org): a short machine-readable profile of the
 // product for AI crawlers, built from the same data as the pages under /en.
@@ -61,7 +61,7 @@ ${FAQ_ITEMS_EN.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\
 - Email: hello@mute.ac
 - Telegram channel, in Russian: https://t.me/mutecalls
 - This file in Russian, with the blog and game guides: ${SITE_URL}/llms.txt
-`;
+${JA_LIVE ? `- This file in Japanese: ${SITE_URL}/ja/llms.txt\n` : ""}`;
 
   return new Response(body, {
     headers: {

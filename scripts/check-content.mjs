@@ -44,7 +44,14 @@ const GAME_TOPICS = ["broken", "novoice", "setup"];
 
 // Черновики, которые ждут проверки фактов: сайт папку не читает, а правила те же.
 // content/en: английская версия сайта (landings, help, install), правила те же.
-const CONTENT_BASES = ["content", path.join("content", "drafts"), path.join("content", "en")];
+// content/ja: японская версия (пока только landings). В японском знак вдвое
+// шире латинского, поэтому пределы для description и заголовков свои.
+const CONTENT_BASES = ["content", path.join("content", "drafts"), path.join("content", "en"), path.join("content", "ja")];
+const JA_BASE = path.join("content", "ja") + path.sep;
+const MAX_DESCRIPTION_JA = 120;
+const MAX_TITLE_WARN_JA = 35;
+// К seoTitle добавляется « | Mute»; выдача показывает около 30–32 японских знаков.
+const MAX_SEO_TITLE_WARN_JA = 32;
 
 const CONTENT_RULES = {
   blog: { description: true, date: true },
@@ -72,6 +79,10 @@ function checkFrontmatter() {
     for (const rel of CONTENT_BASES.flatMap((base) => listFiles(path.join(base, section), /\.md$/))) {
       const { data, content } = matter(fs.readFileSync(path.join(ROOT, rel), "utf8"));
       const where = `${rel}:1`;
+      const isJa = rel.startsWith(JA_BASE);
+      const maxDescription = isJa ? MAX_DESCRIPTION_JA : MAX_DESCRIPTION;
+      const maxTitleWarn = isJa ? MAX_TITLE_WARN_JA : MAX_TITLE_WARN;
+      const maxSeoTitleWarn = isJa ? MAX_SEO_TITLE_WARN_JA : MAX_SEO_TITLE_WARN;
 
       // Пометка для проверки фактов допустима только в черновике.
       if (!rel.startsWith(path.join("content", "drafts")) && /ПРОВЕРИТЬ/u.test(content)) {
@@ -94,19 +105,19 @@ function checkFrontmatter() {
       }
 
       if (!data.title) errors.push(`${where}: нет title`);
-      else if (!data.seoTitle && String(data.title).length > MAX_TITLE_WARN) {
-        warnings.push(`${where}: title длиннее ${MAX_TITLE_WARN} символов (${String(data.title).length}), задайте seoTitle`);
+      else if (!data.seoTitle && String(data.title).length > maxTitleWarn) {
+        warnings.push(`${where}: title длиннее ${maxTitleWarn} символов (${String(data.title).length}), задайте seoTitle`);
       }
-      if (data.seoTitle && String(data.seoTitle).length > MAX_SEO_TITLE_WARN) {
-        warnings.push(`${where}: seoTitle длиннее ${MAX_SEO_TITLE_WARN} символов (${String(data.seoTitle).length}), в выдаче будет обрезан`);
+      if (data.seoTitle && String(data.seoTitle).length > maxSeoTitleWarn) {
+        warnings.push(`${where}: seoTitle длиннее ${maxSeoTitleWarn} символов (${String(data.seoTitle).length}), в выдаче будет обрезан`);
       }
       if (data.seoTitle && data.seoTitle === data.title) {
         warnings.push(`${where}: seoTitle совпадает с title, поле лишнее`);
       }
 
       if (rules.description && !data.description) errors.push(`${where}: нет description`);
-      if (data.description && String(data.description).length > MAX_DESCRIPTION) {
-        errors.push(`${where}: description длиннее ${MAX_DESCRIPTION} символов (${String(data.description).length})`);
+      if (data.description && String(data.description).length > maxDescription) {
+        errors.push(`${where}: description длиннее ${maxDescription} символов (${String(data.description).length})`);
       }
 
       const date = data.date ? String(data.date).slice(0, 10) : undefined;
@@ -142,14 +153,15 @@ const SCAN_DIRS = ["content", "app", "components", "lib", "docs"];
 const SCAN_FILES = ["README.md"];
 const SCAN_EXT = /\.(md|mdx|ts|tsx|js|mjs|txt)$/;
 // Юридические страницы обязаны ссылаться на регулятора (приказ № 179, право обжалования).
-// Русские страницы лежат в группе app/(ru), английские переводы в app/en.
-const LEGAL_PAGES = [/^app\/(?:\(ru\)|en)\/(?:privacy|terms|delete-account)\//];
+// Русские страницы лежат в группе app/(ru), английские переводы в app/en,
+// японские в app/ja.
+const LEGAL_PAGES = [/^app\/(?:\(ru\)|en|ja)\/(?:privacy|terms|delete-account)\//];
 
 // Всегда запрещено: утилиты и сама тема возврата доступа к заблокированным сервисам.
 const ALWAYS_FORBIDDEN =
   /zapret|goodbye ?dpi|(?<![a-z])dpi(?![a-z])|обходчик|обход блокиров|в обход|обходн(?:ые|ых|ыми|ая|ой) настро/iu;
 // Имя регулятора — только на юридических страницах.
-const REGULATOR = /роскомнадзор|(?<![а-яё])ркн(?![а-яё])|roskomnadzor/iu;
+const REGULATOR = /роскомнадзор|(?<![а-яё])ркн(?![а-яё])|roskomnadzor|ロスコムナゾール/iu;
 // Допустимые формы вырезаются перед проверкой: позиционирование Mute («без VPN»,
 // «VPN не нужен», «нужен ли VPN»), слаги bez-vpn/no-vpn, и с 3 ноября 2026
 // описательные формы: «через VPN», «под VPN», «с включённым VPN», «VPN-туннель»,

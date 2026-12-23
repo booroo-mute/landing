@@ -6,7 +6,7 @@ import { SITE_URL, SCREENSHOTS } from "@/lib/site";
 import { FACT_LINES, MISSING_LINES, PRODUCT_DEFINITION } from "@/lib/facts";
 import { PRODUCT_DEFINITION_EN } from "@/lib/facts.en";
 import { getAllInstallGuides } from "@/lib/install";
-import { EN_LIVE } from "@/lib/i18n";
+import { EN_LIVE, JA_LIVE } from "@/lib/i18n";
 
 // llms.txt — краткая машиночитаемая сводка сайта для AI-краулеров
 // (конвенция llmstxt.org). Генерируется из данных, чтобы не устаревать.
@@ -49,7 +49,7 @@ ${install.map((g) => `- [${g.title}](${SITE_URL}/install/${g.slug}): ${g.descrip
 - [Что нового](${SITE_URL}/releases): история обновлений приложения
 - [Веб-версия](https://beta.mute.ac/welcome): Mute в браузере, без установки
 - [Логотип Mute](${SITE_URL}/mute-logo.png): иконка приложения, PNG 512×512
-${EN_LIVE ? `- [Mute in English](${SITE_URL}/en): английская версия сайта, её сводка лежит в ${SITE_URL}/en/llms.txt\n` : ""}${SCREENSHOTS.map((s) => `- [${s.alt}](${SITE_URL}${s.src}): настоящий интерфейс приложения, ${s.width}×${s.height}`).join("\n")}
+${EN_LIVE ? `- [Mute in English](${SITE_URL}/en): английская версия сайта, её сводка лежит в ${SITE_URL}/en/llms.txt\n` : ""}${JA_LIVE ? `- [Mute 日本語](${SITE_URL}/ja): японская версия сайта, её сводка лежит в ${SITE_URL}/ja/llms.txt\n` : ""}${SCREENSHOTS.map((s) => `- [${s.alt}](${SITE_URL}${s.src}): настоящий интерфейс приложения, ${s.width}×${s.height}`).join("\n")}
 
 ## Гайды по играм
 

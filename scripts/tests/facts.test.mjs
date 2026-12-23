@@ -71,6 +71,43 @@ test("английские тексты не противоречат факта
   assert.deepEqual(hits, [], hits.join("\n"));
 });
 
+// Японская версия сайта (app/ja, content/ja, lib/ui/ja.ts, lib/*.ja.ts): те же
+// запреты, что на русском и английском. Японский никто в команде не читает,
+// поэтому тест здесь единственная защита от «登録不要» и обещаний про задержку.
+// Проверка идёт по предложениям (до «。», «？», «！» или конца строки кода):
+// отрицание в том же предложении снимает находку.
+test("японские тексты не противоречат фактам о продукте", () => {
+  const japanese = sources.filter(
+    (p) => p.startsWith(path.join("app", "ja") + path.sep) || p.startsWith(path.join("content", "ja") + path.sep) || /\.ja\.ts$/.test(p) || p === path.join("lib", "ui", "ja.ts"),
+  );
+  assert.ok(japanese.length >= 10, `японских файлов найдено ${japanese.length}`);
+  const negated = /ません|ない|なく|なし|まだ/u;
+  const rules = [
+    // Режим рации есть в приложениях; «нет» допустимо только про веб-версию.
+    ["プッシュトゥトークはない", (x) => /プッシュトゥトーク(?:は|が|も)?(?:ありません|ない|なく|なし)/u.test(x) && !/ウェブ|ブラウザ/u.test(x)],
+    // Гостевого входа нет: «регистрация не нужна» и «без аккаунта» не пишем.
+    ["вход без аккаунта", (x) => /(?:登録|会員登録|サインアップ|アカウント)(?:は|も|が)?(?:不要|なし|いりません|必要ありません|必要なし|無し)|登録せずに|登録しなくても|アカウントがなくても/u.test(x)],
+    // Сквозное шифрование не заявляется: слово допустимо только с отрицанием.
+    ["エンドツーエンド暗号化 как утверждение", (x) => /エンドツーエンド暗号化|E2EE|端末間暗号化/iu.test(x) && !negated.test(x)],
+    // Мобильные приложения в разработке: магазины упоминаем только с отрицанием.
+    ["мобильное приложение", (x) => /App ?Store|Google ?Play|RuStore/iu.test(x) && !negated.test(x)],
+    // Замеров задержки и памяти нет: превосходство не заявляем.
+    ["обещание пинга или задержки", (x) => /低遅延|遅延(?:なし|ゼロ|が(?:少な|な|小さ)|の(?:少な|な))|ラグ(?:なし|ゼロ|が(?:少な|な))|低ping|ping(?:が|は|も)?(?:低|下が|上がら)|低レイテンシ/iu.test(x)],
+    ["цифры памяти", (x) => /\d+\s?(?:MB|GB)[^。]{0,20}(?:メモリ|RAM)|(?:メモリ|RAM)[^。]{0,30}\d+\s?(?:MB|GB)/iu.test(x)],
+    // Расположение серверов не называем.
+    ["расположение серверов", (x) => /(?:東京|日本|モスクワ|ロシア|アジア)(?:の|にある|国内の)?(?:サーバー|データセンター|リージョン)/u.test(x)],
+  ];
+  const hits = [];
+  for (const p of japanese) {
+    for (const sentence of read(p).split(/(?<=[。？！?!])|\n/u)) {
+      for (const [label, bad] of rules) {
+        if (bad(sentence)) hits.push(`${p}: ${label}: «${sentence.trim().slice(0, 140)}»`);
+      }
+    }
+  }
+  assert.deepEqual(hits, [], hits.join("\n"));
+});
+
 test("номера версий приложений не вписаны руками вне lib/downloads.ts и релизов", () => {
   const version = /\b(?:версия|version|v)\s*1\.\d+\.\d+\b/iu;
   const hits = sources
@@ -94,6 +131,7 @@ test("FAQ про безопасность и телефоны не обещае�
   for (const [file, safe, phone] of [
     [path.join("lib", "faq.ts"), "Безопасно ли скачивать Mute?", "Есть ли Mute на Android и iPhone?"],
     [path.join("lib", "faq.en.ts"), "Is Mute safe to download?", "Is there a Mute app for Android or iPhone?"],
+    [path.join("lib", "faq.ja.ts"), "Muteは安全にダウンロードできますか？", "AndroidやiPhoneのアプリはありますか？"],
   ]) {
     const src = flat(file);
     const answer = (q) => {
@@ -101,10 +139,10 @@ test("FAQ про безопасность и телефоны не обещае�
       assert.notEqual(at, -1, `${file}: нет вопроса «${q}»`);
       return src.slice(at, src.indexOf("question:", at + 10) === -1 ? undefined : src.indexOf("question:", at + 10));
     };
-    assert.match(answer(safe), /пока не подписан сертификатом|no code-signing certificate yet/, `${file}: про подпись установщика для Windows`);
-    assert.doesNotMatch(answer(safe), /без вирусов|нет вирусов|virus[- ]free|100 ?%/iu, `${file}: гарантий «без вирусов» не даём`);
-    assert.match(answer(phone), /в разработке|in development/, `${file}: мобильные приложения в разработке`);
-    assert.doesNotMatch(answer(phone), /скачать в|доступн[оы] в|available (on|in) the/iu, `${file}: приложения в магазинах не заявляем`);
+    assert.match(answer(safe), /пока не подписан сертификатом|no code-signing certificate yet|まだコード署名証明書がない/, `${file}: про подпись установщика для Windows`);
+    assert.doesNotMatch(answer(safe), /без вирусов|нет вирусов|virus[- ]free|100 ?%|ウイルス(?:は|が)?(?:ない|なし|ありません|フリー)/iu, `${file}: гарантий «без вирусов» не даём`);
+    assert.match(answer(phone), /в разработке|in development|開発中/, `${file}: мобильные приложения в разработке`);
+    assert.doesNotMatch(answer(phone), /скачать в|доступн[оы] в|available (on|in) the|ストアで(?:入手|ダウンロード|配信)|ストアからダウンロードでき/iu, `${file}: приложения в магазинах не заявляем`);
   }
 });
 
@@ -119,6 +157,8 @@ test("определение продукта одно и подставлено
   assert.doesNotMatch(tagline, /[.—]/u, "без точки в конце и без тире");
   const en = read(path.join("lib", "facts.en.ts")).match(/PRODUCT_DEFINITION_EN = "([^"]+)"/)?.[1];
   assert.match(en ?? "", /^Mute \(mute\.ac\) is /, "английское определение начинается с «Mute (mute.ac) is»");
+  const ja = read(path.join("lib", "facts.ja.ts")).match(/PRODUCT_DEFINITION_JA = "([^"]+)"/)?.[1];
+  assert.match(ja ?? "", /^Mute（mute\.ac）は、/u, "японское определение начинается с «Mute（mute.ac）は、»");
 
   for (const [file, name] of [
     [path.join("lib", "schema.ts"), "PRODUCT_DEFINITION"],
@@ -129,6 +169,9 @@ test("определение продукта одно и подставлено
     [path.join("app", "en", "llms.txt", "route.ts"), "PRODUCT_DEFINITION_EN"],
     [path.join("app", "(ru)", "about", "page.tsx"), "PRODUCT_DEFINITION"],
     [path.join("app", "en", "about", "page.tsx"), "PRODUCT_DEFINITION_EN"],
+    [path.join("lib", "schema.ts"), "PRODUCT_DEFINITION_JA"],
+    [path.join("app", "ja", "llms.txt", "route.ts"), "PRODUCT_DEFINITION_JA"],
+    [path.join("app", "ja", "about", "page.tsx"), "PRODUCT_DEFINITION_JA"],
   ]) {
     assert.match(read(file), new RegExp(`\\$?\\{${name}\\}`), `${file}: определение не подставлено из ${name}`);
   }
