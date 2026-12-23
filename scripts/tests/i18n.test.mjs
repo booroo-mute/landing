@@ -68,3 +68,16 @@ test("у каждого файла content/<язык> есть русская п
     }
   }
 });
+
+// 23.12.2026: бегущая строка на /ja набрана пиксельным DotGothic16, в сабсете
+// которого есть кана и только иероглифы из самих фраз. Новый иероглиф без
+// пересборки шрифта показался бы системным гротеском посреди пиксельных.
+test("иероглифы японской бегущей строки есть в сабсете пиксельного шрифта", () => {
+  const ui = fs.readFileSync(path.join(root, "lib", "ui", "ja.ts"), "utf8");
+  const marquee = ui.match(/marquee:\s*\[([^\]]*)\]/)?.[1];
+  assert.ok(marquee, "в lib/ui/ja.ts не найден info.marquee");
+  const inSubset = new Set(fs.readFileSync(path.join(root, "scripts", "ja-marquee-font.chars.txt"), "utf8").trim());
+  const missing = [...new Set(marquee.match(/[\u3400-\u9FFF々]/gu) ?? [])].filter((c) => !inSubset.has(c));
+  assert.deepEqual(missing, [], `нет в сабсете: ${missing.join("")}; запустите scripts/subset-ja-marquee-font.sh`);
+  assert.ok(fs.existsSync(path.join(root, "public", "fonts", "DotGothic16-ja.woff2")), "нет public/fonts/DotGothic16-ja.woff2");
+});
