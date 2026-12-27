@@ -32,8 +32,14 @@ export const EN_LINK_ON_RU: boolean = true;
  * Японская версия под /ja открыта поисковикам. Пока false, страницы под /ja
  * отдают noindex, их нет в sitemap и в hreflang, ссылок на них с других
  * языков нет.
+ *
+ * Выключена 27 декабря 2026 (была открыта с 23 декабря). В ночь на
+ * 24 декабря Google опустил внутренние страницы сайта целиком, сразу после
+ * того как за два дня добавилось 20 страниц, из них 11 японских. Страницы
+ * по прямой ссылке открываются. Включать обратно только после возврата
+ * позиций и по слову Алекса (docs, раздел 29).
  */
-export const JA_LIVE: boolean = true;
+export const JA_LIVE: boolean = false;
 
 /** Язык страницы для schema.org (inLanguage). */
 export const LANGUAGE_TAG: Record<Locale, string> = { ru: "ru-RU", en: "en", ja: "ja" };
