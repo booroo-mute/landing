@@ -131,7 +131,15 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/blog/chto-pochinili-v-mute-avgust-2026", destination: "/releases/arhiv-2026", permanent: true },
-      { source: "/blog/chto-novogo-v-mute-sentyabr-2026", destination: "/releases/sentyabr-2026-zvuk-i-ustroystva", permanent: true },
+      { source: "/blog/chto-novogo-v-mute-sentyabr-2026", destination: "/releases/arhiv-2026", permanent: true },
+      // 27.12.2026: сентябрьский пост и заметка о демонстрации экрана вошли в
+      // /releases/arhiv-2026. За 1 ноября – 26 декабря в Google у них 1 клик
+      // на двоих при 75 показах.
+      ...["sentyabr-2026-zvuk-i-ustroystva", "demonstraciya-ekrana"].map((slug) => ({
+        source: `/releases/${slug}`,
+        destination: "/releases/arhiv-2026",
+        permanent: true,
+      })),
       // 12.12.2026: слияния постов, которые Google не взял в индекс, в страницы
       // с трафиком. Уникальные разделы перенесены в целевые страницы.
       { source: "/blog/kak-sozvonitsya-s-drugom-iz-drugoy-strany", destination: "/blog/kak-razgovarivat-s-drugom-onlayn", permanent: true },

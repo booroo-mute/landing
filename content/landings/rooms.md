@@ -6,7 +6,7 @@ date: "2026-09-14"
 updated: "2026-12-08"
 breadcrumb: "Комнаты"
 related:
-  - "releases/sentyabr-2026-zvuk-i-ustroystva"
+  - "releases/arhiv-2026"
   - "landings/screen-share"
   - "games/fortnite"
 ---

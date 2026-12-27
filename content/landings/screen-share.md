@@ -7,7 +7,7 @@ updated: "2026-12-12"
 breadcrumb: "Демонстрация экрана"
 related:
   - "blog/translyaciya-steam"
-  - "releases/demonstraciya-ekrana"
+  - "releases/arhiv-2026"
   - "landings/rooms"
 ---
 
