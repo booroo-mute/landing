@@ -174,6 +174,10 @@ const nextConfig: NextConfig = {
       // переехала на посадочную.
       { source: "/blog/kak-pokazat-igru-drugu", destination: "/voice-chat/screen-share", permanent: true },
       { source: "/blog/discord-na-ps5-i-xbox-v-rossii", destination: "/voice-chat/console", permanent: true },
+      // 27.12.2026: пост про зимнюю распродажу Steam снят раньше срока (был
+      // назначен на 5 января): 6 визитов за 17–23 декабря при пороге 100,
+      // в Google 5 кликов при 1 439 показах за 1 ноября – 26 декабря.
+      { source: "/blog/zimnyaya-rasprodazha-steam-2026", destination: "/games/steam", permanent: true },
       // 2 декабря 2026: пост про GTA 6 на ПК собрал 5 визитов за 16 дней и не вошёл
       // в индекс Google. Вопрос про ПК закрыт в FAQ консольной страницы.
       { source: "/blog/kogda-gta-6-na-pk", destination: "/voice-chat/console", permanent: true },
