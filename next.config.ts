@@ -141,6 +141,16 @@ const nextConfig: NextConfig = {
       // Подборка кооперативов: 0 кликов в Google (вне индекса) и 0 в Яндексе.
       // Старый адрес igry-bez-golosovogo-chata выше ведёт сразу на /games.
       { source: "/blog/vo-chto-poigrat-s-drugom-po-seti", destination: "/games", permanent: true },
+      // 27.12.2026: пять сравнений «Mute или …» от 23 декабря сведены в обзор
+      // «Чем заменить Discord в России». В обзоре уже был раздел про каждый из
+      // этих сервисов; цены, запуск, показ экрана и работа в России перенесены
+      // туда. Шесть похожих страниц сравнений вышли одной пачкой, и сразу после
+      // этого Google опустил внутренние страницы сайта (docs, раздел 29).
+      ...["mute-ili-teamspeak", "mute-ili-mumble", "mute-ili-revolt", "mute-ili-vk-zvonki", "mute-ili-telegram"].map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: "/blog/chem-zamenit-discord-v-rossii",
+        permanent: true,
+      })),
       // Два поста сняты 14.09.2026 — адреса были в индексе,
       // ведём на ближайшие по смыслу страницы.
       { source: "/blog/zapret-dlya-discord-ne-rabotaet", destination: "/blog/discord-ne-rabotaet-segodnya", permanent: true },
