@@ -14,12 +14,12 @@ export const DOWNLOAD_CONFIG = {
   // каждым релизом без правки lib/site.ts.
   released: '2026-12-29',
   versions: {
-    windows: '1.3.3',
+    windows: '1.3.4',
     macos: MACOS_VERSION,
   },
   // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
   // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
-  // curl -sI <ссылка> | grep -i content-length. Windows на 28.12.2026 (1.3.3): 42 133 103 байт,
+  // curl -sI <ссылка> | grep -i content-length. Windows на 29.12.2026 (1.3.4): 42 135 567 байт,
   // Mac на 29.12.2026 (1.3.4): 32 093 707 байт.
   sizesMb: {
     windows: 42,
