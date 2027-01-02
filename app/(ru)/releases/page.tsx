@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PostCard from "@/components/PostCard";
 import JsonLd from "@/components/JsonLd";
-import { getAllReleases } from "@/lib/releases";
+import { getFeatureReleases, getReleaseLogs } from "@/lib/releases";
 import { itemListSchema, webPageSchema } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE, OG_SITE, SITE_URL, HOME_UPDATED } from "@/lib/site";
 
@@ -28,8 +28,11 @@ export const metadata: Metadata = {
 };
 
 export default function ReleasesIndexPage() {
-  const releases = getAllReleases();
-  const latest = releases
+  const updates = getFeatureReleases();
+  // Журналы: полные тексты по версиям. В разметке страницы перечислены они,
+  // страницы отдельных обновлений закрыты от поисковиков.
+  const logs = getReleaseLogs();
+  const latest = logs
     .map((r) => r.updated ?? r.date)
     .sort()
     .at(-1);
@@ -44,7 +47,7 @@ export default function ReleasesIndexPage() {
           description: DESCRIPTION,
           dateModified: latest ?? HOME_UPDATED,
           mainEntity: itemListSchema(
-            releases.map((r) => ({ url: `${SITE_URL}/releases/${r.slug}`, name: r.title })),
+            logs.map((r) => ({ url: `${SITE_URL}/releases/${r.slug}`, name: r.title })),
           ),
         })}
       />
@@ -58,7 +61,21 @@ export default function ReleasesIndexPage() {
           </p>
           <h2 className="title-medium-semibold mt-10 md:mt-12">Все обновления</h2>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-            {releases.map((release) => (
+            {updates.map((release) => (
+              <PostCard
+                key={release.slug}
+                href={`/releases/${release.slug}`}
+                title={release.title}
+                description={release.summary}
+                date={release.date}
+                label={release.version && `Mute ${release.version}`}
+                image={release.image}
+              />
+            ))}
+          </div>
+          <h2 className="title-medium-semibold mt-10 md:mt-12">Все версии подряд</h2>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+            {logs.map((release) => (
               <PostCard
                 key={release.slug}
                 href={`/releases/${release.slug}`}

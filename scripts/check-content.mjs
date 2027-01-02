@@ -13,6 +13,11 @@
 //    описания вида «если играете через VPN, голос в игре может не работать».
 //    По-прежнему нельзя: названия утилит, инструкции по туннелю (исключить
 //    подсеть или домен, маршрут, DNS, hosts) и совет «Discord через VPN».
+// 3. Страницы отдельных обновлений в content/releases: у файла с полем from
+//    текста нет, сайт собирает его из разделов журнала (lib/releases.ts).
+//    Журнал должен существовать, каждый ключ из sections должен совпадать
+//    ровно с одним заголовком «## ключ: …», а адрес страницы не должен
+//    совпадать с редиректом из next.config.ts: редирект молча закрыл бы её.
 //
 // Выход с кодом 1 при любой ошибке; предупреждения сборку не останавливают.
 
@@ -210,8 +215,63 @@ function checkForbidden() {
   }
 }
 
+// ---------- 3. Страницы обновлений ----------
+
+function checkReleasePages() {
+  const dir = path.join("content", "releases");
+  const files = listFiles(dir, /\.md$/).map((rel) => ({
+    rel,
+    slug: path.basename(rel, ".md"),
+    ...matter(fs.readFileSync(path.join(ROOT, rel), "utf8")),
+  }));
+
+  // Ключ раздела: начало заголовка «## …» до двоеточия, как в lib/releases.ts.
+  const sectionKeys = (content) =>
+    content.split("\n").filter((l) => /^## +/.test(l)).map((l) => l.replace(/^## +/, "").split(":")[0].trim());
+
+  const logs = new Map();
+  for (const file of files) {
+    if (!file.data.log) continue;
+    if (logs.has(file.data.log)) errors.push(`${file.rel}:1: журнал «${file.data.log}» уже задан в ${logs.get(file.data.log).rel}`);
+    else logs.set(file.data.log, file);
+  }
+
+  const config = fs.readFileSync(path.join(ROOT, "next.config.ts"), "utf8");
+  const redirected = new Set(
+    [...config.matchAll(/\[([^\]]*)\]\.map\(\(slug\) => \(\{\s*source: `\/releases\/\$\{slug\}`/g)]
+      .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])),
+  );
+
+  for (const file of files) {
+    const where = `${file.rel}:1`;
+    if (redirected.has(file.slug)) {
+      errors.push(`${where}: адрес /releases/${file.slug} занят редиректом в next.config.ts, страница не откроется`);
+    }
+    if (!file.data.from) {
+      if (file.data.sections) errors.push(`${where}: sections без from`);
+      continue;
+    }
+    if (file.data.log) errors.push(`${where}: у файла и log, и from`);
+    if (!file.data.summary) errors.push(`${where}: нет summary, карточка обновления останется без описания`);
+    if (file.content.trim()) errors.push(`${where}: у страницы обновления свой текст, а он берётся из журнала: уберите текст или поле from`);
+    const log = logs.get(file.data.from);
+    if (!log) {
+      errors.push(`${where}: from «${file.data.from}»: такого журнала нет`);
+      continue;
+    }
+    const sections = Array.isArray(file.data.sections) ? file.data.sections.map(String) : [];
+    if (sections.length === 0) errors.push(`${where}: нет sections`);
+    const keys = sectionKeys(log.content);
+    for (const key of sections) {
+      const count = keys.filter((k) => k === key).length;
+      if (count !== 1) errors.push(`${where}: раздел «${key}» найден в ${log.rel} ${count} раз, нужен ровно один`);
+    }
+  }
+}
+
 checkFrontmatter();
 checkForbidden();
+checkReleasePages();
 
 for (const w of warnings) console.warn(`warning: ${w}`);
 for (const e of errors) console.error(`error: ${e}`);

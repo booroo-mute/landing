@@ -1,9 +1,9 @@
 import Link from "next/link";
 import PostCard from "./PostCard";
-import { getAllReleases } from "@/lib/releases";
+import { getFeatureReleases } from "@/lib/releases";
 
 export default function ReleaseNotes() {
-  const releases = getAllReleases();
+  const releases = getFeatureReleases();
 
   return (
     <section className="w-full py-16 md:py-20 lg:!py-[132px] bg-background-tertiary">
@@ -25,6 +25,7 @@ export default function ReleaseNotes() {
               title={release.title}
               description={release.summary}
               date={release.date}
+              label={release.version && `Mute ${release.version}`}
               image={release.image}
             />
           ))}

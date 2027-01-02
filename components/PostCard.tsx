@@ -16,6 +16,8 @@ interface PostCardProps {
    * как дата публикации и расходилась с RSS, где стоит день выхода.
    */
   updated?: string;
+  /** Короткая подпись после даты, например «Mute 1.3.4» у обновления. */
+  label?: string;
   image?: string;
   imageAlt?: string;
 }
@@ -26,6 +28,7 @@ export default function PostCard({
   description,
   date,
   updated,
+  label,
   image,
   imageAlt,
 }: PostCardProps) {
@@ -46,10 +49,12 @@ export default function PostCard({
         />
       )}
       <div className="p-4 md:p-5 flex flex-col gap-2">
-        {shownDate && (
+        {(shownDate || label) && (
           <p className="body-text text-text-secondary">
-            {wasUpdated && "Обновлено "}
-            <time dateTime={shownDate}>{formatDate(shownDate)}</time>
+            {shownDate && wasUpdated && "Обновлено "}
+            {shownDate && <time dateTime={shownDate}>{formatDate(shownDate)}</time>}
+            {shownDate && label && " · "}
+            {label}
           </p>
         )}
         <h3 className="title-medium-semibold">{title}</h3>

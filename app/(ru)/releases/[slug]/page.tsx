@@ -10,7 +10,8 @@ import RelatedLinks from "@/components/RelatedLinks";
 import MarkdownImage from "@/components/MarkdownImage";
 import { articleRemarkPlugins, tableMarkdownComponents } from "@/components/markdownComponents";
 import { withWebAppUtm } from "@/lib/webApp";
-import { getReleaseBySlug, getAllReleaseSlugs, formatDate } from "@/lib/releases";
+import Link from "next/link";
+import { getReleaseBySlug, getAllReleaseSlugs, getReleaseLogs, isReleaseHidden, formatDate } from "@/lib/releases";
 import { PUBLISHER_REF } from "@/lib/schema";
 import { SITE_URL, OG_SITE } from "@/lib/site";
 
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: release.summary,
     alternates: { canonical: url },
+    ...(isReleaseHidden(release) && { robots: { index: false, follow: true } }),
     openGraph: {
       ...OG_SITE,
       title,
@@ -67,6 +69,9 @@ export default async function ReleasePage({ params }: Props) {
   }
 
   const url = `${SITE_URL}/releases/${slug}`;
+  // У страницы отдельного обновления текст взят из журнала: ссылка ведёт туда,
+  // где версии идут подряд.
+  const log = release.from ? getReleaseLogs().find((other) => other.log === release.from) : undefined;
 
   return (
     <>
@@ -103,7 +108,10 @@ export default async function ReleasePage({ params }: Props) {
             ]}
           />
           <div className="mt-6 md:mt-8">
-            <p className="body-text text-text-secondary">{formatDate(release.date)}</p>
+            <p className="body-text text-text-secondary">
+              {formatDate(release.date)}
+              {release.from && release.version && ` · Mute ${release.version}`}
+            </p>
             <h1 className="title-large mt-2">{release.title}</h1>
           </div>
 
@@ -139,6 +147,16 @@ export default async function ReleasePage({ params }: Props) {
               {release.content}
             </ReactMarkdown>
           </div>
+
+          {log && (
+            <p className="body-text text-text-secondary mb-6 md:mb-8">
+              Остальные обновления по порядку:{" "}
+              <Link href={`/releases/${log.slug}`} className="text-accent hover:underline">
+                {log.log === "versions" ? "все версии Mute для Mac и Windows" : "архив с февраля по сентябрь 2026"}
+              </Link>
+              .
+            </p>
+          )}
 
           <CtaBanner />
 

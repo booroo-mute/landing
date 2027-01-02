@@ -1,6 +1,6 @@
 import { DOWNLOAD_CONFIG } from "@/lib/downloads";
 import { MetadataRoute } from "next";
-import { getAllReleases } from "@/lib/releases";
+import { getAllReleases, isReleaseHidden } from "@/lib/releases";
 import { getAllInstallGuides } from "@/lib/install";
 import { getAllGameGuides } from "@/lib/games";
 import { getAllBlogPosts } from "@/lib/blog";
@@ -101,7 +101,8 @@ function withTranslations(entries: MetadataRoute.Sitemap, baseUrl: string): Meta
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
 
-  const releases = getAllReleases();
+  // Страницы отдельных обновлений закрыты от поисковиков, в карту идут журналы.
+  const releases = getAllReleases().filter((release) => !isReleaseHidden(release));
   const releaseUrls: MetadataRoute.Sitemap = releases.map((release) => ({
     url: `${baseUrl}/releases/${release.slug}`,
     lastModified: new Date(release.updated ?? release.date),

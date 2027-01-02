@@ -1,5 +1,5 @@
 import { FAQ_ITEMS } from "@/lib/faq";
-import { getAllReleases } from "@/lib/releases";
+import { getReleaseLogs } from "@/lib/releases";
 import { getAllBlogPosts } from "@/lib/blog";
 import { getAllGameGuides } from "@/lib/games";
 import { getAllLandings } from "@/lib/landings";
@@ -14,7 +14,7 @@ import { getAllInstallGuides } from "@/lib/install";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const releases = getAllReleases();
+  const releases = getReleaseLogs();
   const posts = getAllBlogPosts();
   const guides = getAllGameGuides();
   const landings = getAllLandings();
