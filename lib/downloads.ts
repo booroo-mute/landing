@@ -6,13 +6,13 @@
 // сервере обновлений всегда указывает на последнюю стабильную сборку, так
 // что ссылка тоже постоянная; меняется только номер ниже. Только Apple
 // Silicon и macOS 14+, это сказано на /download и в /install/macos.
-const MACOS_VERSION = '1.3.5'
+const MACOS_VERSION = '1.4.0'
 
 export const DOWNLOAD_CONFIG = {
   // Дата последнего релиза на странице: dateModified /download берёт её,
   // если она новее ручной DOWNLOAD_UPDATED, чтобы страница «свежела» с
   // каждым релизом без правки lib/site.ts.
-  released: '2026-12-30',
+  released: '2027-01-02',
   versions: {
     windows: '1.3.5',
     macos: MACOS_VERSION,
@@ -20,7 +20,7 @@ export const DOWNLOAD_CONFIG = {
   // Размер установщиков в мегабайтах (десятичных), округлённо. Снимается
   // заголовком Content-Length у файлов ниже и обновляется вместе с версией:
   // curl -sI <ссылка> | grep -i content-length. Windows на 30.12.2026 (1.3.5): 42 161 278 байт,
-  // Mac на 29.12.2026 (1.3.5): 32 195 226 байт.
+  // Mac на 02.01.2027 (1.4.0): 32 359 213 байт.
   sizesMb: {
     windows: 42,
     macos: 32,
